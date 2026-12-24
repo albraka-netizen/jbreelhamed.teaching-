@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>بواسطة Jibreel Hamed | أساسيات الشبكات والاتصال</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -344,6 +344,302 @@
       line-height: 1.35;
       margin: 0 2px;
     }
+
+    /* ===== Luxury Dark / Light Celestial Toggle & Full Dark Theme ===== */
+    html, body, header, footer, .soft-card, .island-card, .glass-header,
+    .concept-anatomy-card, .cloud-dropdown-menu, .nav-btn, input, select {
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.35s ease,
+                  border-color 0.4s ease,
+                  box-shadow 0.45s ease;
+    }
+
+    /* Rare Celestial Eclipse Toggle Button */
+    .eclipse-toggle {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #FFFFFF, #F1F5F9);
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.14), inset 0 1px 0 #FFFFFF;
+      cursor: pointer;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease, background 0.5s ease, border-color 0.4s ease;
+    }
+    .eclipse-toggle:hover {
+      transform: translateY(-2px) scale(1.06);
+      box-shadow: 0 12px 24px -8px rgba(13, 148, 136, 0.35);
+      border-color: rgba(13, 148, 136, 0.45);
+    }
+    .eclipse-toggle:active {
+      transform: scale(0.92);
+    }
+    .eclipse-orbit {
+      position: absolute;
+      inset: 3px;
+      border-radius: 9999px;
+      border: 1.25px dashed rgba(13, 148, 136, 0.45);
+      animation: orbitSpin 18s linear infinite;
+      transition: border-color 0.5s ease, opacity 0.5s ease;
+      pointer-events: none;
+    }
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .eclipse-svg {
+      width: 22px;
+      height: 22px;
+      overflow: visible;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .eclipse-sun-core {
+      fill: #0D9488;
+      transition: r 0.55s cubic-bezier(0.22, 1, 0.36, 1), fill 0.55s ease;
+    }
+    .eclipse-moon-mask {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate(12px, -12px);
+    }
+    .eclipse-rays {
+      stroke: #D97706;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      transform-origin: center;
+      transition: opacity 0.4s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .eclipse-stars {
+      fill: #5EEAD4;
+      opacity: 0;
+      transform: scale(0.4) rotate(-25deg);
+      transform-origin: center;
+      transition: opacity 0.5s ease 0.15s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    }
+
+    /* Dark Mode Active State for Toggle */
+    html.dark .eclipse-toggle {
+      background: linear-gradient(145deg, #1E293B, #0F172A);
+      border-color: rgba(94, 234, 212, 0.38);
+      box-shadow: 0 0 20px -4px rgba(45, 212, 191, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    html.dark .eclipse-orbit {
+      border-color: rgba(94, 234, 212, 0.55);
+    }
+    html.dark .eclipse-svg {
+      transform: rotate(-18deg) scale(1.06);
+    }
+    html.dark .eclipse-sun-core {
+      fill: #FDE68A;
+    }
+    html.dark .eclipse-moon-mask {
+      transform: translate(4px, -3px);
+    }
+    html.dark .eclipse-rays {
+      opacity: 0;
+      transform: scale(0.3) rotate(45deg);
+    }
+    html.dark .eclipse-stars {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    /* Live Network Canvas Container inside Hero Slider */
+    .hero-network-section {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    #hero-network-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+    .hero-network-foreground {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Comprehensive Dark Mode Overrides (High Contrast & Clear Text Backgrounds) */
+    html.dark body {
+      background-color: #0B1120 !important;
+      color: #F8FAFC !important;
+    }
+    html.dark .glass-header {
+      background: rgba(11, 17, 32, 0.86) !important;
+      border-bottom-color: rgba(148, 163, 184, 0.18) !important;
+    }
+    html.dark footer {
+      background-color: #0F172A !important;
+      border-top-color: rgba(148, 163, 184, 0.18) !important;
+    }
+    html.dark .soft-card {
+      background-color: #111827 !important;
+      border-color: rgba(148, 163, 184, 0.2) !important;
+      box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.75) !important;
+    }
+    html.dark .soft-card-hover:hover {
+      border-color: rgba(45, 212, 191, 0.45) !important;
+    }
+    html.dark .island-card {
+      background: linear-gradient(180deg, #162032 0%, #111827 100%) !important;
+      border-color: rgba(148, 163, 184, 0.2) !important;
+      box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    }
+    html.dark .island-card:hover {
+      border-color: rgba(45, 212, 191, 0.5) !important;
+      box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.85), 0 0 24px -10px rgba(13, 148, 136, 0.4) !important;
+    }
+    html.dark .concept-anatomy-card {
+      background: linear-gradient(180deg, #162032 0%, #0F172A 100%) !important;
+      border-color: rgba(148, 163, 184, 0.22) !important;
+    }
+    html.dark .cloud-dropdown-menu {
+      background: rgba(15, 23, 42, 0.96) !important;
+      border-color: rgba(148, 163, 184, 0.24) !important;
+    }
+
+    /* Tailwind Utility Class Overrides for Clear Readability in Dark Mode */
+    html.dark .bg-white,
+    html.dark .bg-white\/90 {
+      background-color: #162032 !important;
+    }
+    html.dark .bg-appBg,
+    html.dark .bg-appBg\/60,
+    html.dark .bg-appBg\/50,
+    html.dark .bg-appBg\/80 {
+      background-color: #0F172A !important;
+    }
+    html.dark .bg-emeraldSoft,
+    html.dark .bg-emeraldSoft\/80,
+    html.dark .bg-emeraldSoft\/60 {
+      background-color: rgba(13, 148, 136, 0.16) !important;
+      border-color: rgba(45, 212, 191, 0.35) !important;
+    }
+    html.dark .bg-slate-100,
+    html.dark .bg-slate-200 {
+      background-color: #1E293B !important;
+    }
+    html.dark .bg-amber-50\/70,
+    html.dark .bg-amber-50\/90,
+    html.dark .bg-amber-50 {
+      background-color: rgba(245, 158, 11, 0.12) !important;
+      border-color: rgba(245, 158, 11, 0.32) !important;
+    }
+    html.dark .bg-sky-50,
+    html.dark .bg-sky-50\/90 {
+      background-color: rgba(14, 165, 233, 0.14) !important;
+      border-color: rgba(56, 189, 248, 0.32) !important;
+    }
+    html.dark .bg-indigo-50,
+    html.dark .bg-indigo-50\/90 {
+      background-color: rgba(99, 102, 241, 0.16) !important;
+      border-color: rgba(129, 140, 248, 0.34) !important;
+    }
+    html.dark .bg-rose-50 {
+      background-color: rgba(244, 63, 94, 0.15) !important;
+      border-color: rgba(251, 113, 133, 0.34) !important;
+    }
+    html.dark .bg-emerald-50 {
+      background-color: rgba(16, 185, 129, 0.15) !important;
+      border-color: rgba(52, 211, 153, 0.34) !important;
+    }
+
+    /* Text & Border Contrast in Dark Mode */
+    html.dark .text-velvetNavy,
+    html.dark .text-slateInk {
+      color: #F8FAFC !important;
+    }
+    html.dark .text-slateMuted {
+      color: #CBD5E1 !important;
+    }
+    html.dark .text-amber-950\/90,
+    html.dark .text-amber-900,
+    html.dark .text-amber-800 {
+      color: #FDE68A !important;
+    }
+    html.dark .text-sky-900,
+    html.dark .text-sky-800,
+    html.dark .text-sky-700 {
+      color: #BAE6FD !important;
+    }
+    html.dark .text-indigo-900,
+    html.dark .text-indigo-800,
+    html.dark .text-indigo-700 {
+      color: #C7D2FE !important;
+    }
+    html.dark .text-emerald-950,
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-700 {
+      color: #A7F3D0 !important;
+    }
+    html.dark .text-rose-800,
+    html.dark .text-rose-700 {
+      color: #FECDD3 !important;
+    }
+    html.dark .border-lineSubtle,
+    html.dark .border-slate-100,
+    html.dark .border-slate-200 {
+      border-color: rgba(148, 163, 184, 0.18) !important;
+    }
+    html.dark .nav-btn.is-active {
+      background: linear-gradient(180deg, rgba(13, 148, 136, 0.28) 0%, rgba(13, 148, 136, 0.14) 100%) !important;
+      color: #5EEAD4 !important;
+      border-color: rgba(94, 234, 212, 0.4) !important;
+    }
+    html.dark .sem-chip {
+      background-color: rgba(56, 189, 248, 0.16) !important;
+      color: #7DD3FC !important;
+      border-color: rgba(56, 189, 248, 0.35) !important;
+    }
+    html.dark input,
+    html.dark select {
+      color: #F8FAFC !important;
+    }
+    html.dark .quiz-opt-card.is-picked {
+      background-color: rgba(13, 148, 136, 0.24) !important;
+      color: #99F6E4 !important;
+      border-color: #2DD4BF !important;
+    }
+
+    /* ===== تحسينات التوافق مع آيفون وأندرويد ===== */
+    html, body {
+      min-height: 100dvh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* دعم الحواف الآمنة (Notch & Home Indicator) في آيفون */
+    header.glass-header {
+      padding-top: env(safe-area-inset-top);
+      height: calc(64px + env(safe-area-inset-top));
+    }
+    nav.md\:hidden {
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+
+    /* منع التكبير التلقائي المزعج في Safari (iOS) عند الكتابة في الحقول */
+    @media (max-width: 767px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
+
+    /* منع تعليق تأثيرات Hover على شاشات اللمس */
+    @media (hover: none) {
+      .island-card:hover,
+      .soft-card-hover:hover,
+      .smart-btn:hover {
+        transform: none !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -375,8 +671,39 @@
         <button data-nav="bagrut" onclick="navigate('bagrut')" class="nav-btn smart-btn px-4 py-1.5 text-xs font-bold rounded-full text-slateMuted hover:text-velvetNavy">البجروت السابق</button>
       </nav>
 
-      <!-- Actions (Left): Smart Quick-Search + Progress Cloud -->
+      <!-- Actions (Left): Dark/Light Toggle + Smart Quick-Search + Progress Cloud -->
       <div class="flex items-center gap-2 shrink-0">
+        <!-- Rare Celestial Eclipse Dark/Light Mode Toggle -->
+        <button id="theme-toggle-btn" onclick="toggleDarkMode()" title="تبديل الوضع الليلي والنهاري" aria-label="تبديل الوضع الليلي والنهاري" class="eclipse-toggle">
+          <span class="eclipse-orbit"></span>
+          <svg class="eclipse-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <mask id="eclipse-mask">
+                <rect x="0" y="0" width="24" height="24" fill="white" />
+                <circle class="eclipse-moon-mask" cx="12" cy="12" r="5.5" fill="black" />
+              </mask>
+            </defs>
+            <!-- Sun / Moon Core -->
+            <circle class="eclipse-sun-core" cx="12" cy="12" r="5.6" mask="url(#eclipse-mask)" />
+            <!-- Sun Rays -->
+            <g class="eclipse-rays">
+              <line x1="12" y1="2.2" x2="12" y2="4.2" />
+              <line x1="12" y1="19.8" x2="12" y2="21.8" />
+              <line x1="2.2" y1="12" x2="4.2" y2="12" />
+              <line x1="19.8" y1="12" x2="21.8" y2="12" />
+              <line x1="5.07" y1="5.07" x2="6.49" y2="6.49" />
+              <line x1="17.51" y1="17.51" x2="18.93" y2="18.93" />
+              <line x1="18.93" y1="5.07" x2="17.51" y2="6.49" />
+              <line x1="6.49" y1="17.51" x2="5.07" y2="18.93" />
+            </g>
+            <!-- Night Stars -->
+            <g class="eclipse-stars">
+              <circle cx="17.8" cy="6.2" r="1.2" />
+              <circle cx="6.2" cy="17.5" r="0.9" />
+              <path d="M18.5 13.5L19 14.8L20.3 15.3L19 15.8L18.5 17.1L18 15.8L16.7 15.3L18 14.8Z" />
+            </g>
+          </svg>
+        </button>
         <!-- Smart Quick-Search Button -->
         <button onclick="openCommandPalette()" title="بحث سريع (Ctrl+K)" class="smart-btn flex items-center gap-2 px-3 py-2 rounded-full bg-white hover:bg-emeraldSoft border border-lineSubtle shadow-sm text-xs font-bold text-slateMuted hover:text-emeraldCore">
           <i class="fa-solid fa-magnifying-glass text-emeraldCore text-xs"></i>
@@ -837,7 +1164,7 @@
           <button type="button" onclick="jumpToLessonFromPalette(${l.id})" class="smart-btn w-full text-right p-3 rounded-2xl hover:bg-emeraldSoft/80 border border-transparent hover:border-teal-200 flex items-center justify-between gap-3 group transition">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-xl bg-appBg border border-lineSubtle flex items-center justify-center shrink-0">
-                ${l.icon === 'custom-binary' ? '<i class="fa-solid fa-binary text-emeraldCore text-xs"></i><span class="font-mono text-[10px] font-extrabold text-emeraldCore">01</span>' : `<i class="fa-solid ${l.icon} text-xs" style="color:${l.accent}"></i>`}
+                ${l.icon === 'custom-binary' ? '<span class="font-mono text-xs font-extrabold text-emeraldCore">01</span>' : `<i class="fa-solid ${l.icon} text-xs" style="color:${l.accent}"></i>`}
               </div>
               <div class="min-w-0">
                 <div class="text-xs sm:text-sm font-extrabold text-velvetNavy group-hover:text-emeraldCore truncate">${l.badge}. ${l.title}</div>
@@ -1000,18 +1327,21 @@
       const heroSlides = getHeroSlides();
       el.innerHTML = `
         <div class="instant-swap space-y-7">
-          <section class="soft-card rounded-[28px] p-6 sm:p-8 space-y-5" onmouseenter="clearInterval(state.heroTimer)" onmouseleave="startHeroAuto()">
-            <div id="hero-slider-content" class="instant-swap"></div>
-            <div class="flex items-center justify-between pt-3 border-t border-slate-100">
-              <div class="flex items-center gap-2">
-                ${heroSlides.map((_, i) => `<button onclick="setHeroSlide(${i})" aria-label="شريحة ${i+1}" class="hero-dot ${i === state.heroSlide ? 'w-7 h-2 bg-emeraldCore' : 'w-2 h-2 bg-slate-300'} rounded-full transition-all duration-300"></button>`).join('')}
+          <section class="soft-card hero-network-section rounded-[28px] p-6 sm:p-8 space-y-5" onmouseenter="clearInterval(state.heroTimer)" onmouseleave="startHeroAuto()">
+            <canvas id="hero-network-canvas"></canvas>
+            <div class="hero-network-foreground space-y-5">
+              <div id="hero-slider-content" class="instant-swap"></div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <div class="flex items-center gap-2">
+                  ${heroSlides.map((_, i) => `<button onclick="setHeroSlide(${i})" aria-label="شريحة ${i+1}" class="hero-dot ${i === state.heroSlide ? 'w-7 h-2 bg-emeraldCore' : 'w-2 h-2 bg-slate-300'} rounded-full transition-all duration-300"></button>`).join('')}
+                </div>
+                ${lv ? `
+                  <button onclick="navigate('${lv.view}', ${lv.lessonId || 'null'})" class="smart-btn text-[11px] font-bold text-slateMuted hover:text-emeraldCore inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-clock-rotate-left text-emeraldCore"></i>
+                    <span>متابعة: ${lv.label}</span>
+                  </button>
+                ` : ''}
               </div>
-              ${lv ? `
-                <button onclick="navigate('${lv.view}', ${lv.lessonId || 'null'})" class="smart-btn text-[11px] font-bold text-slateMuted hover:text-emeraldCore inline-flex items-center gap-1.5">
-                  <i class="fa-solid fa-clock-rotate-left text-emeraldCore"></i>
-                  <span>متابعة: ${lv.label}</span>
-                </button>
-              ` : ''}
             </div>
           </section>
 
@@ -1051,6 +1381,7 @@
       `;
       setHeroSlide(state.heroSlide);
       startHeroAuto();
+      initHeroNetworkCanvas();
     }
 
     function renderLessonsPage() {
@@ -2527,12 +2858,278 @@
       if (body) body.innerHTML = '';
     }
 
+
+    /* ===== 1. دالة مختبر البتات الثمانية (الدرس 3) ===== */
+    function toggleBit(index) {
+      state.bitState[index] = state.bitState[index] ? 0 : 1;
+      renderBitGrid();
+    }
+
+    function renderBitGrid() {
+      const grid = document.getElementById('bit-grid');
+      const summary = document.getElementById('bit-summary');
+      if (!grid || !summary) return;
+
+      grid.innerHTML = bitColors.map((b, i) => {
+        const on = state.bitState[i] === 1;
+        return `
+          <button type="button" onclick="toggleBit(${i})"
+            class="smart-btn flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-2xl border-2 select-none transition-all"
+            style="background-color:${on ? b.bg : '#F8FAFC'}; border-color:${on ? b.border : '#E2E8F0'}; color:${on ? b.text : '#64748B'};">
+            <span class="text-[11px] font-mono font-bold opacity-80">${b.w}</span>
+            <span class="text-2xl sm:text-3xl font-mono font-extrabold leading-tight my-0.5">${state.bitState[i]}</span>
+            <span class="text-[10px] font-bold">${on ? 'ON' : 'OFF'}</span>
+          </button>
+        `;
+      }).join('');
+
+      const dec = state.bitState.reduce((acc, bit, i) => acc + (bit ? bitColors[i].w : 0), 0);
+      const binStr = state.bitState.join('');
+      const hexStr = dec.toString(16).toUpperCase().padStart(2, '0');
+      const activeWeights = bitColors.filter((_, i) => state.bitState[i] === 1).map(b => b.w);
+
+      summary.innerHTML = `
+        <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+          <span>العشري: <strong class="font-mono text-lg text-emeraldCore">${dec}</strong></span>
+          <span>الثنائي: <strong dir="ltr" class="font-mono text-base text-velvetNavy">${binStr.slice(0,4)} ${binStr.slice(4)}</strong></span>
+          <span>السادس عشر: <strong dir="ltr" class="font-mono text-lg text-indigo-600">0x${hexStr}</strong></span>
+        </div>
+        <div class="text-[11px] sm:text-xs text-slateMuted font-medium mt-1">
+          ${activeWeights.length ? `الحساب: ${activeWeights.join(' + ')} = ${dec}` : 'جميع البتات مطفأة (0)'}
+        </div>
+      `;
+    }
+
+    /* ===== 2. دالة مستكشف طبقات OSI (الدرس 9) ===== */
+    function selectOsiLayer(layerNum) {
+      state.osiSelectedLayer = layerNum;
+      osiLayers.forEach(layer => {
+        const btn = document.getElementById(`osi-btn-${layer.num}`);
+        const panel = document.getElementById(`osi-panel-${layer.num}`);
+        const chev = document.getElementById(`osi-chev-${layer.num}`);
+        const isSel = layer.num === layerNum;
+
+        if (btn) {
+          if (isSel) {
+            btn.className = 'osi-layer-btn w-full text-right px-4 py-3.5 rounded-2xl border flex items-center justify-between gap-3 is-selected text-white border-transparent';
+            btn.style.backgroundColor = layer.color;
+          } else {
+            btn.className = 'osi-layer-btn w-full text-right px-4 py-3.5 rounded-2xl border flex items-center justify-between gap-3 bg-white text-velvetNavy border-lineSubtle hover:border-slate-300';
+            btn.style.backgroundColor = '';
+          }
+        }
+        if (chev) {
+          chev.className = `fa-solid fa-chevron-down text-xs transition-transform duration-300 ${isSel ? 'rotate-180 text-white' : 'text-slateMuted'}`;
+        }
+        if (panel) {
+          if (isSel) {
+            panel.classList.remove('hidden');
+            panel.innerHTML = `
+              <div class="p-4 sm:p-5 rounded-2xl border space-y-3 smooth-reveal" style="background-color:${layer.bg}; border-color:${layer.color}40;">
+                <p class="text-xs sm:text-sm font-bold text-velvetNavy leading-relaxed">${layer.func}</p>
+                <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                  <span class="px-2.5 py-1 rounded-full bg-white border border-lineSubtle text-velvetNavy">وحدة البيانات (PDU): <span dir="ltr" class="font-mono" style="color:${layer.color}">${layer.pdu}</span></span>
+                  <span class="px-2.5 py-1 rounded-full bg-white border border-lineSubtle text-velvetNavy">البروتوكولات: <span dir="ltr" class="font-mono text-slateMuted">${layer.protocols.join(' • ')}</span></span>
+                  <span class="px-2.5 py-1 rounded-full bg-white border border-lineSubtle text-velvetNavy">الأجهزة: <span class="text-slateMuted">${layer.devices.join('، ')}</span></span>
+                </div>
+              </div>
+            `;
+          } else {
+            panel.classList.add('hidden');
+            panel.innerHTML = '';
+          }
+        }
+      });
+    }
+
+    /* ===== 3. دالة عرض نافذة اختبار الدرس ===== */
+    function renderLessonQuizBody() {
+      const body = document.getElementById('lqm-body');
+      if (!body) return;
+      const { lessonId, questions, picks, graded } = state.lessonQuizState;
+
+      if (!questions.length) {
+        body.innerHTML = `<div class="p-6 text-center text-sm font-bold text-slateMuted">لا توجد أسئلة مضافة لهذا الدرس حالياً.</div>`;
+        return;
+      }
+
+      const score = graded ? questions.reduce((acc, q, i) => acc + (picks[i] === q.ans ? 1 : 0), 0) : 0;
+      const allPicked = Object.keys(picks).length === questions.length;
+
+      body.innerHTML = `
+        ${graded ? `
+          <div class="p-4 rounded-2xl bg-emeraldSoft border border-teal-200 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-extrabold text-velvetNavy">نتيجتك: <span class="font-mono text-emeraldCore text-lg">${score} / ${questions.length}</span></span>
+            <button onclick="openLessonQuiz(${lessonId})" class="smart-btn px-4 py-1.5 rounded-full bg-emeraldCore text-white text-xs font-bold">إعادة الاختبار</button>
+          </div>
+        ` : ''}
+        ${questions.map((q, qi) => `
+          <div class="p-4 rounded-2xl bg-appBg border border-lineSubtle space-y-3">
+            <div class="text-sm font-extrabold text-velvetNavy">${qi + 1}. ${q.q}</div>
+            <div class="space-y-2">
+              ${q.opts.map((opt, oi) => {
+                const picked = picks[qi] === oi;
+                let cls = 'bg-white border-lineSubtle text-velvetNavy';
+                if (graded) {
+                  if (oi === q.ans) cls = 'is-correct';
+                  else if (picked) cls = 'is-wrong';
+                } else if (picked) {
+                  cls = 'is-picked';
+                }
+                return `
+                  <button type="button" ${graded ? 'disabled' : `onclick="pickLessonQuizOpt(${qi}, ${oi})"`}
+                    class="quiz-opt-card ${cls} w-full text-right p-3 rounded-xl border text-xs sm:text-sm font-bold transition">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${graded ? `<div class="p-3 rounded-xl bg-white border border-teal-200/80 text-xs text-emerald-950 leading-relaxed"><strong>التوضيح:</strong> ${q.exp}</div>` : ''}
+          </div>
+        `).join('')}
+        ${!graded ? `
+          <button type="button" onclick="gradeLessonQuiz()" ${allPicked ? '' : 'disabled'}
+            class="smart-btn w-full py-3 rounded-2xl text-sm font-extrabold text-white transition ${allPicked ? 'bg-velvetNavy hover:bg-emeraldCore' : 'bg-slate-300 cursor-not-allowed'}">
+            ${allPicked ? 'تحقق من الإجابات' : 'أجب عن جميع الأسئلة أولاً'}
+          </button>
+        ` : ''}
+      `;
+    }
+
     window.addEventListener('resize', updateNavPill);
     window.onload = () => {
       updateProgressUI();
       navigate('home');
       updateScrollProgress();
     };
+
+    /* ===== Dark / Light Mode Controller ===== */
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      localStorage.setItem('jh_theme', isDark ? 'dark' : 'light');
+    }
+
+    function toggleDarkMode() {
+      const isDark = !document.documentElement.classList.contains('dark');
+      applyTheme(isDark);
+    }
+
+    /* Apply saved theme immediately on load */
+    (function initSavedTheme() {
+      const saved = localStorage.getItem('jh_theme');
+      if (saved === 'dark') applyTheme(true);
+    })();
+
+    /* ===== Live Interactive Network Background Canvas for Hero Slider ===== */
+    let heroNetAnimId = null;
+    function initHeroNetworkCanvas() {
+      const canvas = document.getElementById('hero-network-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (heroNetAnimId) cancelAnimationFrame(heroNetAnimId);
+
+      let width = 0, height = 0;
+      const nodeCount = 28;
+      const maxDist = 135;
+      const nodes = [];
+      const mouse = { x: -999, y: -999 };
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = canvas.width = rect.width || 800;
+        height = canvas.height = rect.height || 220;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      canvas.parentElement.addEventListener('mousemove', (e) => {
+        const r = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - r.left;
+        mouse.y = e.clientY - r.top;
+      });
+      canvas.parentElement.addEventListener('mouseleave', () => {
+        mouse.x = -999;
+        mouse.y = -999;
+      });
+
+      for (let i = 0; i < nodeCount; i++) {
+        nodes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 2 + 1.8
+        });
+      }
+
+      let pulseT = 0;
+      function draw() {
+        if (!document.body.contains(canvas)) return;
+        const isDark = document.documentElement.classList.contains('dark');
+        ctx.clearRect(0, 0, width, height);
+        pulseT += 0.015;
+
+        const nodeColor = isDark ? 'rgba(94, 234, 212, 0.72)' : 'rgba(13, 148, 136, 0.5)';
+        const lineRgb = isDark ? '94, 234, 212' : '13, 148, 136';
+        const packetColor = isDark ? 'rgba(253, 230, 138, 0.85)' : 'rgba(79, 70, 229, 0.65)';
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          /* Connect nearby nodes */
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dx = n.x - m.x;
+            const dy = n.y - m.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * (isDark ? 0.28 : 0.2);
+              ctx.strokeStyle = `rgba(${lineRgb}, ${alpha})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.stroke();
+
+              /* Subtle moving data packet pulse on select links */
+              if ((i + j) % 9 === 0) {
+                const t = (pulseT + (i * 0.17)) % 1;
+                const px = n.x + (m.x - n.x) * t;
+                const py = n.y + (m.y - n.y) * t;
+                ctx.fillStyle = packetColor;
+                ctx.beginPath();
+                ctx.arc(px, py, 1.7, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+
+          /* Connect to cursor */
+          const mdx = n.x - mouse.x;
+          const mdy = n.y - mouse.y;
+          const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+          if (mdist < 140) {
+            ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - mdist / 140) * 0.45})`;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = nodeColor;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        heroNetAnimId = requestAnimationFrame(draw);
+      }
+      draw();
+    }
   </script>
 </body>
 </html>
