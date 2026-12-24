@@ -1,0 +1,3135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بواسطة Jibreel Hamed | أساسيات الشبكات والاتصال</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: IBM Plex Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+          colors: {
+            appBg: '#F8FAFC',
+            cardWhite: '#FFFFFF',
+            velvetNavy: '#334155',
+            emeraldCore: '#0D9488',
+            emeraldSoft: '#F0FDFA',
+            slateInk: '#1E293B',
+            slateMuted: '#64748B',
+            lineSubtle: '#E2E8F0',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Unified pure single-color background — no dual-color gradients anywhere */
+    html {
+      scroll-behavior: auto;
+    }
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: -0.01em;
+    }
+
+    /* Subtle top reading/scroll progress bar */
+    #scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 2.5px;
+      width: 0%;
+      background-color: #0D9488;
+      z-index: 60;
+      transition: width 0.08s linear;
+      box-shadow: 0 0 8px rgba(13, 148, 136, 0.5);
+      pointer-events: none;
+    }
+
+    /* Floating pure white surfaces with soft elevation */
+    .soft-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.12), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+    }
+    .soft-card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 38px -18px rgba(15, 23, 42, 0.16), 0 4px 10px -4px rgba(13, 148, 136, 0.08);
+      border-color: #CBD5E1;
+    }
+
+    /* Tactile Island Card (Dynamic Island feel) */
+    .island-card {
+      position: relative;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FBFDFF 100%);
+      border: 1px solid #E2E8F0;
+      border-radius: 28px;
+      box-shadow: 0 12px 32px -20px rgba(15, 23, 42, 0.14), 0 2px 8px -3px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease, border-color 0.24s ease;
+    }
+    .island-card:hover {
+      transform: translateY(-7px) scale(1.015);
+      box-shadow: 0 28px 50px -22px rgba(15, 23, 42, 0.22), 0 12px 24px -10px rgba(13, 148, 136, 0.2), inset 0 1px 0 #FFFFFF;
+      border-color: rgba(13, 148, 136, 0.42);
+    }
+    .island-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(320px circle at 10% 0%, rgba(13, 148, 136, 0.06), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .island-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Clean keyboard focus ring for accessibility */
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid #0D9488;
+      outline-offset: 2px;
+    }
+
+    /* Animated SVG data pulses & organic app motion */
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 40; }
+      to { stroke-dashoffset: 0; }
+    }
+    .anim-flow {
+      stroke-dasharray: 8 6;
+      animation: dashFlow 1.15s linear infinite;
+    }
+    @keyframes pulseNode {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.82; transform: scale(1.06); }
+    }
+    .anim-node {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseNode 2.2s ease-in-out infinite;
+    }
+    /* Organic liquid card hover */
+    .island-card:active, .smart-btn:active {
+      transform: scale(0.975);
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Glass Header */
+    .glass-header {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: saturate(160%) blur(18px);
+      -webkit-backdrop-filter: saturate(160%) blur(18px);
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    /* Clean Smart Buttons */
+    .smart-btn {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .smart-btn:hover {
+      transform: translateY(-1px);
+    }
+    .smart-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Active nav link */
+    .nav-btn.is-active {
+      background-color: rgba(13, 148, 136, 0.12);
+      color: #0F766E;
+      border: 1px solid rgba(13, 148, 136, 0.25);
+      box-shadow: 0 4px 12px -6px rgba(13, 148, 136, 0.35);
+    }
+
+    /* Instant swap transition */
+    .instant-swap {
+      animation: instantSpring 0.34s cubic-bezier(0.34, 1.36, 0.64, 1) both;
+    }
+    @keyframes instantSpring {
+      0% { opacity: 0; transform: scale(0.975) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    /* Active nav link with soft emerald cloud drop */
+    .nav-btn {
+      position: relative;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-btn:hover {
+      background-color: rgba(13, 148, 136, 0.08);
+      color: #0F766E;
+      transform: translateY(-1px);
+    }
+    .nav-btn.is-active {
+      background: linear-gradient(180deg, rgba(13, 148, 136, 0.16) 0%, rgba(13, 148, 136, 0.09) 100%);
+      color: #0F766E;
+      border: 1px solid rgba(13, 148, 136, 0.28);
+      box-shadow: 0 8px 18px -8px rgba(13, 148, 136, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      animation: navCloudDrop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes navCloudDrop {
+      0% { opacity: 0.65; transform: translateY(-4px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .cap-cloud-panel {
+      background: rgba(248, 250, 252, 0.88);
+      backdrop-filter: saturate(140%) blur(14px);
+      -webkit-backdrop-filter: saturate(140%) blur(14px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 18px 36px -22px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Floating Cloud Dropdown */
+    .cloud-dropdown-menu {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 22px 48px -16px rgba(15, 23, 42, 0.18), 0 4px 14px -4px rgba(15, 23, 42, 0.06);
+      transform-origin: top center;
+      animation: cloudOpen 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes cloudOpen {
+      from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* OSI Layer Row */
+    .osi-layer-btn {
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .osi-layer-btn.is-selected {
+      transform: translateX(-6px);
+      box-shadow: 0 14px 28px -14px rgba(15, 23, 42, 0.28);
+    }
+
+    /* Quiz option cards */
+    .quiz-opt-card {
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .quiz-opt-card:hover {
+      border-color: #0D9488;
+      background-color: #F0FDFA;
+    }
+    .quiz-opt-card.is-picked {
+      background-color: rgba(13, 148, 136, 0.12);
+      color: #0F766E;
+      border-color: #0D9488;
+      box-shadow: 0 6px 14px -8px rgba(13, 148, 136, 0.28);
+    }
+    .quiz-opt-card.is-correct {
+      background-color: #ECFDF5;
+      color: #065F46;
+      border-color: #10B981;
+    }
+    .quiz-opt-card.is-wrong {
+      background-color: #FFF1F2;
+      color: #9F1239;
+      border-color: #F43F5E;
+    }
+
+    .celebrate-pop {
+      animation: celebratePop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes celebratePop {
+      0% { transform: scale(0.95); opacity: 0.6; }
+      60% { transform: scale(1.02); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Smooth accordion reveal for OSI layers & interactive content */
+    @keyframes smoothRevealDown {
+      0% { opacity: 0; transform: translateY(-10px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .smooth-reveal {
+      animation: smoothRevealDown 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Soft cloud hover on OSI layer buttons before selection */
+    .osi-layer-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.24s ease, background-color 0.24s ease;
+    }
+    .osi-layer-btn:not(.is-selected)::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(240, 253, 250, 0.92) 0%, rgba(255, 255, 255, 0) 100%);
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .osi-layer-btn:not(.is-selected):hover::before {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .osi-layer-btn:not(.is-selected):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -14px rgba(13, 148, 136, 0.28);
+      border-color: rgba(13, 148, 136, 0.32);
+    }
+
+    /* Smooth text stagger inside capsule panel */
+    .cap-panel-pulse > * {
+      animation: smoothRevealDown 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .cap-panel-pulse > *:nth-child(2) { animation-delay: 0.05s; }
+    .cap-panel-pulse > *:nth-child(3) { animation-delay: 0.1s; }
+
+    /* Command Palette modal spring animation */
+    @keyframes paletteSpring {
+      0% { opacity: 0; transform: translateY(-14px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .palette-spring {
+      animation: paletteSpring 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Apple-like smooth pill button & card polish */
+    .apple-pill-btn {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+    .apple-pill-btn:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 12px 24px -10px rgba(13, 148, 136, 0.45);
+    }
+    .apple-pill-btn:active {
+      transform: scale(0.96);
+    }
+    .apple-dropzone {
+      transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .apple-dropzone:hover {
+      border-color: #0D9488;
+      background-color: rgba(13, 148, 136, 0.08);
+    }
+    .apple-dropzone:active {
+      transform: scale(0.985);
+    }
+
+    /* Concept Anatomy Card & Semantic Highlighting tokens */
+    .concept-anatomy-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FBFDFF 100%);
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 18px 36px -22px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .sem-chip {
+      display: inline-flex;
+      align-items: center;
+      direction: ltr;
+      unicode-bidi: isolate;
+      vertical-align: baseline;
+      line-height: 1.35;
+      margin: 0 2px;
+    }
+
+    /* ===== Luxury Dark / Light Celestial Toggle & Full Dark Theme ===== */
+    html, body, header, footer, .soft-card, .island-card, .glass-header,
+    .concept-anatomy-card, .cloud-dropdown-menu, .nav-btn, input, select {
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.35s ease,
+                  border-color 0.4s ease,
+                  box-shadow 0.45s ease;
+    }
+
+    /* Rare Celestial Eclipse Toggle Button */
+    .eclipse-toggle {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #FFFFFF, #F1F5F9);
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.14), inset 0 1px 0 #FFFFFF;
+      cursor: pointer;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease, background 0.5s ease, border-color 0.4s ease;
+    }
+    .eclipse-toggle:hover {
+      transform: translateY(-2px) scale(1.06);
+      box-shadow: 0 12px 24px -8px rgba(13, 148, 136, 0.35);
+      border-color: rgba(13, 148, 136, 0.45);
+    }
+    .eclipse-toggle:active {
+      transform: scale(0.92);
+    }
+    .eclipse-orbit {
+      position: absolute;
+      inset: 3px;
+      border-radius: 9999px;
+      border: 1.25px dashed rgba(13, 148, 136, 0.45);
+      animation: orbitSpin 18s linear infinite;
+      transition: border-color 0.5s ease, opacity 0.5s ease;
+      pointer-events: none;
+    }
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .eclipse-svg {
+      width: 22px;
+      height: 22px;
+      overflow: visible;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .eclipse-sun-core {
+      fill: #0D9488;
+      transition: r 0.55s cubic-bezier(0.22, 1, 0.36, 1), fill 0.55s ease;
+    }
+    .eclipse-moon-mask {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate(12px, -12px);
+    }
+    .eclipse-rays {
+      stroke: #D97706;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      transform-origin: center;
+      transition: opacity 0.4s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .eclipse-stars {
+      fill: #5EEAD4;
+      opacity: 0;
+      transform: scale(0.4) rotate(-25deg);
+      transform-origin: center;
+      transition: opacity 0.5s ease 0.15s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    }
+
+    /* Dark Mode Active State for Toggle */
+    html.dark .eclipse-toggle {
+      background: linear-gradient(145deg, #1E293B, #0F172A);
+      border-color: rgba(94, 234, 212, 0.38);
+      box-shadow: 0 0 20px -4px rgba(45, 212, 191, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    html.dark .eclipse-orbit {
+      border-color: rgba(94, 234, 212, 0.55);
+    }
+    html.dark .eclipse-svg {
+      transform: rotate(-18deg) scale(1.06);
+    }
+    html.dark .eclipse-sun-core {
+      fill: #FDE68A;
+    }
+    html.dark .eclipse-moon-mask {
+      transform: translate(4px, -3px);
+    }
+    html.dark .eclipse-rays {
+      opacity: 0;
+      transform: scale(0.3) rotate(45deg);
+    }
+    html.dark .eclipse-stars {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    /* Live Network Canvas Container inside Hero Slider */
+    .hero-network-section {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    #hero-network-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+    .hero-network-foreground {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Comprehensive Dark Mode Overrides (High Contrast & Clear Text Backgrounds) */
+    html.dark body {
+      background-color: #0B1120 !important;
+      color: #F8FAFC !important;
+    }
+    html.dark .glass-header {
+      background: rgba(11, 17, 32, 0.86) !important;
+      border-bottom-color: rgba(148, 163, 184, 0.18) !important;
+    }
+    html.dark footer {
+      background-color: #0F172A !important;
+      border-top-color: rgba(148, 163, 184, 0.18) !important;
+    }
+    html.dark .soft-card {
+      background-color: #111827 !important;
+      border-color: rgba(148, 163, 184, 0.2) !important;
+      box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.75) !important;
+    }
+    html.dark .soft-card-hover:hover {
+      border-color: rgba(45, 212, 191, 0.45) !important;
+    }
+    html.dark .island-card {
+      background: linear-gradient(180deg, #162032 0%, #111827 100%) !important;
+      border-color: rgba(148, 163, 184, 0.2) !important;
+      box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    }
+    html.dark .island-card:hover {
+      border-color: rgba(45, 212, 191, 0.5) !important;
+      box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.85), 0 0 24px -10px rgba(13, 148, 136, 0.4) !important;
+    }
+    html.dark .concept-anatomy-card {
+      background: linear-gradient(180deg, #162032 0%, #0F172A 100%) !important;
+      border-color: rgba(148, 163, 184, 0.22) !important;
+    }
+    html.dark .cloud-dropdown-menu {
+      background: rgba(15, 23, 42, 0.96) !important;
+      border-color: rgba(148, 163, 184, 0.24) !important;
+    }
+
+    /* Tailwind Utility Class Overrides for Clear Readability in Dark Mode */
+    html.dark .bg-white,
+    html.dark .bg-white\/90 {
+      background-color: #162032 !important;
+    }
+    html.dark .bg-appBg,
+    html.dark .bg-appBg\/60,
+    html.dark .bg-appBg\/50,
+    html.dark .bg-appBg\/80 {
+      background-color: #0F172A !important;
+    }
+    html.dark .bg-emeraldSoft,
+    html.dark .bg-emeraldSoft\/80,
+    html.dark .bg-emeraldSoft\/60 {
+      background-color: rgba(13, 148, 136, 0.16) !important;
+      border-color: rgba(45, 212, 191, 0.35) !important;
+    }
+    html.dark .bg-slate-100,
+    html.dark .bg-slate-200 {
+      background-color: #1E293B !important;
+    }
+    html.dark .bg-amber-50\/70,
+    html.dark .bg-amber-50\/90,
+    html.dark .bg-amber-50 {
+      background-color: rgba(245, 158, 11, 0.12) !important;
+      border-color: rgba(245, 158, 11, 0.32) !important;
+    }
+    html.dark .bg-sky-50,
+    html.dark .bg-sky-50\/90 {
+      background-color: rgba(14, 165, 233, 0.14) !important;
+      border-color: rgba(56, 189, 248, 0.32) !important;
+    }
+    html.dark .bg-indigo-50,
+    html.dark .bg-indigo-50\/90 {
+      background-color: rgba(99, 102, 241, 0.16) !important;
+      border-color: rgba(129, 140, 248, 0.34) !important;
+    }
+    html.dark .bg-rose-50 {
+      background-color: rgba(244, 63, 94, 0.15) !important;
+      border-color: rgba(251, 113, 133, 0.34) !important;
+    }
+    html.dark .bg-emerald-50 {
+      background-color: rgba(16, 185, 129, 0.15) !important;
+      border-color: rgba(52, 211, 153, 0.34) !important;
+    }
+
+    /* Text & Border Contrast in Dark Mode */
+    html.dark .text-velvetNavy,
+    html.dark .text-slateInk {
+      color: #F8FAFC !important;
+    }
+    html.dark .text-slateMuted {
+      color: #CBD5E1 !important;
+    }
+    html.dark .text-amber-950\/90,
+    html.dark .text-amber-900,
+    html.dark .text-amber-800 {
+      color: #FDE68A !important;
+    }
+    html.dark .text-sky-900,
+    html.dark .text-sky-800,
+    html.dark .text-sky-700 {
+      color: #BAE6FD !important;
+    }
+    html.dark .text-indigo-900,
+    html.dark .text-indigo-800,
+    html.dark .text-indigo-700 {
+      color: #C7D2FE !important;
+    }
+    html.dark .text-emerald-950,
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-700 {
+      color: #A7F3D0 !important;
+    }
+    html.dark .text-rose-800,
+    html.dark .text-rose-700 {
+      color: #FECDD3 !important;
+    }
+    html.dark .border-lineSubtle,
+    html.dark .border-slate-100,
+    html.dark .border-slate-200 {
+      border-color: rgba(148, 163, 184, 0.18) !important;
+    }
+    html.dark .nav-btn.is-active {
+      background: linear-gradient(180deg, rgba(13, 148, 136, 0.28) 0%, rgba(13, 148, 136, 0.14) 100%) !important;
+      color: #5EEAD4 !important;
+      border-color: rgba(94, 234, 212, 0.4) !important;
+    }
+    html.dark .sem-chip {
+      background-color: rgba(56, 189, 248, 0.16) !important;
+      color: #7DD3FC !important;
+      border-color: rgba(56, 189, 248, 0.35) !important;
+    }
+    html.dark input,
+    html.dark select {
+      color: #F8FAFC !important;
+    }
+    html.dark .quiz-opt-card.is-picked {
+      background-color: rgba(13, 148, 136, 0.24) !important;
+      color: #99F6E4 !important;
+      border-color: #2DD4BF !important;
+    }
+
+    /* ===== تحسينات التوافق مع آيفون وأندرويد ===== */
+    html, body {
+      min-height: 100dvh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* دعم الحواف الآمنة (Notch & Home Indicator) في آيفون */
+    header.glass-header {
+      padding-top: env(safe-area-inset-top);
+      height: calc(64px + env(safe-area-inset-top));
+    }
+    nav.md\:hidden {
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+
+    /* منع التكبير التلقائي المزعج في Safari (iOS) عند الكتابة في الحقول */
+    @media (max-width: 767px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
+
+    /* منع تعليق تأثيرات Hover على شاشات اللمس */
+    @media (hover: none) {
+      .island-card:hover,
+      .soft-card-hover:hover,
+      .smart-btn:hover {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Reading / Scroll Progress Bar -->
+  <div id="scroll-progress-bar"></div>
+
+  <!-- Fixed Glass Header -->
+  <header class="glass-header fixed top-0 inset-x-0 z-50 h-16 sm:h-[72px]">
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
+      
+      <!-- Brand (Right) -->
+      <button onclick="navigate('home')" class="flex items-center gap-3 text-right shrink-0 group">
+        <div class="w-10 h-10 rounded-2xl bg-emeraldSoft border border-teal-200/80 text-emeraldCore flex items-center justify-center shadow-sm group-hover:bg-emeraldCore group-hover:text-white transition-colors">
+          <i class="fa-solid fa-network-wired text-sm"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm sm:text-base font-extrabold text-velvetNavy">بواسطة <span dir="ltr" class="inline-block">Jibreel Hamed</span></div>
+          <div class="text-[11px] font-medium text-slateMuted hidden sm:block">أساسيات الشبكات والاتصال</div>
+        </div>
+      </button>
+
+      <!-- Center Nav Links -->
+      <nav id="desktop-nav" class="hidden md:flex items-center gap-1 bg-appBg p-1 rounded-full border border-lineSubtle">
+        <button data-nav="home" onclick="navigate('home')" class="nav-btn smart-btn is-active px-4 py-1.5 text-xs font-bold rounded-full text-slateMuted hover:text-velvetNavy">الرئيسية</button>
+        <button data-nav="lessons" onclick="navigate('lessons')" class="nav-btn smart-btn px-4 py-1.5 text-xs font-bold rounded-full text-slateMuted hover:text-velvetNavy">جميع الدروس</button>
+        <button data-nav="files" onclick="navigate('files')" class="nav-btn smart-btn px-4 py-1.5 text-xs font-bold rounded-full text-slateMuted hover:text-velvetNavy">ملفات المعلم</button>
+        <button data-nav="quiz" onclick="navigate('quiz')" class="nav-btn smart-btn px-4 py-1.5 text-xs font-bold rounded-full text-slateMuted hover:text-velvetNavy">الاختبارات</button>
+        <button data-nav="bagrut" onclick="navigate('bagrut')" class="nav-btn smart-btn px-4 py-1.5 text-xs font-bold rounded-full text-slateMuted hover:text-velvetNavy">البجروت السابق</button>
+      </nav>
+
+      <!-- Actions (Left): Dark/Light Toggle + Smart Quick-Search + Progress Cloud -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Rare Celestial Eclipse Dark/Light Mode Toggle -->
+        <button id="theme-toggle-btn" onclick="toggleDarkMode()" title="تبديل الوضع الليلي والنهاري" aria-label="تبديل الوضع الليلي والنهاري" class="eclipse-toggle">
+          <span class="eclipse-orbit"></span>
+          <svg class="eclipse-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <mask id="eclipse-mask">
+                <rect x="0" y="0" width="24" height="24" fill="white" />
+                <circle class="eclipse-moon-mask" cx="12" cy="12" r="5.5" fill="black" />
+              </mask>
+            </defs>
+            <!-- Sun / Moon Core -->
+            <circle class="eclipse-sun-core" cx="12" cy="12" r="5.6" mask="url(#eclipse-mask)" />
+            <!-- Sun Rays -->
+            <g class="eclipse-rays">
+              <line x1="12" y1="2.2" x2="12" y2="4.2" />
+              <line x1="12" y1="19.8" x2="12" y2="21.8" />
+              <line x1="2.2" y1="12" x2="4.2" y2="12" />
+              <line x1="19.8" y1="12" x2="21.8" y2="12" />
+              <line x1="5.07" y1="5.07" x2="6.49" y2="6.49" />
+              <line x1="17.51" y1="17.51" x2="18.93" y2="18.93" />
+              <line x1="18.93" y1="5.07" x2="17.51" y2="6.49" />
+              <line x1="6.49" y1="17.51" x2="5.07" y2="18.93" />
+            </g>
+            <!-- Night Stars -->
+            <g class="eclipse-stars">
+              <circle cx="17.8" cy="6.2" r="1.2" />
+              <circle cx="6.2" cy="17.5" r="0.9" />
+              <path d="M18.5 13.5L19 14.8L20.3 15.3L19 15.8L18.5 17.1L18 15.8L16.7 15.3L18 14.8Z" />
+            </g>
+          </svg>
+        </button>
+        <!-- Smart Quick-Search Button -->
+        <button onclick="openCommandPalette()" title="بحث سريع (Ctrl+K)" class="smart-btn flex items-center gap-2 px-3 py-2 rounded-full bg-white hover:bg-emeraldSoft border border-lineSubtle shadow-sm text-xs font-bold text-slateMuted hover:text-emeraldCore">
+          <i class="fa-solid fa-magnifying-glass text-emeraldCore text-xs"></i>
+          <span class="hidden lg:inline text-velvetNavy">بحث سريع</span>
+          <kbd dir="ltr" class="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded-md bg-appBg border border-lineSubtle text-[10px] font-mono text-slateMuted">Ctrl+K</kbd>
+        </button>
+
+        <!-- Progress Cloud -->
+        <div class="relative shrink-0" id="progress-cloud-wrap">
+          <button onclick="toggleProgressPopover(event)" class="smart-btn flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-emeraldSoft border border-lineSubtle shadow-sm text-xs font-bold text-velvetNavy">
+            <i class="fa-solid fa-cloud text-emeraldCore"></i>
+            <span class="hidden sm:inline">التقدم</span>
+            <span id="cloud-pct" class="font-mono text-emeraldCore">0%</span>
+          </button>
+
+          <!-- Dropdown Popover -->
+          <div id="progress-popover" class="hidden cloud-dropdown-menu absolute left-0 mt-3 w-72 sm:w-80 rounded-[24px] p-5 z-50 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-extrabold text-velvetNavy">ملخص تقدمك</span>
+              <span id="pop-pct" class="font-mono text-sm font-extrabold text-emeraldCore">0%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+              <div id="pop-bar" class="h-full rounded-full bg-emeraldCore transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="p-3 rounded-2xl bg-appBg border border-lineSubtle">
+                <div id="pop-lessons" class="text-lg font-extrabold font-mono text-velvetNavy">0 / 9</div>
+                <div class="text-[11px] font-medium text-slateMuted">الدروس المكتملة</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-appBg border border-lineSubtle">
+                <div id="pop-quiz" class="text-lg font-extrabold font-mono text-emeraldCore">—</div>
+                <div class="text-[11px] font-medium text-slateMuted">آخر نتيجة اختبار</div>
+              </div>
+            </div>
+            <div class="p-3 rounded-2xl bg-emeraldSoft border border-teal-200/70 flex items-center justify-between text-xs">
+              <span class="font-bold text-emeraldCore"><i class="fa-solid fa-layer-group ml-1"></i>المستوى الحالي</span>
+              <span id="pop-rank" class="font-bold text-velvetNavy">مبتدئ</span>
+            </div>
+            <div id="pop-resume-wrap"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-3 inset-x-3 z-40 glass-header rounded-full border border-lineSubtle shadow-lg px-2 py-1.5 flex items-center justify-around">
+    <button onclick="navigate('home')" class="mob-nav text-[11px] font-bold px-2.5 py-1.5 rounded-full text-velvetNavy flex flex-col items-center gap-0.5">
+      <i class="fa-solid fa-house text-xs"></i><span>الرئيسية</span>
+    </button>
+    <button onclick="navigate('lessons')" class="mob-nav text-[11px] font-bold px-2.5 py-1.5 rounded-full text-slateMuted flex flex-col items-center gap-0.5">
+      <i class="fa-solid fa-book-open text-xs"></i><span>الدروس</span>
+    </button>
+    <button onclick="navigate('files')" class="mob-nav text-[11px] font-bold px-2.5 py-1.5 rounded-full text-slateMuted flex flex-col items-center gap-0.5">
+      <i class="fa-solid fa-folder-open text-xs"></i><span>الملفات</span>
+    </button>
+    <button onclick="navigate('quiz')" class="mob-nav text-[11px] font-bold px-2.5 py-1.5 rounded-full text-slateMuted flex flex-col items-center gap-0.5">
+      <i class="fa-solid fa-circle-check text-xs"></i><span>الاختبار</span>
+    </button>
+    <button onclick="navigate('bagrut')" class="mob-nav text-[11px] font-bold px-2.5 py-1.5 rounded-full text-slateMuted flex flex-col items-center gap-0.5">
+      <i class="fa-solid fa-file-signature text-xs"></i><span>البجروت</span>
+    </button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-grow pt-20 sm:pt-24 pb-28 md:pb-16 w-full">
+    <div id="app-view" class="max-w-7xl mx-auto px-4 sm:px-6 space-y-7"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-lineSubtle bg-white py-6 mb-16 md:mb-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between text-xs text-slateMuted">
+      <span>جميع الحقوق محفوظة &copy; 2026 — <strong class="text-velvetNavy">بواسطة <span dir="ltr" class="inline-block">Jibreel Hamed</span></strong> | أساسيات الشبكات والاتصال</span>
+      <button onclick="openPinModal()" title="بوابة المعلم" class="smart-btn w-9 h-9 rounded-full bg-appBg border border-lineSubtle flex items-center justify-center text-slateMuted hover:text-emeraldCore hover:border-emeraldCore">
+        <i class="fa-solid fa-lock text-xs"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Smart Quick-Search / Command Palette Modal -->
+  <div id="command-palette-modal" onclick="if(event.target === this) closeCommandPalette()" class="hidden fixed inset-0 z-50 bg-velvetNavy/40 backdrop-blur-sm flex items-start justify-center p-4 pt-16 sm:pt-24">
+    <div class="palette-spring bg-white rounded-[28px] max-w-2xl w-full shadow-2xl border border-lineSubtle overflow-hidden flex flex-col max-h-[78vh]">
+      <!-- Search Input Bar -->
+      <div class="flex items-center gap-3 px-5 py-4 border-b border-slate-100 bg-appBg/60">
+        <i class="fa-solid fa-magnifying-glass text-emeraldCore text-base shrink-0"></i>
+        <input id="cp-input" type="text" oninput="renderCommandPaletteResults(this.value)" placeholder="ابحث عن درس، طبقة OSI، أو مصطلح (مثال: IP, MAC, DHCP, Fiber, TCP)..." class="w-full bg-transparent text-sm sm:text-base font-bold text-velvetNavy placeholder:text-slateMuted/80 focus:outline-none" />
+        <button onclick="closeCommandPalette()" class="px-2.5 py-1 rounded-xl bg-white border border-lineSubtle text-[11px] font-mono font-bold text-slateMuted hover:text-velvetNavy hover:border-slate-300 shrink-0 transition">ESC</button>
+      </div>
+      <!-- Dynamic Search Results -->
+      <div id="cp-results" class="p-3 sm:p-4 overflow-y-auto space-y-1.5"></div>
+      <!-- Footer Hint -->
+      <div class="px-5 py-2.5 border-t border-slate-100 bg-appBg/50 flex items-center justify-between text-[11px] text-slateMuted">
+        <span><i class="fa-solid fa-bolt text-emeraldCore ml-1"></i>انتقال فوري للدروس وطبقات OSI والمصطلحات</span>
+        <span dir="ltr" class="font-mono hidden sm:inline">Ctrl+K / Esc</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher PIN Modal -->
+  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-velvetNavy/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="instant-swap bg-white rounded-[28px] max-w-sm w-full p-6 shadow-2xl border border-lineSubtle space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-velvetNavy">بوابة المعلم</h3>
+        <button onclick="closePinModal()" class="w-8 h-8 rounded-full bg-appBg text-slateMuted hover:text-velvetNavy flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slateMuted">أدخل الرمز السري الخاص بالمعلم لإدارة ورفع العروض والملفات (الرمز الحالي: 0000).</p>
+      <form onsubmit="verifyPin(event)" class="space-y-3">
+        <input id="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full text-center tracking-widest font-mono text-lg px-4 py-3 rounded-2xl bg-appBg border border-lineSubtle focus:outline-none focus:border-emeraldCore" />
+        <div id="pin-error" class="text-xs font-bold text-rose-600 min-h-[16px]"></div>
+        <button type="submit" class="smart-btn w-full py-3 rounded-2xl bg-velvetNavy hover:bg-emeraldCore text-white text-sm font-bold shadow-sm">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lesson Quiz Modal -->
+  <div id="lesson-quiz-modal" class="hidden fixed inset-0 z-50 bg-velvetNavy/45 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="instant-swap bg-white rounded-[30px] max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-lineSubtle overflow-hidden my-auto">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3 bg-appBg/60">
+        <div>
+          <span id="lqm-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-emeraldSoft text-emeraldCore text-[10px] font-bold border border-teal-200 mb-1">اختبار الدرس</span>
+          <h3 id="lqm-title" class="text-base sm:text-lg font-extrabold text-velvetNavy leading-snug">اختبر فهمك</h3>
+        </div>
+        <button onclick="closeLessonQuiz()" class="w-9 h-9 rounded-full bg-white border border-lineSubtle text-slateMuted hover:text-velvetNavy hover:border-slate-300 flex items-center justify-center shrink-0 transition">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+      <div id="lqm-body" class="p-5 sm:p-6 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- File Preview Modal (For Students & Teacher) -->
+  <div id="file-preview-modal" onclick="if(event.target===this) closeFilePreview()" class="hidden fixed inset-0 z-50 bg-velvetNavy/55 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 transition-all">
+    <div id="fpm-dialog" class="instant-swap bg-white rounded-[28px] max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-lineSubtle overflow-hidden transition-all duration-300">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3 bg-appBg/80">
+        <div class="min-w-0">
+          <span id="fpm-type" class="inline-block px-2.5 py-0.5 rounded-full bg-emeraldSoft text-emeraldCore text-[10px] font-bold border border-teal-200 mb-1">معاينة الملف</span>
+          <h3 id="fpm-title" class="text-sm sm:text-base font-extrabold text-velvetNavy truncate">عنوان الملف</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="fpm-fullscreen-btn" onclick="togglePreviewFullscreen()" title="تكبير كامل" class="smart-btn px-3 py-2 rounded-full bg-white hover:bg-emeraldSoft border border-lineSubtle text-velvetNavy hover:text-emeraldCore text-xs font-bold inline-flex items-center gap-1.5">
+            <i id="fpm-fs-icon" class="fa-solid fa-expand text-[11px]"></i>
+            <span class="hidden sm:inline" id="fpm-fs-label">تكبير كامل</span>
+          </button>
+          <a id="fpm-download-btn" href="#" download class="smart-btn px-4 py-2 rounded-full bg-emeraldCore hover:bg-velvetNavy text-white text-xs font-bold inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-download text-[11px]"></i>
+            <span class="hidden sm:inline">تنزيل</span>
+          </a>
+          <button onclick="closeFilePreview()" title="إغلاق" class="w-9 h-9 rounded-full bg-white border border-lineSubtle text-slateMuted hover:text-velvetNavy flex items-center justify-center">
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+      </div>
+      <div id="fpm-body" class="p-3 sm:p-4 overflow-y-auto flex-1 bg-slate-100 flex items-center justify-center min-h-[340px]"></div>
+    </div>
+  </div>
+
+  <!-- Global Upload Success Toast Notification -->
+  <div id="upload-toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[70] instant-swap">
+    <div class="px-5 py-3 rounded-full bg-velvetNavy text-white shadow-2xl border border-emeraldCore/40 flex items-center gap-2.5 text-xs sm:text-sm font-bold">
+      <span class="w-6 h-6 rounded-full bg-emeraldCore text-white flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-check text-[11px]"></i>
+      </span>
+      <span id="upload-toast-text">تم رفع الملف بنجاح!</span>
+    </div>
+  </div>
+
+  <script>
+    const TEACHER_PIN = '0000';
+
+    const state = {
+      view: 'home',
+      activeLessonId: 1,
+      heroSlide: 0,
+      heroTimer: null,
+      doneLessons: JSON.parse(localStorage.getItem('jh_done_lessons') || '[]'),
+      lastVisited: JSON.parse(localStorage.getItem('jh_last_visited') || 'null'),
+      quizScore: localStorage.getItem('jh_quiz_score'),
+      isTeacher: false,
+      bitState: [0, 0, 1, 0, 1, 0, 1, 0],
+      topoMode: 'star',
+      msgMode: 'unicast',
+      cableMode: 'utp',
+      devSimMode: 'switch',
+      hierLayer: 'all',
+      dhcpStep: 0,
+      ethStep: 'listen',
+      lessonQuizState: { lessonId: null, questions: [], picks: {}, graded: false },
+      fileToastTimer: null,
+      osiSelectedLayer: 7,
+      cliHostname: 'Switch',
+      cliHistory: ['Switch> enable', 'Switch# configure terminal', 'Switch(config)# '],
+      fileFilter: 'all',
+      fileSearch: '',
+      activeQuizSet: [],
+      quizSelections: {},
+      quizGraded: false
+    };
+
+    const bitColors = [
+      { w: 128, bg: '#EEF2FF', border: '#6366F1', text: '#3730A3' },
+      { w: 64,  bg: '#F0F9FF', border: '#0EA5E9', text: '#075985' },
+      { w: 32,  bg: '#F0FDFA', border: '#0D9488', text: '#115E59' },
+      { w: 16,  bg: '#ECFDF5', border: '#10B981', text: '#065F46' },
+      { w: 8,   bg: '#FFFBEB', border: '#F59E0B', text: '#92400E' },
+      { w: 4,   bg: '#FFF7ED', border: '#F97316', text: '#9A3412' },
+      { w: 2,   bg: '#FDF2F8', border: '#EC4899', text: '#9D174D' },
+      { w: 1,   bg: '#F5F3FF', border: '#8B5CF6', text: '#5B21B6' }
+    ];
+
+    const binaryCustomSvg = `
+      <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="36" height="36" rx="13" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+        <rect x="9.5" y="10.5" width="8.5" height="11" rx="4.25" stroke="#0D9488" stroke-width="2.2"/>
+        <path d="M24.5 13L27.5 10.5V21.5" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24 21.5H30.5" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M12.5 27.5L14.5 26V31" stroke="#0D9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+        <circle cx="26.5" cy="28.5" r="2.6" stroke="#0D9488" stroke-width="1.7" opacity="0.8"/>
+      </svg>
+    `;
+
+    const lessons = [
+      {
+        id: 1, badge: '1', title: 'مقدمة في الشبكات والطوبولوجيا',
+        short: 'تعريف الشبكة، أقسامها (LAN/WAN/MAN)، P2P والطوبولوجيا الفيزيائية والمنطقية.',
+        icon: 'fa-network-wired', accent: '#0284C7', labLabel: '',
+        capsules: [
+          { t: 'تعريف الشبكة وأقسامها', d: 'الشبكة هي اتصال جهازين أو أكثر لتبادل البيانات ومشاركة الموارد. تُقسم جغرافياً إلى: LAN (محلية داخل مختبر أو مبنى)، MAN (مدينة كاملة)، و WAN (واسعة تربط مدناً ودولاً مثل الإنترنت).', ex: 'مثال: مختبر المدرسة شبكة LAN، بينما الإنترنت هو أكبر شبكة WAN في العالم.' },
+          { t: 'نظير لنظير (P2P) والخادم', d: 'في شبكة Peer-to-Peer يتساوى الجهازان في الصلاحيات فيكون كل جهاز مرسلاً ومستقبلاً ومزوداً للملفات. أما في Client-Server فيوجد خادم مركزي قوي يخدم جميع الأجهزة.', ex: 'مثال: مشاركة ملف مباشرة بين حاسوبين في الصف (P2P) مقابل الدخول لموقع وزارة التربية (Client-Server).' },
+          { t: 'الفيزيائية مقابل المنطقية', d: 'الطوبولوجيا الفيزيائية تصف الشكل الحقيقي للكوابل ومواقع الأجهزة في الغرفة. أما المنطقية فتصف المسار الذي تسلكه الإشارات والبيانات فعلياً داخل الشبكة.', ex: 'قد تكون الشبكة فيزيائياً على شكل نجمة (Star) باستخدام سويتش، لكنها منطقياً تتبادل الإشارات وكأنها حلقة أو ناقل.' },
+          { t: 'أنواع الطوبولوجيا', d: 'أشهر الأشكال: Star (نجمة - الأسهل والأكثر شيوعاً)، Bus (ناقل - كابل مشترك)، Ring (حلقة - إشارة دائرية)، و Mesh (شبكية - كل جهاز متصل بأكثر من مسار لاعتمادية عالية).', ex: 'تعطل كابل واحد في Star يؤثر على جهاز واحد فقط، بينما تعطل الكابل الرئيسي في Bus يوقف الشبكة كلها.' }
+        ],
+        quizIdx: 0
+      },
+      {
+        id: 2, badge: '2', title: 'عناصر الاتصال وأنواع الرسائل',
+        short: 'المصدر والقناة والهدف، وأنواع الرسائل: Unicast و Multicast و Broadcast.',
+        icon: 'fa-tower-broadcast', accent: '#7C3AED', labLabel: '',
+        capsules: [
+          { t: 'المصدر، القناة، الهدف', d: 'يتكون أي اتصال في الشبكة من 3 عناصر أساسية: المصدر (Source - الذي يُنشئ ويرسل الرسالة)، القناة (Channel - الوسيط المادي أو اللاسلكي الذي تنتقل فيه الإشارة)، والهدف (Destination - الجهاز الذي يستقبل الرسالة ويفهمها).', ex: 'عندما ترسل رسالة لزميلك: جهازك هو المصدر، الواي فاي هو القناة، وهاتفه هو الهدف.' },
+          { t: 'Unicast (أحادي)', d: 'إرسال رسالة من جهاز واحد إلى جهاز واحد محدد فقط (واحد لواحد). وهو النوع الأكثر استخداماً في تصفح الإنترنت وإرسال الرسائل الخاصة.', ex: 'مثال: تحميل صفحة ويب من خادم معين إلى حاسوبك فقط.' },
+          { t: 'Multicast (متعدد)', d: 'إرسال رسالة من جهاز واحد إلى مجموعة محددة ومشتركة من الأجهزة فقط (واحد لمجموعة) دون إزعاج باقي أجهزة الشبكة.', ex: 'مثال: بث مباشر لمباراة أو محاضرة يصل فقط للأجهزة المنضمة لقناة البث.' },
+          { t: 'Broadcast (بث عام)', d: 'إرسال رسالة من جهاز واحد إلى جميع الأجهزة الموجودة في نفس الشبكة المحلية دفعة واحدة (واحد للكل).', ex: 'مثال: جهاز يسأل كل أجهزة الشبكة عن عنوان MAC لجهاز آخر عبر بروتوكول ARP.' }
+        ],
+        quizIdx: 3
+      },
+      {
+        id: 3, badge: '3', title: 'لغة الآلة والأنظمة الرقمية',
+        short: 'العب بمفاتيح البتات الثمانية واكتشف التحويل بين العشري والثنائي والسادس عشر.',
+        icon: 'custom-binary', accent: '#0D9488', labLabel: '',
+        capsules: [
+          { t: 'النظام الثنائي (Binary)', d: 'لغة الحاسوب الأساسية وتعتمد على رقمين فقط: 0 (إيقاف) و 1 (تشغيل). كل خانة لها وزن من قوى العدد 2 (128, 64, 32, 16, 8, 4, 2, 1).', ex: 'الرقم 5 في العشري يساوي 101 في الثنائي (4 + 0 + 1).' },
+          { t: 'السادس عشر (Hex)', d: 'يختصر الأرقام الثنائية الطويلة باستخدام 0-9 و A-F (حيث A=10 حتى F=15). ويُستخدم بكثرة في عناوين MAC و IPv6.', ex: 'كل 4 بتات ثنائية (1111) تساوي خانة واحدة (F).' },
+          { t: 'التحويل العكسي والتحدي', d: 'جرّب بنفسك تشغيل مفاتيح البتات الثمانية لبناء الأرقام، أو استخدم أداة التحويل العكسي المباشر مع شرح الخطوات.', ex: 'مثال عكسي: 2A في السادس عشر = (2×16) + (10×1) = 42 بالعشري.', highlight: true }
+        ],
+        quizIdx: 4
+      },
+      {
+        id: 4, badge: '4', title: 'الكوابل والوسيط المادي في الشبكات',
+        short: 'مقارنة تفاعلية بين الكابل المحوري، المزدوج المجدول، والألياف الضوئية.',
+        icon: 'fa-plug', accent: '#D97706', labLabel: '',
+        capsules: [
+          { t: 'الكابل المحوري (Coaxial)', d: 'يتكون من موصل نحاسي مركزي محاط بطبقة عازلة وشبكة معدنية للحماية من التشويش وغلاف خارجي. كان يُستخدم في الشبكات القديمة وخدمات التلفاز والإنترنت المنزلي.', ex: 'مقاومة جيدة للتشويش لكنه صلب وأصعب في التمديد من الكوابل الحديثة.' },
+          { t: 'المزدوج المجدول (Twisted Pair)', d: 'أكثر الكوابل انتشاراً في الشبكات المحلية (LAN). يحتوي على 4 أزواج من الأسلاك النحاسية المجدولة لتقليل التداخل الكهرومغناطيسي. أنواعه: UTP (غير مغلف) و STP (مغلف بحماية إضافية).', ex: 'يستخدم موصل RJ-45 وتصل مسافته القصوى القياسية إلى 100 متر.' },
+          { t: 'الألياف الضوئية (Fiber Optics)', d: 'ينقل البيانات على شكل نبضات ضوئية داخل خيوط دقيقة جداً من الزجاج أو البلاستيك. يوفر سرعات فائقة جداً ومسافات طويلة تصل لكيلومترات مع مناعة تامة ضد التشويش الكهربائي.', ex: 'يُستخدم لربط المباني والشركات وكوابل الإنترنت الرئيسية بين القارات.' }
+        ],
+        quizIdx: 6
+      },
+      {
+        id: 5, badge: '5', title: 'الإيثرنت والعنوان الفيزيائي (MAC)',
+        short: 'طرق إرسال البيانات، بروتوكولات الوصول للشبكة، وتشريح إطار Ethernet.',
+        icon: 'fa-ethernet', accent: '#0F172A', labLabel: '',
+        capsules: [
+          { t: 'بروتوكول Ethernet والوصول', d: 'Ethernet هو المعيار الأكثر انتشاراً في الشبكات المحلية السلكية. ولضمان عدم تداخل الإشارات في الوسيط المشترك تُستخدم بروتوكولات وصول مثل CSMA/CD (في الإيثرنت القديم لاكتشاف التصادم) و CSMA/CA (في Wi-Fi لتجنب التصادم).', ex: 'في الشبكات الحديثة مع Switch يعمل الاتصال بوضع Full-Duplex دون تصادم.' },
+          { t: 'العنوان الفيزيائي (MAC)', d: 'عنوان فريد مكوّن من 48 بتاً (12 خانة بالسادس عشر) يُحرق على بطاقة الشبكة (NIC) من المصنع ولا يتغير. يُستخدم لإيصال الإطار داخل الشبكة المحلية فقط.', ex: 'مثال: AA:BB:CC:11:22:33 (أول 6 خانات تعرّف الشركة المصنّعة).' },
+          { t: 'بنية إطار الإيثرنت (Frame)', d: 'عند إرسال البيانات عبر الإيثرنت تُغلّف في إطار (Frame) يحتوي على MAC الوجهة، MAC المصدر، حقل النوع، البيانات، وحقل FCS لاكتشاف الأخطاء أثناء النقل.', ex: 'إذا وصل الإطار وكان فحص FCS خاطئاً يتم التخلص منه.' }
+        ],
+        quizIdx: 7
+      },
+      {
+        id: 6, badge: '6', title: 'أجهزة الشبكة (Hub & Switch)',
+        short: 'منطقة التصادم (Collision Domain) وآلية عمل السويتش والهاب من الصفر.',
+        icon: 'fa-server', accent: '#0891B2', labLabel: '',
+        capsules: [
+          { t: 'الموزع (Hub) والتصادم', d: 'الـ Hub جهاز قديم يعمل في الطبقة الفيزيائية (Layer 1). عند وصول إشارة إليه يكررها لجميع المنافذ دون تمييز، مما يجعل جميع الأجهزة في «منطقة تصادم واحدة» (Collision Domain) ويبطئ الشبكة.', ex: 'إذا أرسل جهازان معاً عبر Hub يحدث تصادم (Collision) وتتلف البيانات.' },
+          { t: 'السويتش (Switch) وجدول MAC', d: 'يعمل السويتش في الطبقة الثانية (Layer 2). يتعلم عناوين MAC للأجهزة المتصلة بكل منفذ ويحفظها في MAC Address Table، ثم يرسل الإطار للجهاز المقصود فقط (كل منفذ يُعد منطقة تصادم مستقلة).', ex: 'عند استقبال رسالة Broadcast يمررها السويتش لجميع المنافذ عدا المنفذ الذي أتت منه.' }
+        ],
+        quizIdx: 8
+      },
+      {
+        id: 7, badge: '7', title: 'عنوان IP، خادم DHCP وبروتوكول ARP',
+        short: 'مبنى IP، الفرق العميق بين IP و MAC، العناوين الخاصة/العامة، DHCP و ARP.',
+        icon: 'fa-address-card', accent: '#059669', labLabel: '',
+        capsules: [
+          { t: 'مبنى IP وأقسامه', d: 'عنوان IP هو عنوان منطقي فريد على الشبكة يحدد موقع الجهاز. يتكون IPv4 من 32 بتاً (4 أرقام عشرية 0-255) وينقسم إلى قسمين: جزء الشبكة (Network ID) وجزء المضيف (Host ID) ويُحددان بواسطة قناع الشبكة (Subnet Mask).', ex: 'في 192.168.1.10/24: الجزء 192.168.1 هو الشبكة، والرقم 10 هو الجهاز.' },
+          { t: 'الفرق العميق: IP مقابل MAC', d: 'عنوان IP منطقي وقابل للتغيير (مثل عنوان منزلك عند الانتقال) ويُستخدم للتوجيه بين الشبكات المختلفة عبر الراوتر. أما عنوان MAC فهو فيزيائي ثابت مطبوع على بطاقة الشبكة (مثل رقم هويتك) ويُستخدم لإيصال الإطار داخل الشبكة المحلية فقط. أثناء انتقال الحزمة بين شبكتين: يبقى IP المصدر والوجهة ثابتين، بينما يتغير MAC المصدر والوجهة في كل قفزة عبر راوتر.', ex: 'IP يقول «من أين وإلى أي شبكة»، بينما MAC يقول «إلى أي جهاز مجاور في هذه الشبكة الآن».', highlight: true },
+          { t: 'الخاصة (Private) والعامة (Public)', d: 'العناوين الخاصة (Private) تُستخدم داخل الشبكات المنزلية والمدرسية (مثل 192.168.x.x و 10.x.x.x) ولا تُوجّه مباشرة للإنترنت. أما العامة (Public) فهي فريدة عالمياً وتُستخدم على الإنترنت.', ex: 'كما تُصنّف عناوين IP حسب طريقة الوصول إلى: Unicast و Multicast و Broadcast.' },
+          { t: 'Static مقابل Dynamic و DHCP', d: 'العنوان الثابت (Static) يُكتب يدوياً ولا يتغير (مناسب للخوادم والطابعات). المتغير (Dynamic) يُمنح تلقائياً عبر خادم DHCP بأربع خطوات تُعرف بـ DORA (Discover, Offer, Request, Acknowledge).', ex: 'بفضل DHCP يتصل هاتفك بالواي فاي ويحصل على IP فوراً دون إعداد يدوي.' },
+          { t: 'بروتوكول ARP', d: 'بروتوكول يربط بين العنوان المنطقي (IP) والعنوان الفيزيائي (MAC). عندما يعرف جهازك عنوان IP للهدف لكنه يجهل عنوان MAC يرسل طلب Broadcast: «من يملك هذا الـ IP؟» فيرد الهدف بعنوان MAC الخاص به.', ex: 'يُحفظ الرد في جدول ARP Cache لاستخدامه لاحقاً بسرعة.' }
+        ],
+        quizIdx: 9
+      },
+      {
+        id: 8, badge: '8', title: 'التوجيه، الراوتر وطبقات الشبكة',
+        short: 'الراوتر، رزمة المعلومات (Packet)، البوابة الافتراضية، والطبقات الهرمية الثلاث.',
+        icon: 'fa-route', accent: '#4F46E5', labLabel: '',
+        capsules: [
+          { t: 'الراوتر (Router) والرزمة', d: 'الراوتر جهاز يعمل في الطبقة الثالثة (Layer 3) يربط بين شبكات مختلفة. يقرأ عنوان IP الموجود في رزمة المعلومات (Packet) ويختار أفضل مسار لإيصالها إلى شبكتها الهدف عبر جدول التوجيه.', ex: 'يربط الراوتر شبكة مدرستك المحلية بشبكة الإنترنت العالمية.' },
+          { t: 'البوابة الافتراضية (Default Gateway)', d: 'هي عنوان IP لمنفذ الراوتر المتصل بشبكتك المحلية. عندما يريد جهازك إرسال Packet إلى شبكة خارجية يرسلها أولاً إلى البوابة الافتراضية.', ex: 'غالباً يكون عنوانها الأول أو الأخير في الشبكة مثل 192.168.1.1.' },
+          { t: 'الطبقات الهرمية للشبكة', d: 'تُصمَّم الشبكات الكبيرة في 3 طبقات: طبقة الوصول (Access - ربط أجهزة المستخدمين عبر Switch)، طبقة التوزيع (Distribution - تجميع الشبكات وتطبيق السياسات)، وطبقة النواة (Core - نقل بيانات سريع جداً بين التوزيع).', ex: 'هذا التصميم يجعل الشبكة سهلة التوسعة والإدارة واكتشاف الأعطال.' }
+        ],
+        quizIdx: 11
+      },
+      {
+        id: 9, badge: '9', title: 'نموذجا TCP/IP و OSI وبروتوكولات النقل',
+        short: 'فهم عميق لطبقات TCP/IP الأربع وربطها بـ OSI السبع ومقارنة TCP و UDP.',
+        icon: 'fa-layer-group', accent: '#0D9488', labLabel: '',
+        capsules: [
+          { t: 'نموذج TCP/IP (4 طبقات)', d: 'النموذج العملي المستخدم فعلياً في الإنترنت، ويتكون من 4 طبقات متسلسلة: 1) التطبيق (Application) 2) النقل (Transport) 3) الإنترنت (Internet) 4) الوصول للشبكة (Network Access).', ex: 'تنتقل البيانات من التطبيق للأسفل عند الإرسال، وتُفكّك للأعلى عند الاستقبال.' },
+          { t: 'الربط مع نموذج OSI', d: 'نموذج OSI التعليمي يفصل العملية إلى 7 طبقات أكثر دقة. تقابل طبقات 5 و 6 و 7 طبقة Application في TCP/IP، وتقابل طبقتا 1 و 2 طبقة Network Access.', ex: 'رحلة تغليف البيانات (PDU): Data ← Segment ← Packet ← Frame ← Bits.' },
+          { t: 'مقارنة TCP و UDP', d: 'في طبقة النقل: TCP بروتوكول موثوق يضمن وصول جميع الحزم بالترتيب ويعيد إرسال المفقود (للويب والملفات). UDP سريع بدون تأكيد وصول (للمكالمات الصوتية والبث المباشر والألعاب).', ex: 'تحميل ملف PDF يحتاج دقة TCP، بينما بث مباراة مباشرة يفضل سرعة UDP.' }
+        ],
+        quizIdx: 12
+      }
+    ];
+
+    const osiLayers = [
+      { num: 7, en: 'Application', ar: 'طبقة التطبيق', pdu: 'Data', color: '#4F46E5', bg: '#EEF2FF', func: 'أقرب طبقة للمستخدم وتوفر واجهة البرامج للتواصل عبر الشبكة مثل المتصفح والبريد.', protocols: ['HTTP', 'DNS', 'FTP'], devices: ['End Devices'] },
+      { num: 6, en: 'Presentation', ar: 'طبقة التقديم', pdu: 'Data', color: '#7C3AED', bg: '#F5F3FF', func: 'تُترجم البيانات وتُشفّرها (Encryption) وتُضغطها (Compression).', protocols: ['TLS/SSL', 'JPEG', 'UTF-8'], devices: ['أنظمة التشغيل'] },
+      { num: 5, en: 'Session', ar: 'طبقة الجلسة', pdu: 'Data', color: '#C026D3', bg: '#FDF4FF', func: 'تفتح الجلسة وتديرها وتحافظ عليها ثم تنهيها بين جهازين.', protocols: ['NetBIOS', 'RPC'], devices: ['الخوادم'] },
+      { num: 4, en: 'Transport', ar: 'طبقة النقل', pdu: 'Segment', color: '#0284C7', bg: '#F0F9FF', func: 'تضمن سلامة الوصول (TCP) أو السرعة (UDP) باستخدام أرقام المنافذ.', protocols: ['TCP', 'UDP'], devices: ['Firewall'] },
+      { num: 3, en: 'Network', ar: 'طبقة الشبكة', pdu: 'Packet', color: '#0D9488', bg: '#F0FDFA', func: 'تُضيف عناوين IP وتحدد أفضل مسار بين الشبكات المختلفة.', protocols: ['IPv4', 'IPv6', 'ICMP'], devices: ['Router'] },
+      { num: 2, en: 'Data Link', ar: 'طبقة ربط البيانات', pdu: 'Frame', color: '#059669', bg: '#ECFDF5', func: 'تنظم الإطارات داخل الشبكة المحلية باستخدام عناوين MAC.', protocols: ['Ethernet', 'ARP'], devices: ['Switch', 'NIC'] },
+      { num: 1, en: 'Physical', ar: 'الطبقة الفيزيائية', pdu: 'Bits (0/1)', color: '#D97706', bg: '#FFFBEB', func: 'تنقل الأصفار والآحاد كإشارات كهربائية أو ضوئية عبر الوسيط المادي.', protocols: ['UTP', 'Fiber', 'Wi-Fi'], devices: ['الكوابل', 'Hub'] }
+    ];
+
+    /* Key networking terms index for Smart Quick-Search (Command Palette) */
+    const keyTermsIndex = [
+      { term: 'IP / IPv4', desc: 'عنوان منطقي بطول 32 بت يحدد موقع الجهاز على الشبكة.', lessonId: 7, tag: 'مصطلح' },
+      { term: 'MAC Address', desc: 'عنوان فيزيائي ثابت بطول 48 بت مطبوع على بطاقة الشبكة.', lessonId: 5, tag: 'مصطلح' },
+      { term: 'DHCP (DORA)', desc: 'خادم يمنح الأجهزة عنوان IP تلقائياً عبر 4 مراحل.', lessonId: 7, tag: 'بروتوكول' },
+      { term: 'ARP', desc: 'بروتوكول يربط بين عنوان IP وعنوان MAC داخل الشبكة المحلية.', lessonId: 7, tag: 'بروتوكول' },
+      { term: 'TCP', desc: 'بروتوكول نقل موثوق يضمن وصول الحزم بالترتيب.', lessonId: 9, tag: 'بروتوكول' },
+      { term: 'UDP', desc: 'بروتوكول نقل سريع بدون تأكيد وصول (مناسب للبث والمكالمات).', lessonId: 9, tag: 'بروتوكول' },
+      { term: 'Switch', desc: 'جهاز يعمل في الطبقة الثانية ويوجه الإطارات عبر جدول MAC.', lessonId: 6, tag: 'جهاز' },
+      { term: 'Router', desc: 'جهاز يعمل في الطبقة الثالثة ويربط بين شبكات مختلفة.', lessonId: 8, tag: 'جهاز' },
+      { term: 'Hub', desc: 'موزع قديم يكرر الإشارة لجميع المنافذ في منطقة تصادم واحدة.', lessonId: 6, tag: 'جهاز' },
+      { term: 'Fiber Optics', desc: 'الألياف الضوئية تنقل البيانات بنبضات ضوئية ومناعة تامة ضد التشويش.', lessonId: 4, tag: 'كابل' },
+      { term: 'UTP / STP', desc: 'الكابل المزدوج المجدول بموصل RJ-45 ومسافة قياسية 100 متر.', lessonId: 4, tag: 'كابل' },
+      { term: 'Binary', desc: 'النظام الثنائي (0 و 1) ولغة الحاسوب الأساسية.', lessonId: 3, tag: 'نظام رقمي' },
+      { term: 'Hexadecimal', desc: 'النظام السادس عشر (0-9 و A-F) لاختصار الأرقام الثنائية الطويلة.', lessonId: 3, tag: 'نظام رقمي' },
+      { term: 'Unicast', desc: 'إرسال رسالة من جهاز واحد إلى جهاز واحد محدد (1 → 1).', lessonId: 2, tag: 'رسائل' },
+      { term: 'Broadcast', desc: 'بث عام من جهاز واحد إلى جميع أجهزة الشبكة المحلية (1 → All).', lessonId: 2, tag: 'رسائل' }
+    ];
+
+    const quizBank = [
+      { lesson: '1', q: 'ما الفرق بين الطوبولوجيا الفيزيائية والمنطقية؟', opts: ['الفيزيائية لشكل الكوابل، والمنطقية لمسار الإشارة', 'كلاهما نفس الشيء', 'المنطقية لنوع الكابل فقط'], ans: 0, exp: 'الفيزيائية تصف التوصيل الفعلي للأجهزة والمنطقية تصف مسار البيانات.' },
+      { lesson: '1', q: 'ما هي الشبكة التي يتساوى فيها الجهازان في الصلاحيات؟', opts: ['Peer-to-Peer (P2P)', 'WAN', 'Client-Server'], ans: 0, exp: 'في P2P لا يوجد خادم مركزي؛ كل جهاز يرسل ويستقبل ويشارك الموارد.' },
+      { lesson: '2', q: 'أي نوع رسالة يُرسل من جهاز واحد إلى جميع الأجهزة في الشبكة؟', opts: ['Broadcast', 'Unicast', 'Multicast'], ans: 0, exp: 'البث العام Broadcast يصل لجميع الأجهزة داخل الشبكة المحلية.' },
+      { lesson: '2', q: 'أي نوع رسالة يُرسل من جهاز واحد إلى جهاز واحد محدد فقط؟', opts: ['Unicast', 'Broadcast', 'Multicast'], ans: 0, exp: 'Unicast هو اتصال واحد لواحد (One-to-One).' },
+      { lesson: '3', q: 'ما هي قيمة الرقم الثنائي (1010) بالنظام العشري؟', opts: ['10', '8', '12'], ans: 0, exp: 'نجمع أوزان الخانات التي تحتوي على 1: 8 + 2 = 10.' },
+      { lesson: '3', q: 'كم بتاً ثنائياً تُجمّع لتمثيل خانة واحدة في النظام السادس عشر؟', opts: ['4 بتات', '2 بتان', '8 بتات'], ans: 0, exp: 'كل 4 بتات ثنائية تقابل خانة واحدة من 0 إلى F.' },
+      { lesson: '4', q: 'أي كابل ينقل البيانات على شكل نبضات ضوئية؟', opts: ['الألياف الضوئية (Fiber Optics)', 'الكابل المحوري', 'UTP'], ans: 0, exp: 'الألياف الضوئية تنقل الضوء وتقاوم التشويش الكهربائي تماماً.' },
+      { lesson: '5', q: 'كم يبلغ طول عنوان MAC الفيزيائي؟', opts: ['48 بت', '32 بت', '16 بت'], ans: 0, exp: 'عنوان MAC مكوّن من 48 بتاً (12 خانة سادس عشرية).' },
+      { lesson: '6', q: 'أي جهاز يُنشئ منطقة تصادم مستقلة لكل منفذ؟', opts: ['Switch', 'Hub', 'Repeater'], ans: 0, exp: 'السويتش يرسل الإطار للجهاز المقصود فقط فلا يحدث تصادم بين المنافذ.' },
+      { lesson: '7', q: 'أي خادم يمنح الأجهزة عنوان IP تلقائياً؟', opts: ['DHCP', 'ARP', 'DNS'], ans: 0, exp: 'خادم DHCP يوزع عناوين IP تلقائياً وفق خطوات DORA.' },
+      { lesson: '7', q: 'ما وظيفة بروتوكول ARP؟', opts: ['معرفة عنوان MAC المقابل لعنوان IP معروف', 'حذف عناوين IP', 'تشفير كلمات المرور'], ans: 0, exp: 'ARP يربط العنوان المنطقي IP بالعنوان الفيزيائي MAC داخل الشبكة.' },
+      { lesson: '8', q: 'ما الجهاز الذي يربط بين شبكات مختلفة ويقرأ رزمة Packet؟', opts: ['Router', 'Switch', 'Hub'], ans: 0, exp: 'الراوتر يعمل في الطبقة الثالثة ويوجّه الرزم بين الشبكات.' },
+      { lesson: '9', q: 'أي بروتوكول نقل يُفضّل للمكالمات الصوتية والبث المباشر؟', opts: ['UDP', 'TCP', 'HTTP'], ans: 0, exp: 'UDP أسرع وله تأخير أقل لذلك يناسب البث والمكالمات الفورية.' }
+    ];
+
+    const defaultFiles = [
+      { id: 'f1', title: 'عرض تقديمي: مقدمة الشبكات والطوبولوجيا', type: 'عرض تقديمي', desc: 'شرح مصور ومبسط للدرس الأول.' },
+      { id: 'f2', title: 'ورقة عمل: التحويل بين الأنظمة الرقمية', type: 'ملف PDF', desc: 'تمارين متدرجة مع الحل.' },
+      { id: 'f3', title: 'ملخص: مقارنة TCP و UDP ونموذج OSI', type: 'مستند Word', desc: 'ملخص مركز وسهل المراجعة.' }
+    ];
+
+    const defaultBagrut = [];
+
+    function getAllBagrut() { return JSON.parse(localStorage.getItem('jh_bagrut_items') || '[]'); }
+    function getAllFiles() { return [...JSON.parse(localStorage.getItem('jh_apple_files') || '[]'), ...defaultFiles]; }
+
+    function saveLastVisited(view, lessonId = null, label = '') {
+      const payload = { view, lessonId, label };
+      state.lastVisited = payload;
+      localStorage.setItem('jh_last_visited', JSON.stringify(payload));
+    }
+
+    function renderLessonIcon(l) {
+      if (l.icon === 'custom-binary') return binaryCustomSvg;
+      return `<i class="fa-solid ${l.icon} text-lg" style="color:${l.accent}"></i>`;
+    }
+
+    /* Update top emerald scroll/reading progress bar */
+    function updateScrollProgress() {
+      const bar = document.getElementById('scroll-progress-bar');
+      if (!bar) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      bar.style.width = `${pct}%`;
+    }
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+    /* Smart Quick-Search / Command Palette Functions */
+    function openCommandPalette() {
+      const modal = document.getElementById('command-palette-modal');
+      const input = document.getElementById('cp-input');
+      if (!modal || !input) return;
+      modal.classList.remove('hidden');
+      input.value = '';
+      renderCommandPaletteResults('');
+      setTimeout(() => input.focus(), 40);
+    }
+
+    function closeCommandPalette() {
+      const modal = document.getElementById('command-palette-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function jumpToOsiLayer(layerNum) {
+      closeCommandPalette();
+      state.osiSelectedLayer = layerNum;
+      navigate('lesson', 9);
+      setTimeout(() => {
+        const el = document.getElementById(`osi-btn-${layerNum}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 180);
+    }
+
+    function jumpToLessonFromPalette(lessonId) {
+      closeCommandPalette();
+      navigate('lesson', lessonId);
+    }
+
+    function renderCommandPaletteResults(rawQuery) {
+      const box = document.getElementById('cp-results');
+      if (!box) return;
+      const q = (rawQuery || '').trim().toLowerCase();
+
+      const matchedLessons = lessons.filter(l =>
+        !q || l.title.toLowerCase().includes(q) || l.short.toLowerCase().includes(q) || l.badge === q
+      );
+      const matchedOsi = osiLayers.filter(layer =>
+        !q || layer.ar.toLowerCase().includes(q) || layer.en.toLowerCase().includes(q) || layer.pdu.toLowerCase().includes(q) || layer.protocols.some(p => p.toLowerCase().includes(q))
+      );
+      const matchedTerms = keyTermsIndex.filter(item =>
+        !q || item.term.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.tag.toLowerCase().includes(q)
+      );
+
+      let html = '';
+
+      if (matchedLessons.length) {
+        html += `<div class="px-2 pt-1 pb-1 text-[11px] font-extrabold text-slateMuted">الدروس (${matchedLessons.length})</div>`;
+        html += matchedLessons.slice(0, q ? 9 : 4).map(l => `
+          <button type="button" onclick="jumpToLessonFromPalette(${l.id})" class="smart-btn w-full text-right p-3 rounded-2xl hover:bg-emeraldSoft/80 border border-transparent hover:border-teal-200 flex items-center justify-between gap-3 group transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-appBg border border-lineSubtle flex items-center justify-center shrink-0">
+                ${l.icon === 'custom-binary' ? '<span class="font-mono text-xs font-extrabold text-emeraldCore">01</span>' : `<i class="fa-solid ${l.icon} text-xs" style="color:${l.accent}"></i>`}
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-extrabold text-velvetNavy group-hover:text-emeraldCore truncate">${l.badge}. ${l.title}</div>
+                <div class="text-[11px] text-slateMuted truncate">${l.short}</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-left text-[11px] text-slateMuted group-hover:text-emeraldCore shrink-0"></i>
+          </button>
+        `).join('');
+      }
+
+      if (matchedOsi.length && (q || matchedLessons.length)) {
+        html += `<div class="px-2 pt-3 pb-1 text-[11px] font-extrabold text-slateMuted">طبقات OSI (${matchedOsi.length})</div>`;
+        html += matchedOsi.slice(0, q ? 7 : 3).map(layer => `
+          <button type="button" onclick="jumpToOsiLayer(${layer.num})" class="smart-btn w-full text-right p-3 rounded-2xl hover:bg-appBg border border-transparent hover:border-lineSubtle flex items-center justify-between gap-3 group transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-mono font-extrabold text-white shrink-0" style="background-color:${layer.color}">${layer.num}</span>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-extrabold text-velvetNavy truncate">${layer.ar} <span dir="ltr" class="font-mono text-[11px] font-bold text-slateMuted">(${layer.en})</span></div>
+                <div class="text-[11px] text-slateMuted truncate">PDU: ${layer.pdu} • ${layer.protocols.join(', ')}</div>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-appBg border border-lineSubtle text-slateMuted shrink-0">OSI</span>
+          </button>
+        `).join('');
+      }
+
+      if (matchedTerms.length) {
+        html += `<div class="px-2 pt-3 pb-1 text-[11px] font-extrabold text-slateMuted">مصطلحات الشبكات (${matchedTerms.length})</div>`;
+        html += matchedTerms.slice(0, q ? 10 : 4).map(t => `
+          <button type="button" onclick="jumpToLessonFromPalette(${t.lessonId})" class="smart-btn w-full text-right p-3 rounded-2xl hover:bg-emeraldSoft/60 border border-transparent hover:border-teal-200 flex items-center justify-between gap-3 group transition">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span dir="ltr" class="text-xs sm:text-sm font-mono font-extrabold text-velvetNavy group-hover:text-emeraldCore">${t.term}</span>
+                <span class="px-2 py-0.5 rounded-full bg-appBg border border-lineSubtle text-[10px] font-bold text-slateMuted">${t.tag}</span>
+              </div>
+              <div class="text-[11px] text-slateMuted truncate mt-0.5">${t.desc}</div>
+            </div>
+            <span class="text-[10px] font-bold text-emeraldCore shrink-0">درس ${t.lessonId}</span>
+          </button>
+        `).join('');
+      }
+
+      if (!html) {
+        html = `
+          <div class="py-10 text-center space-y-2">
+            <div class="w-11 h-11 rounded-2xl bg-appBg border border-lineSubtle text-slateMuted flex items-center justify-center mx-auto">
+              <i class="fa-solid fa-magnifying-glass text-sm"></i>
+            </div>
+            <div class="text-sm font-extrabold text-velvetNavy">لا توجد نتائج مطابقة</div>
+            <div class="text-xs text-slateMuted">جرّب البحث عن: IP، MAC، DHCP، TCP، Switch، أو Fiber.</div>
+          </div>
+        `;
+      }
+
+      box.innerHTML = html;
+    }
+
+    function updateNavPill() {
+      const target = state.view === 'lesson' ? 'lessons' : state.view;
+      document.querySelectorAll('#desktop-nav .nav-btn').forEach(b => {
+        if (b.dataset.nav === target) {
+          b.classList.add('is-active');
+          b.classList.remove('text-slateMuted');
+        } else {
+          b.classList.remove('is-active');
+          b.classList.add('text-slateMuted');
+        }
+      });
+      // Sync mobile bottom navigation active state
+      const mobMap = { home: 0, lessons: 1, files: 2, quiz: 3, bagrut: 4 };
+      const mobBtns = document.querySelectorAll('.mob-nav');
+      mobBtns.forEach((b, idx) => {
+        if (idx === mobMap[target]) {
+          b.classList.add('text-emeraldCore', 'bg-emeraldSoft');
+          b.classList.remove('text-slateMuted', 'text-velvetNavy');
+        } else {
+          b.classList.remove('text-emeraldCore', 'bg-emeraldSoft');
+          b.classList.add('text-slateMuted');
+        }
+      });
+    }
+
+    function navigate(view, lessonId = null) {
+      state.view = view;
+      if (lessonId) state.activeLessonId = lessonId;
+      if (view === 'lesson') {
+        const cur = lessons.find(x => x.id === state.activeLessonId);
+        if (cur) saveLastVisited('lesson', cur.id, `${cur.badge}. ${cur.title}`);
+      } else if (view === 'files') saveLastVisited('files', null, 'ملفات المعلم');
+      else if (view === 'quiz') saveLastVisited('quiz', null, 'الاختبارات');
+      else if (view === 'bagrut') saveLastVisited('bagrut', null, 'البجروت السابق');
+
+      if (view === 'home') renderHome();
+      else if (view === 'lessons') renderLessonsPage();
+      else if (view === 'lesson') renderLessonDetail(state.activeLessonId);
+      else if (view === 'files') renderFiles();
+      else if (view === 'quiz') renderFullQuiz();
+      else if (view === 'bagrut') renderBagrut();
+      setTimeout(() => { updateNavPill(); updateScrollProgress(); }, 20);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function getHeroSlides() {
+      const files = getAllFiles();
+      const latestFile = files[0];
+      const nextUndone = lessons.find(l => !state.doneLessons.includes(l.id)) || lessons[0];
+      return [
+        { tag: 'أساسيات الشبكات والاتصال', title: latestFile ? latestFile.title : 'ملفات المعلم', desc: 'مكتبة الدروس والعروض في مكان واحد.', cta: 'تصفّح الملفات', action: "navigate('files')", icon: 'fa-folder-open', accent: '#0F172A' },
+        { tag: 'متابعة التعلم', title: `${nextUndone.badge}. ${nextUndone.title}`, desc: 'أكمل الدرس التالي الآن.', cta: 'افتح الدرس', action: `navigate('lesson', ${nextUndone.id})`, icon: 'fa-play', accent: '#0D9488' },
+        { tag: 'مراجعة سريعة', title: 'اختبار شامل للدروس', desc: 'جرّب اختباراً جديداً الآن.', cta: 'ابدأ الاختبار', action: "generateNewQuiz(); navigate('quiz')", icon: 'fa-circle-check', accent: '#4F46E5' }
+      ];
+    }
+
+    function setHeroSlide(idx) {
+      const heroSlides = getHeroSlides();
+      state.heroSlide = idx % heroSlides.length;
+      const box = document.getElementById('hero-slider-content');
+      if (!box) return;
+      const s = heroSlides[state.heroSlide];
+      box.classList.remove('instant-swap');
+      void box.offsetWidth;
+      box.classList.add('instant-swap');
+      box.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-appBg text-[11px] font-bold border border-lineSubtle" style="color:${s.accent}">
+              <i class="fa-solid ${s.icon} text-[10px]"></i>
+              ${s.tag}
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-velvetNavy leading-snug">${s.title}</h2>
+            <p class="text-xs sm:text-sm text-slateMuted leading-relaxed">${s.desc}</p>
+          </div>
+          <div class="shrink-0">
+            <button onclick="${s.action}" class="smart-btn px-6 py-3 rounded-full bg-velvetNavy hover:bg-emeraldCore text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-sm">
+              <span>${s.cta}</span>
+              <i class="fa-solid fa-arrow-left text-xs"></i>
+            </button>
+          </div>
+        </div>
+      `;
+      document.querySelectorAll('.hero-dot').forEach((d, i) => {
+        d.className = i === state.heroSlide
+          ? 'hero-dot w-7 h-2 rounded-full bg-emeraldCore transition-all duration-300'
+          : 'hero-dot w-2 h-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all duration-300';
+      });
+    }
+
+    function startHeroAuto() {
+      clearInterval(state.heroTimer);
+      state.heroTimer = setInterval(() => {
+        if (state.view !== 'home') return;
+        setHeroSlide((state.heroSlide + 1) % 3);
+      }, 6500);
+    }
+
+    function renderHome() {
+      const el = document.getElementById('app-view');
+      const lv = state.lastVisited;
+      const heroSlides = getHeroSlides();
+      el.innerHTML = `
+        <div class="instant-swap space-y-7">
+          <section class="soft-card hero-network-section rounded-[28px] p-6 sm:p-8 space-y-5" onmouseenter="clearInterval(state.heroTimer)" onmouseleave="startHeroAuto()">
+            <canvas id="hero-network-canvas"></canvas>
+            <div class="hero-network-foreground space-y-5">
+              <div id="hero-slider-content" class="instant-swap"></div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <div class="flex items-center gap-2">
+                  ${heroSlides.map((_, i) => `<button onclick="setHeroSlide(${i})" aria-label="شريحة ${i+1}" class="hero-dot ${i === state.heroSlide ? 'w-7 h-2 bg-emeraldCore' : 'w-2 h-2 bg-slate-300'} rounded-full transition-all duration-300"></button>`).join('')}
+                </div>
+                ${lv ? `
+                  <button onclick="navigate('${lv.view}', ${lv.lessonId || 'null'})" class="smart-btn text-[11px] font-bold text-slateMuted hover:text-emeraldCore inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-clock-rotate-left text-emeraldCore"></i>
+                    <span>متابعة: ${lv.label}</span>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h1 class="text-lg sm:text-xl font-extrabold text-velvetNavy">أساسيات الشبكات والاتصال</h1>
+              <button onclick="navigate('lessons')" class="text-xs font-bold text-emeraldCore hover:underline">عرض الكل</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              ${lessons.map(l => {
+                const done = state.doneLessons.includes(l.id);
+                return `
+                  <button onclick="navigate('lesson', ${l.id})" class="island-card group text-right p-5 sm:p-6 flex flex-col justify-between gap-4 overflow-hidden">
+                    <div class="space-y-4">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center ${l.id === 3 ? '' : 'bg-appBg border border-lineSubtle'}">
+                          ${renderLessonIcon(l)}
+                        </div>
+                        <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold bg-appBg text-velvetNavy border border-lineSubtle">${l.badge}</span>
+                      </div>
+                      <h3 class="text-base sm:text-[17px] font-extrabold text-velvetNavy leading-snug group-hover:text-emeraldCore transition">${l.title}</h3>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] font-bold">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        ${done ? '<span class="text-emeraldCore inline-flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> مكتمل</span>' : '<span class="text-slateMuted">افتح الدرس</span>'}
+                      </div>
+                      <span class="w-7 h-7 rounded-full bg-appBg group-hover:bg-velvetNavy group-hover:text-white text-slateMuted flex items-center justify-center transition shrink-0">
+                        <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                      </span>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+      setHeroSlide(state.heroSlide);
+      startHeroAuto();
+      initHeroNetworkCanvas();
+    }
+
+    function renderLessonsPage() {
+      document.getElementById('app-view').innerHTML = `
+        <div class="instant-swap space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-velvetNavy">جميع الدروس</h1>
+              <p class="text-xs sm:text-sm text-slateMuted mt-0.5">${lessons.length} دروس تفاعلية في أساسيات الشبكات والاتصال.</p>
+            </div>
+            <span class="px-4 py-1.5 rounded-full bg-white border border-lineSubtle text-xs font-extrabold text-velvetNavy shadow-sm">
+              <span class="text-emeraldCore font-mono ml-1">${state.doneLessons.length} / ${lessons.length}</span> مكتمل
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${lessons.map(l => {
+              const done = state.doneLessons.includes(l.id);
+              return `
+                <button onclick="navigate('lesson', ${l.id})" class="island-card group w-full text-right p-6 flex flex-col justify-between gap-4 overflow-hidden">
+                  <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                      <div class="w-12 h-12 rounded-2xl flex items-center justify-center ${l.id === 3 ? '' : 'bg-appBg border border-lineSubtle'}">
+                        ${renderLessonIcon(l)}
+                      </div>
+                      <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold bg-velvetNavy text-white">${l.badge}</span>
+                    </div>
+                    <h3 class="text-base sm:text-[17px] font-extrabold text-velvetNavy leading-snug group-hover:text-emeraldCore transition">${l.title}</h3>
+                  </div>
+                  <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold">
+                    <span class="text-slateMuted">${done ? '✓ مكتمل' : 'ابدأ الآن'}</span>
+                    <span class="inline-flex items-center gap-1" style="color:${l.accent}">دخول <i class="fa-solid fa-arrow-left transition group-hover:-translate-x-1"></i></span>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLessonDetail(id) {
+      const l = lessons.find(x => x.id === id) || lessons[0];
+      const nextLesson = lessons.find(x => x.id === l.id + 1);
+      const done = state.doneLessons.includes(l.id);
+      let labHtml = '';
+
+      if (l.id === 1) {
+        labHtml = `
+          <div class="soft-card rounded-[28px] p-5 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-velvetNavy">محاكي أنواع الطوبولوجيا المتحرك</h3>
+                <p class="text-[11px] text-slateMuted">اختر نوع الطوبولوجيا لمشاهدة انتقال الإشارات بين الأجهزة.</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 bg-appBg p-1 rounded-full border border-lineSubtle">
+                ${[{id:'star',t:'Star (نجمة)'},{id:'bus',t:'Bus (ناقل)'},{id:'ring',t:'Ring (حلقة)'},{id:'mesh',t:'Mesh (شبكية)'}].map(x => `
+                  <button onclick="setTopoMode('${x.id}')" id="topo-btn-${x.id}" class="smart-btn px-3 py-1 rounded-full text-xs font-bold ${state.topoMode===x.id?'bg-velvetNavy text-white':'text-slateMuted hover:text-velvetNavy'}">${x.t}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div id="topo-svg-box" class="bg-appBg border border-lineSubtle rounded-2xl p-4 flex flex-col items-center justify-center gap-3 min-h-[210px]"></div>
+          </div>
+        `;
+      } else if (l.id === 2) {
+        labHtml = `
+          <div class="soft-card rounded-[28px] p-5 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-velvetNavy">محاكي أنواع الرسائل الثلاثة</h3>
+                <p class="text-[11px] text-slateMuted">لاحظ كيف تصل الرسالة من المرسِل إلى الهدف حسب كل نوع.</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 bg-appBg p-1 rounded-full border border-lineSubtle">
+                ${[{id:'unicast',t:'Unicast (أحادي)'},{id:'multicast',t:'Multicast (متعدد)'},{id:'broadcast',t:'Broadcast (بث عام)'}].map(x => `
+                  <button onclick="setMsgMode('${x.id}')" id="msg-btn-${x.id}" class="smart-btn px-3 py-1 rounded-full text-xs font-bold ${state.msgMode===x.id?'bg-emeraldCore text-white':'text-slateMuted hover:text-velvetNavy'}">${x.t}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div id="msg-svg-box" class="bg-appBg border border-lineSubtle rounded-2xl p-4 flex flex-col items-center justify-center gap-3 min-h-[210px]"></div>
+          </div>
+        `;
+      } else if (l.id === 3) {
+        labHtml = `
+          <div class="soft-card rounded-[28px] p-5 sm:p-7 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-velvetNavy">مختبر البتات الثمانية (8-Bit)</h3>
+                <p class="text-[11px] text-slateMuted">اضغط على أي مربع بت لتشغيله أو إيقافه ومشاهدة المعادلة الحية الملونة.</p>
+              </div>
+              <button type="button" onclick="state.bitState=[0,0,0,0,0,0,0,0]; renderBitGrid();" class="smart-btn px-3.5 py-1.5 rounded-full bg-appBg border border-lineSubtle text-xs font-bold text-slateMuted hover:text-velvetNavy">تصفير الكل</button>
+            </div>
+            <div id="bit-grid" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
+            <div id="bit-summary" class="p-4 rounded-2xl bg-appBg border border-lineSubtle text-sm font-bold text-velvetNavy text-center space-y-1"></div>
+          </div>
+
+          <div class="soft-card rounded-[28px] p-5 sm:p-7 space-y-4">
+            <h3 class="text-sm sm:text-base font-extrabold text-velvetNavy">أداة التحويل العكسي المباشر (مع اسم الطريقة والخطوات)</h3>
+            <div class="grid sm:grid-cols-12 gap-2.5">
+              <input id="direct-rev-input" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();runDirectReverse();}" placeholder="مثال: 101010 أو 2A أو 42" class="sm:col-span-5 px-4 py-2.5 rounded-2xl bg-appBg border border-lineSubtle text-sm font-bold text-velvetNavy focus:outline-none focus:border-emeraldCore">
+              <select id="direct-rev-mode" class="sm:col-span-5 px-3 py-2.5 rounded-2xl bg-white border border-lineSubtle text-xs sm:text-sm font-bold text-velvetNavy focus:outline-none focus:border-emeraldCore">
+                <option value="dec2bin">عشري ← ثنائي (القسمة المتكررة على 2)</option>
+                <option value="bin2dec">ثنائي ← عشري (جمع أوزان الخانات)</option>
+                <option value="dec2hex">عشري ← سادس عشر (القسمة المتكررة على 16)</option>
+                <option value="hex2dec">سادس عشر ← عشري (الضرب في قوى 16)</option>
+                <option value="bin2hex">ثنائي ← سادس عشر (تجميع كل 4 بتات)</option>
+              </select>
+              <button type="button" onclick="runDirectReverse()" class="sm:col-span-2 smart-btn py-2.5 rounded-2xl bg-velvetNavy hover:bg-emeraldCore text-white text-xs font-bold">احسب واشرح</button>
+            </div>
+            <div id="direct-rev-out" class="p-4 rounded-2xl bg-appBg border border-lineSubtle text-xs sm:text-sm text-velvetNavy leading-loose">اختر طريقة التحويل وأدخل الرقم ثم اضغط Enter أو «احسب واشرح».</div>
+          </div>
+        `;
+      } else if (l.id === 4) {
+        labHtml = `
+          <div class="soft-card rounded-[28px] p-5 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-velvetNavy">محاكي انتقال الإشارات داخل الكوابل</h3>
+                <p class="text-[11px] text-slateMuted">شاهد طريقة انتقال البيانات داخل كل نوع كابل.</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 bg-appBg p-1 rounded-full border border-lineSubtle">
+                ${[{id:'coax',t:'المحوري (Coaxial)'},{id:'utp',t:'المزدوج (UTP/STP)'},{id:'fiber',t:'الألياف الضوئية (Fiber)'}].map(x => `
+                  <button onclick="setCableMode('${x.id}')" id="cable-btn-${x.id}" class="smart-btn px-3 py-1 rounded-full text-xs font-bold ${state.cableMode===x.id?'bg-amber-600 text-white':'text-slateMuted hover:text-velvetNavy'}">${x.t}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div id="cable-svg-box" class="bg-appBg border border-lineSubtle rounded-2xl p-4 flex flex-col items-center justify-center gap-3 min-h-[190px]"></div>
+          </div>
+        `;
+      } else if (l.id === 5) {
+        labHtml = `
+          <div class="soft-card rounded-[28px] p-5 sm:p-7 space-y-5">
+            <div class="space-y-1">
+              <h3 class="text-base sm:text-lg font-extrabold text-velvetNavy">كيف يُكتب ويُقسّم العنوان الفيزيائي (MAC Address)؟</h3>
+              <p class="text-xs sm:text-sm text-slateMuted">بصمة رقمية فريدة لكل بطاقة شبكة (<strong>48 بت = 12 خانة سادس عشرية</strong>) مقسمة إلى نصفين متساويين:</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3 text-center" dir="ltr">
+              <div class="p-4 sm:p-5 rounded-3xl bg-indigo-50/90 border border-indigo-200 space-y-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-bold">24 بت الأولى • 6 خانات</span>
+                <div class="font-mono text-xl sm:text-2xl font-extrabold text-indigo-900 tracking-wider">AA : BB : CC</div>
+                <div class="text-xs font-bold text-indigo-700" dir="rtl">معرّف الشركة المصنّعة (OUI)</div>
+              </div>
+              <div class="p-4 sm:p-5 rounded-3xl bg-emeraldSoft border border-teal-200 space-y-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-teal-100 text-emeraldCore text-[10px] font-bold">24 بت الثانية • 6 خانات</span>
+                <div class="font-mono text-xl sm:text-2xl font-extrabold text-emeraldCore tracking-wider">11 : 22 : 33</div>
+                <div class="text-xs font-bold text-emeraldCore" dir="rtl">الرقم التسلسلي للبطاقة (NIC)</div>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-appBg border border-lineSubtle text-xs sm:text-sm text-velvetNavy text-center font-medium">
+              <strong class="text-indigo-700">تذكّر:</strong> عنوان MAC ثابت لا يتغير، ويُستخدم لإيصال الإطارات <strong>داخل الشبكة المحلية (LAN) فقط</strong>.
+            </div>
+            <!-- Interactive Ethernet Access Flow (CSMA/CD vs Full-Duplex) -->
+            <div class="p-4 sm:p-5 rounded-3xl bg-appBg border border-lineSubtle space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs sm:text-sm font-extrabold text-velvetNavy">كيف يُرسل بروتوكول Ethernet البيانات بدون تصادم؟</div>
+                <div class="flex flex-wrap gap-1.5 bg-white p-1 rounded-full border border-lineSubtle">
+                  <button onclick="setEthStep('listen')" id="eth-step-listen" class="smart-btn px-3 py-1 rounded-full text-[11px] font-bold">1. استماع</button>
+                  <button onclick="setEthStep('send')" id="eth-step-send" class="smart-btn px-3 py-1 rounded-full text-[11px] font-bold">2. إرسال</button>
+                  <button onclick="setEthStep('duplex')" id="eth-step-duplex" class="smart-btn px-3 py-1 rounded-full text-[11px] font-bold">3. Full-Duplex</button>
+                </div>
+              </div>
+              <div id="eth-step-box" class="p-3.5 rounded-2xl bg-white border border-lineSubtle text-xs sm:text-sm font-bold text-velvetNavy smooth-reveal"></div>
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-velvetNavy pt-2">بنية إطار الإيثرنت (Ethernet Frame)</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs font-bold" dir="ltr">
+              <button onclick="showEthField('dmac')" class="smart-btn p-3 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-800">Dest MAC<div class="text-[10px] opacity-75">6 Bytes</div></button>
+              <button onclick="showEthField('smac')" class="smart-btn p-3 rounded-2xl bg-sky-50 border border-sky-200 text-sky-800">Src MAC<div class="text-[10px] opacity-75">6 Bytes</div></button>
+              <button onclick="showEthField('type')" class="smart-btn p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800">EtherType<div class="text-[10px] opacity-75">2 Bytes</div></button>
+              <button onclick="showEthField('data')" class="smart-btn p-3 rounded-2xl bg-emeraldSoft border border-teal-200 text-emeraldCore">Payload<div class="text-[10px] opacity-75">46-1500 B</div></button>
+              <button onclick="showEthField('fcs')" class="smart-btn p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 col-span-2 sm:col-span-1">FCS<div class="text-[10px] opacity-75">4 Bytes</div></button>
+            </div>
+            <div id="eth-field-info" class="p-4 rounded-2xl bg-appBg border border-lineSubtle text-xs sm:text-sm text-velvetNavy leading-relaxed">اختر أحد حقول الإطار أعلاه للتعرف على وظيفته.</div>
+          </div>
+        `;
+      } else if (l.id === 6) {
+        labHtml = `
+          <div class="soft-card rounded-[28px] p-5 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-velvetNavy">مقارنة حركية: Hub مقابل Switch</h3>
+                <p class="text-[11px] text-slateMuted">شاهد بوضوح كيف تصل البيانات من المرسِل إلى المستقبِل في كل جهاز.</p>
+              </div>
+              <div class="flex gap-1.5 bg-appBg p-1 rounded-full border border-lineSubtle">
+                <button onclick="setDevSimMode('hub')" id="dev-btn-hub" class="smart-btn px-3.5 py-1 rounded-full text-xs font-bold ${state.devSimMode==='hub'?'bg-rose-600 text-white':'text-slateMuted hover:text-velvetNavy'}">Hub (تكرار للكل)</button>
+                <button onclick="setDevSimMode('switch')" id="dev-btn-switch" class="smart-btn px-3.5 py-1 rounded-full text-xs font-bold ${state.devSimMode==='switch'?'bg-emeraldCore text-white':'text-slateMuted hover:text-velvetNavy'}">Switch (توجيه ذكي)</button>
+              </div>
+            </div>
+            <div id="dev-svg-box" class="bg-appBg border border-lineSubtle rounded-2xl p-4 flex flex-col items-center justify-center gap-3 min-h-[210px]"></div>
+          </div>
+        `;
+      } else if (l.id === 7) {
+        labHtml = `
+          <!-- Interactive DHCP DORA Flow FIRST -->
+          <div class="soft-card rounded-[28px] p-5 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-velvetNavy">ماذا يفعل خادم DHCP؟ (4 مراحل DORA)</h3>
+                <p class="text-xs text-slateMuted">اضغط على كل مرحلة لترى كيف يحصل جهازك على عنوان IP تلقائياً فور اتصاله بالشبكة.</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 bg-appBg p-1 rounded-full border border-lineSubtle">
+                ${[
+                  { i: 0, t: '1. Discover' },
+                  { i: 1, t: '2. Offer' },
+                  { i: 2, t: '3. Request' },
+                  { i: 3, t: '4. ACK' }
+                ].map(s => `
+                  <button onclick="setDhcpStep(${s.i})" id="dhcp-btn-${s.i}" class="smart-btn px-3 py-1 rounded-full text-[11px] font-bold ${state.dhcpStep === s.i ? 'bg-emeraldCore text-white shadow-sm' : 'text-slateMuted hover:text-velvetNavy'}">${s.t}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div id="dhcp-svg-box" class="bg-appBg border border-lineSubtle rounded-2xl p-4 flex flex-col items-center justify-center gap-3 min-h-[175px]"></div>
+          </div>
+
+          <div class="soft-card rounded-[28px] p-5 sm:p-7 space-y-5">
+            <div class="space-y-1">
+              <h3 class="text-base sm:text-lg font-extrabold text-velvetNavy">كيف يُكتب ويُقسّم عنوان IP (IPv4)؟</h3>
+              <p class="text-xs sm:text-sm text-slateMuted">عنوان منطقي بطول <strong>32 بت</strong> مقسم إلى 4 خانات عشرية (Octets) من 0 إلى 255، ويُحدد قناع الشبكة <strong>255.255.255.0 (/24)</strong> الحدود بين القسمين:</p>
+            </div>
+            <div class="grid sm:grid-cols-12 gap-3 text-center" dir="ltr">
+              <div class="sm:col-span-8 p-4 sm:p-5 rounded-3xl bg-sky-50/90 border border-sky-200 space-y-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-bold">24 بت (أول 3 خانات) • القناع: 255.255.255</span>
+                <div class="font-mono text-xl sm:text-2xl font-extrabold text-sky-900 tracking-wider">192 . 168 . 1</div>
+                <div class="text-xs font-bold text-sky-700" dir="rtl">جزء الشبكة (Network ID) — هذا الجزء ثابت ومشترك لجميع أجهزة نفس الشبكة</div>
+              </div>
+              <div class="sm:col-span-4 p-4 sm:p-5 rounded-3xl bg-amber-50/90 border border-amber-200 space-y-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">8 بت (الخانة الأخيرة) • القناع: 0</span>
+                <div class="font-mono text-xl sm:text-2xl font-extrabold text-amber-900 tracking-wider">10</div>
+                <div class="text-xs font-bold text-amber-700" dir="rtl">جزء الجهاز (Host ID) — رقم فريد يتغير لكل جهاز</div>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-appBg border border-lineSubtle text-xs sm:text-sm text-velvetNavy text-center space-y-2">
+              <div class="text-xs text-slateMuted leading-relaxed">
+                <strong class="text-velvetNavy">ماذا يعني «8 بت • القناع: 0» ببساطة؟</strong><br>
+                كل خانة في عنوان IP مكونة من <strong>8 بت</strong>. في قناع الشبكة <strong class="font-mono">255.255.255.0</strong>، الرقم <strong>255</strong> يعني أن الخانة <strong>ثابتة للشبكة</strong>، بينما الرقم <strong>0</strong> في الخانة الأخيرة يعني أنها <strong>حرة ومتغيرة للأجهزة</strong> (يمكننا إعطاء الأجهزة أرقاماً من 1 إلى 254).
+              </div>
+              <div><strong>التمثيل الثنائي الكامل (32 بت):</strong></div>
+              <div class="font-mono text-xs sm:text-sm font-bold tracking-wide" dir="ltr">
+                <span class="text-sky-700">11000000 . 10101000 . 00000001</span> . <span class="text-amber-700">00001010</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (l.id === 8) {
+        labHtml = `
+          <div class="soft-card rounded-[28px] p-5 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="space-y-1">
+                <h3 class="text-base sm:text-lg font-extrabold text-velvetNavy">مخطط تفاعلي: كيف يوجّه الراوتر الرزمة عبر الطبقات الهرمية؟</h3>
+                <p class="text-xs sm:text-sm text-slateMuted">اضغط على أي طبقة لتتوهّج وتتحرك في المخطط وتُظهر دورها الدقيق.</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 bg-appBg p-1 rounded-full border border-lineSubtle">
+                ${[
+                  { id: 'all', t: 'الكل' },
+                  { id: 'core', t: 'النواة (Core)' },
+                  { id: 'dist', t: 'التوزيع (Distribution)' },
+                  { id: 'access', t: 'الوصول (Access)' }
+                ].map(x => `
+                  <button onclick="setHierLayer('${x.id}')" id="hier-btn-${x.id}" class="smart-btn px-3 py-1.5 rounded-full text-xs font-bold ${state.hierLayer === x.id ? 'bg-velvetNavy text-white' : 'text-slateMuted hover:text-velvetNavy'}">${x.t}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div id="hier-svg-wrap" class="bg-appBg border border-lineSubtle rounded-3xl p-4 sm:p-5 flex flex-col items-center justify-center gap-3"></div>
+          </div>
+        `;
+      } else if (l.id === 9) {
+        labHtml = `
+          <div class="soft-card rounded-[28px] p-5 sm:p-7 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-velvetNavy">مستكشف طبقات OSI السبع</h3>
+                <p class="text-[11px] text-slateMuted">اضغط على أي طبقة لفتح شرحها الزجاجي وتفاصيلها مباشرة أسفلها.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emeraldSoft text-emeraldCore text-[11px] font-bold border border-teal-200/70">Layers 7 → 1</span>
+            </div>
+            <div class="space-y-2.5 max-w-3xl mx-auto">
+              ${osiLayers.map(layer => `
+                <div class="rounded-3xl overflow-hidden transition-all duration-300">
+                  <button onclick="selectOsiLayer(${layer.num})" id="osi-btn-${layer.num}" class="osi-layer-btn w-full text-right px-4 py-3.5 rounded-2xl border flex items-center justify-between gap-3 ${state.osiSelectedLayer === layer.num ? 'is-selected text-white border-transparent' : 'bg-white text-velvetNavy border-lineSubtle hover:border-slate-300'}" style="${state.osiSelectedLayer === layer.num ? `background-color:${layer.color}` : ''}">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-mono font-extrabold shrink-0 ${state.osiSelectedLayer === layer.num ? 'bg-white/20 text-white' : 'bg-appBg text-velvetNavy'}">${layer.num}</span>
+                      <div class="min-w-0 leading-tight">
+                        <div class="text-xs sm:text-sm font-extrabold truncate">${layer.ar}</div>
+                        <div class="text-[10px] font-mono ${state.osiSelectedLayer === layer.num ? 'text-white/80' : 'text-slateMuted'}">${layer.en}</div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-lg ${state.osiSelectedLayer === layer.num ? 'bg-white/20 text-white' : 'bg-emeraldSoft text-emeraldCore'}">${layer.pdu}</span>
+                      <i id="osi-chev-${layer.num}" class="fa-solid fa-chevron-down text-xs transition-transform duration-300 ${state.osiSelectedLayer === layer.num ? 'rotate-180 text-white' : 'text-slateMuted'}"></i>
+                    </div>
+                  </button>
+                  <div id="osi-panel-${layer.num}" class="${state.osiSelectedLayer === layer.num ? 'block' : 'hidden'} pt-2 px-1"></div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('app-view').innerHTML = `
+        <div class="instant-swap space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigate('home')" class="smart-btn px-4 py-2 rounded-full bg-white border border-lineSubtle hover:border-emeraldCore text-xs font-bold text-velvetNavy shadow-sm">
+              <i class="fa-solid fa-arrow-right ml-1"></i> العودة للرئيسية
+            </button>
+            <button onclick="toggleLessonDone(${l.id})" class="smart-btn px-4 py-2 rounded-full text-xs font-bold shadow-sm ${done ? 'bg-emeraldCore text-white' : 'bg-white border border-lineSubtle text-velvetNavy hover:border-emeraldCore'}">
+              ${done ? '✓ مكتمل' : 'تحديد الدرس كمكتمل'}
+            </button>
+          </div>
+
+          <div class="soft-card rounded-[26px] p-5 sm:p-6 flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-emeraldSoft border border-teal-100 flex items-center justify-center shrink-0">
+              ${renderLessonIcon(l)}
+            </div>
+            <div>
+              <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold bg-velvetNavy text-white mb-1.5">الدرس ${l.badge}</span>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-velvetNavy leading-snug">${l.title}</h1>
+            </div>
+          </div>
+
+          <div class="soft-card rounded-[26px] p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap gap-2">
+              ${l.capsules.map((c, i) => `
+                <button onclick="selectCapsule(${l.id}, ${i}, this)" class="cap-btn smart-btn px-4 py-2 rounded-full text-xs font-bold border ${i === 0 ? 'bg-emeraldCore text-white border-emeraldCore shadow-sm' : (c.highlight ? 'bg-emeraldSoft text-emeraldCore border-teal-300 ring-2 ring-teal-100 hover:bg-teal-100' : 'bg-appBg text-velvetNavy border-lineSubtle hover:border-emeraldCore')}">${c.highlight ? '<i class="fa-solid fa-sparkles ml-1 text-[10px]"></i>' : ''}${c.t}</button>
+              `).join('')}
+            </div>
+            <div id="cap-panel" class="cap-panel-pulse concept-anatomy-card p-5 sm:p-6 rounded-3xl space-y-4">
+              ${renderConceptAnatomyHtml(l.capsules[0], l.id)}
+            </div>
+          </div>
+
+          ${labHtml}
+
+          <!-- Lightbulb Icon Only Tip Box (Heading Removed) -->
+          <div class="p-4 sm:p-5 rounded-[24px] bg-amber-50/70 border border-amber-200/80 flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-lightbulb text-sm"></i>
+            </div>
+            <p class="text-xs sm:text-sm font-medium text-amber-950/90 leading-relaxed">${l.capsules[l.capsules.length - 1].ex}</p>
+          </div>
+
+          <div class="soft-card rounded-[26px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-teal-200/70">
+            <div class="space-y-1">
+              <div class="text-xs font-extrabold text-emeraldCore inline-flex items-center gap-1.5"><i class="fa-solid fa-clipboard-check"></i> قيّم فهمك للدرس</div>
+              <p class="text-xs sm:text-sm text-slateMuted">اختبر نفسك بعدة أسئلة مركزة ومأخوذة مباشرة من شروحات هذا الدرس مع تعليل الإجابات الخاطئة.</p>
+            </div>
+            <button onclick="openLessonQuiz(${l.id})" class="smart-btn px-6 py-3 rounded-full bg-emeraldCore hover:bg-velvetNavy text-white text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 shadow-sm shrink-0">
+              <i class="fa-solid fa-circle-question"></i>
+              <span>اختبار الدرس ${l.badge}</span>
+            </button>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigate('lessons')" class="smart-btn px-4 py-2.5 rounded-full bg-white border border-lineSubtle text-xs font-bold text-velvetNavy">عرض كل الدروس</button>
+            ${nextLesson ? `
+              <button onclick="navigate('lesson', ${nextLesson.id})" class="smart-btn px-5 py-2.5 rounded-full bg-velvetNavy hover:bg-emeraldCore text-white text-xs font-bold inline-flex items-center gap-2 shadow-sm">
+                <span>التالي: ${nextLesson.badge}. ${nextLesson.title}</span>
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+            ` : `
+              <button onclick="generateNewQuiz(); navigate('quiz')" class="smart-btn px-5 py-2.5 rounded-full bg-emeraldCore hover:bg-velvetNavy text-white text-xs font-bold inline-flex items-center gap-2 shadow-sm">
+                <span>إنهاء المسار والذهاب للاختبارات</span>
+                <i class="fa-solid fa-award"></i>
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+
+      if (l.id === 1) setTopoMode(state.topoMode);
+      if (l.id === 2) setMsgMode(state.msgMode);
+      if (l.id === 3) renderBitGrid();
+      if (l.id === 4) setCableMode(state.cableMode);
+      if (l.id === 5) setEthStep(state.ethStep || 'listen');
+      if (l.id === 6) setDevSimMode(state.devSimMode);
+      if (l.id === 7) setDhcpStep(state.dhcpStep || 0);
+      if (l.id === 8) setHierLayer(state.hierLayer || 'all');
+      if (l.id === 9) selectOsiLayer(state.osiSelectedLayer);
+    }
+
+    function setEthStep(step) {
+      state.ethStep = step;
+      ['listen', 'send', 'duplex'].forEach(s => {
+        const b = document.getElementById(`eth-step-${s}`);
+        if (b) b.className = `smart-btn px-3 py-1 rounded-full text-[11px] font-bold ${step === s ? 'bg-indigo-600 text-white shadow-sm' : 'text-slateMuted hover:text-velvetNavy'}`;
+      });
+      const box = document.getElementById('eth-step-box');
+      if (!box) return;
+      box.classList.remove('smooth-reveal');
+      void box.offsetWidth;
+      box.classList.add('smooth-reveal');
+      const map = {
+        listen: '👂 أولاً (الاستماع): يستمع الجهاز إلى الكابل للتأكد من أنه فارغ ولا يوجد جهاز آخر يُرسل حالياً (Carrier Sense).',
+        send: '📤 ثانياً (الإرسال): يغلّف البيانات داخل إطار Ethernet (Frame) مع MAC المصدر والوجهة ويرسلها. وفي الشبكات القديمة إذا حدث تصادم يتوقف ويرسل بعد وقت عشوائي.',
+        duplex: '⚡ ثالثاً (Full-Duplex الحديث): مع وجود Switch حديث يعمل كل مسار بشكل مستقل، فيُرسل الجهاز ويستقبل في نفس اللحظة دون أي تصادم!'
+      };
+      box.innerHTML = map[step] || '';
+    }
+
+    function setDhcpStep(step) {
+      state.dhcpStep = step;
+      [0, 1, 2, 3].forEach(i => {
+        const b = document.getElementById(`dhcp-btn-${i}`);
+        if (b) b.className = `smart-btn px-3 py-1 rounded-full text-[11px] font-bold ${step === i ? 'bg-emeraldCore text-white shadow-sm' : 'text-slateMuted hover:text-velvetNavy'}`;
+      });
+      const box = document.getElementById('dhcp-svg-box');
+      if (!box) return;
+      const steps = [
+        { dir: 'rtl', label: 'Broadcast • Discover (اكتشاف)', desc: 'الجهاز الجديد يصرخ لكل الشبكة: «مرحباً، هل يوجد خادم DHCP يمنحني عنوان IP؟»', arrow: 'x1="80" y1="60" x2="290" y2="60"', marker: 'marker-end="url(#dhcpArrR)"', color: '#0284C7' },
+        { dir: 'ltr', label: 'Unicast • Offer (عرض)', desc: 'يرد خادم DHCP بعرض: «نعم! أستطيع منحك العنوان 192.168.1.25 مع قناع الشبكة والبوابة».', arrow: 'x1="290" y1="60" x2="80" y2="60"', marker: 'marker-end="url(#dhcpArrL)"', color: '#7C3AED' },
+        { dir: 'rtl', label: 'Broadcast • Request (طلب)', desc: 'يوافق الجهاز ويطلب رسمياً: «شكراً، أريد حجز العنوان 192.168.1.25 الذي عرضته عليّ».', arrow: 'x1="80" y1="60" x2="290" y2="60"', marker: 'marker-end="url(#dhcpArrR)"', color: '#D97706' },
+        { dir: 'ltr', label: 'Unicast • Acknowledge (تأكيد)', desc: 'يؤكد الخادم نهائياً: «تم الحجز لك! تفضّل استخدم العنوان والاتصال جاهز الآن».', arrow: 'x1="290" y1="60" x2="80" y2="60"', marker: 'marker-end="url(#dhcpArrL)"', color: '#0D9488' }
+      ];
+      const s = steps[step] || steps[0];
+      box.innerHTML = `
+        <svg viewBox="0 0 380 105" class="w-full max-w-md smooth-reveal">
+          <defs>
+            <marker id="dhcpArrR" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="${s.color}"/></marker>
+            <marker id="dhcpArrL" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto"><path d="M6,0 L0,3 L6,6 Z" fill="${s.color}"/></marker>
+          </defs>
+          <rect x="20" y="34" width="60" height="52" rx="14" fill="#0F172A"/>
+          <text x="50" y="58" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold">جهازك</text>
+          <text x="50" y="72" text-anchor="middle" fill="#94A3B8" font-size="7.5">Client</text>
+
+          <rect x="295" y="34" width="65" height="52" rx="14" fill="#0D9488"/>
+          <text x="327" y="58" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold">خادم DHCP</text>
+          <text x="327" y="72" text-anchor="middle" fill="#CCFBF1" font-size="7.5">Server</text>
+
+          <line ${s.arrow} stroke="${s.color}" stroke-width="3.5" class="anim-flow" ${s.marker}/>
+          <rect x="115" y="14" width="150" height="24" rx="10" fill="${s.color}18" stroke="${s.color}" stroke-width="1"/>
+          <text x="190" y="30" text-anchor="middle" fill="${s.color}" font-size="9" font-weight="bold">${s.label}</text>
+        </svg>
+        <div class="w-full p-3 rounded-2xl bg-white border border-lineSubtle text-xs sm:text-sm font-bold text-velvetNavy text-center smooth-reveal">${s.desc}</div>
+      `;
+    }
+
+    function setHierLayer(layer) {
+      state.hierLayer = layer;
+      ['all', 'core', 'dist', 'access'].forEach(x => {
+        const b = document.getElementById(`hier-btn-${x}`);
+        if (b) b.className = `smart-btn px-3 py-1.5 rounded-full text-xs font-bold ${layer === x ? 'bg-velvetNavy text-white shadow-sm' : 'text-slateMuted hover:text-velvetNavy'}`;
+      });
+      const wrap = document.getElementById('hier-svg-wrap');
+      if (!wrap) return;
+
+      const isAll = layer === 'all';
+      const opCore = (isAll || layer === 'core') ? '1' : '0.28';
+      const opDist = (isAll || layer === 'dist') ? '1' : '0.28';
+      const opAccess = (isAll || layer === 'access') ? '1' : '0.28';
+
+      const notes = {
+        all: 'المسار الكامل: تبدأ البيانات من أجهزة المستخدمين في طبقة الوصول (Access) ← تصعد لطبقة التوزيع (Distribution) ← ثم إلى النواة / الراوتر (Core) للخروج لشبكات أخرى أو الإنترنت.',
+        core: 'طبقة النواة (Core): قلب الشبكة عالي السرعة والراوتر الرئيسي الذي يقرأ عنوان IP في الرزمة (Packet) ويوجهها نحو الشبكات الخارجية أو الإنترنت.',
+        dist: 'طبقة التوزيع (Distribution): تستقبل البيانات الصاعدة من سويتشات الوصول، تجمّع الشبكات المحلية، وتطبّق سياسات الأمان والتوجيه نحو النواة.',
+        access: 'طبقة الوصول (Access): أقرب طبقة للمستخدمين وتضم سويتشات (Switches) التي تتصل بها الحواسيب والطابعات مباشرة.'
+      };
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 380 215" class="w-full max-w-lg smooth-reveal">
+          <defs>
+            <marker id="hierArr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#0D9488"/>
+            </marker>
+          </defs>
+
+          <!-- Flow lines (Upward from Access -> Distribution -> Core) -->
+          <line x1="95" y1="154" x2="175" y2="112" stroke="#0D9488" stroke-width="2.5" class="anim-flow" marker-end="url(#hierArr)"/>
+          <line x1="285" y1="154" x2="205" y2="112" stroke="#0D9488" stroke-width="2.5" class="anim-flow" marker-end="url(#hierArr)"/>
+          <line x1="190" y1="84" x2="190" y2="56" stroke="#4F46E5" stroke-width="3" class="anim-flow" marker-end="url(#hierArr)"/>
+
+          <!-- Core Layer (Top) -->
+          <g style="opacity:${opCore}; transition:opacity 0.28s ease;">
+            <rect x="115" y="14" width="150" height="40" rx="14" fill="#4F46E5" class="${layer === 'core' ? 'anim-node' : ''}"/>
+            <text x="190" y="32" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="bold">النواة (Core) / Router</text>
+            <text x="190" y="45" text-anchor="middle" fill="#E0E7FF" font-size="8">توجيه الرزم (Packet) • الإنترنت</text>
+          </g>
+
+          <!-- Distribution Layer (Middle) -->
+          <g style="opacity:${opDist}; transition:opacity 0.28s ease;">
+            <rect x="105" y="84" width="170" height="36" rx="12" fill="#0D9488" class="${layer === 'dist' ? 'anim-node' : ''}"/>
+            <text x="190" y="100" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">طبقة التوزيع (Distribution)</text>
+            <text x="190" y="112" text-anchor="middle" fill="#CCFBF1" font-size="7.8">تجميع الشبكات • السياسات</text>
+          </g>
+
+          <!-- Access Layer (Bottom) -->
+          <g style="opacity:${opAccess}; transition:opacity 0.28s ease;">
+            <rect x="30" y="152" width="130" height="46" rx="12" fill="#0F172A" class="${layer === 'access' ? 'anim-node' : ''}"/>
+            <text x="95" y="172" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">الوصول (Access)</text>
+            <text x="95" y="186" text-anchor="middle" fill="#94A3B8" font-size="7.5">Switch • أجهزة المستخدمين</text>
+
+            <rect x="220" y="152" width="130" height="46" rx="12" fill="#0F172A" class="${layer === 'access' ? 'anim-node' : ''}"/>
+            <text x="285" y="172" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">الوصول (Access)</text>
+            <text x="285" y="186" text-anchor="middle" fill="#94A3B8" font-size="7.5">Switch • حواسيب وطابعات</text>
+          </g>
+        </svg>
+        <div class="w-full p-3.5 rounded-2xl bg-white border border-lineSubtle text-xs sm:text-sm font-bold text-velvetNavy text-center smooth-reveal">${notes[layer] || notes.all}</div>
+      `;
+    }
+
+    function openLessonQuiz(lessonId) {
+      const l = lessons.find(x => x.id === lessonId);
+      if (!l) return;
+      const qs = quizBank.filter(q => Number(q.lesson) === lessonId).map(item => {
+        const mapped = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        const shuffled = shuffleArray(mapped);
+        return { q: item.q, opts: shuffled.map(o => o.text), ans: shuffled.findIndex(o => o.isCorrect), exp: item.exp };
+      });
+      state.lessonQuizState = { lessonId, questions: qs, picks: {}, graded: false };
+      document.getElementById('lqm-badge').textContent = `اختبار الدرس ${l.badge}`;
+      document.getElementById('lqm-title').textContent = l.title;
+      renderLessonQuizBody();
+      document.getElementById('lesson-quiz-modal').classList.remove('hidden');
+    }
+
+    function closeLessonQuiz() {
+      document.getElementById('lesson-quiz-modal').classList.add('hidden');
+    }
+
+    function pickLessonQuizOpt(qIdx, optIdx) {
+      if (state.lessonQuizState.graded) return;
+      state.lessonQuizState.picks[qIdx] = optIdx;
+      renderLessonQuizBody();
+    }
+
+    function gradeLessonQuiz() {
+      state.lessonQuizState.graded = true;
+      renderLessonQuizBody();
+    }
+
+    /* Semantic Highlighting & Concept Anatomy Card Builders */
+    const SEMANTIC_TERMS_REGEX = new RegExp(
+      '(192\\.168\\.1\\.10\\/24|192\\.168\\.x\\.x|10\\.x\\.x\\.x|CSMA\\/CD|CSMA\\/CA|Client-Server|Full-Duplex|Peer-to-Peer|Fiber Optics|Twisted Pair|Default Gateway|Subnet Mask|Network ID|Host ID|TCP\\/IP|Layer\\s+[123]|RJ-45|IPv4|IPv6|Unicast|Multicast|Broadcast|Ethernet|Coaxial|Binary|Private|Public|Static|Dynamic|Distribution|Access|Router|Switch|Packet|Segment|Frame|Bytes|Bits|Data|DHCP|DORA|ARP|MAC|OUI|NIC|UTP|STP|LAN|WAN|MAN|P2P|FCS|Hub|OSI|TCP|UDP|Hex|IP)',
+      'g'
+    );
+
+    function formatSemanticText(text) {
+      if (!text) return '';
+      return text.replace(SEMANTIC_TERMS_REGEX, (match) => {
+        return `<span dir="ltr" class="sem-chip bg-sky-50 text-sky-800 border border-sky-200/80 px-1.5 py-0.5 rounded-md font-mono text-[0.88em] font-bold">${match}</span>`;
+      });
+    }
+
+    function splitTermTitle(title) {
+      const m = (title || '').match(/^(.+?)\s*\(([^)]+)\)(.*)$/);
+      if (m && /[A-Za-z]/.test(m[2])) {
+        return {
+          ar: `${m[1].trim()}${m[3] ? ' ' + m[3].trim() : ''}`.trim(),
+          en: m[2].trim()
+        };
+      }
+      return { ar: title || '', en: '' };
+    }
+
+    function renderConceptAnatomyHtml(c, lessonId) {
+      const parsed = splitTermTitle(c.t);
+      const isHighlight = Boolean(c.highlight);
+      const inlineRevHtml = (isHighlight && lessonId === 3) ? `
+        <div class="mt-3 pt-3 border-t border-slate-200 space-y-2.5">
+          <div class="text-xs font-extrabold text-velvetNavy">أداة التحويل العكسي المباشر (اضغط Enter أو زر احسب واشرح):</div>
+          <div class="grid sm:grid-cols-12 gap-2">
+            <input id="cap-rev-input" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();runDirectReverse('cap');}" placeholder="مثال: 101010 أو 2A" class="sm:col-span-5 px-3.5 py-2.5 rounded-xl bg-white border border-lineSubtle text-sm font-bold text-velvetNavy focus:outline-none focus:border-emeraldCore">
+            <select id="cap-rev-mode" class="sm:col-span-5 px-3 py-2.5 rounded-xl bg-white border border-lineSubtle text-xs sm:text-sm font-bold text-velvetNavy focus:outline-none focus:border-emeraldCore">
+              <option value="dec2bin">عشري ← ثنائي (القسمة المتكررة على 2)</option>
+              <option value="bin2dec">ثنائي ← عشري (جمع أوزان الخانات)</option>
+              <option value="dec2hex">عشري ← سادس عشر (القسمة المتكررة على 16)</option>
+              <option value="hex2dec">سادس عشر ← عشري (الضرب في قوى 16)</option>
+              <option value="bin2hex">ثنائي ← سادس عشر (تجميع كل 4 بتات)</option>
+            </select>
+            <button type="button" onclick="runDirectReverse('cap')" class="sm:col-span-2 smart-btn py-2.5 rounded-xl bg-velvetNavy hover:bg-emeraldCore text-white text-xs font-bold">احسب واشرح</button>
+          </div>
+          <div id="cap-rev-out" class="p-3 rounded-xl bg-white border border-lineSubtle text-xs sm:text-sm text-velvetNavy leading-loose">الخطوات والحل ستظهر هنا مباشرة.</div>
+        </div>
+      ` : '';
+
+      return `
+        <!-- 1. Term Header -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-xl bg-emeraldSoft border border-teal-200/80 text-emeraldCore flex items-center justify-center shrink-0">
+              <i class="fa-solid ${isHighlight ? 'fa-scale-balanced' : 'fa-bookmark'} text-xs"></i>
+            </span>
+            <h4 class="text-base sm:text-lg font-extrabold text-velvetNavy leading-snug">${parsed.ar}</h4>
+            ${parsed.en ? `<span dir="ltr" class="px-2.5 py-0.5 rounded-lg bg-appBg border border-lineSubtle text-emeraldCore font-mono text-xs font-bold">${parsed.en}</span>` : ''}
+          </div>
+          <span class="px-3 py-1 rounded-full text-[11px] font-bold border ${isHighlight ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-emeraldSoft text-emeraldCore border-teal-200/80'} shrink-0">
+            ${isHighlight ? 'مقارنة مهمة' : 'مفهوم أساسي'}
+          </span>
+        </div>
+
+        <!-- 2. Meaning with Semantic Highlighting -->
+        <div class="max-w-3xl">
+          <p class="text-sm sm:text-[15.5px] text-velvetNavy leading-[1.95] font-medium">${formatSemanticText(c.d)}</p>
+        </div>
+
+        <!-- 3. Real-World Analogy Card -->
+        <div class="bg-emeraldSoft/80 border border-teal-200/70 rounded-2xl p-4 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-white border border-teal-200 text-emeraldCore flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+            <i class="fa-solid fa-compass text-xs"></i>
+          </div>
+          <div class="space-y-0.5 min-w-0">
+            <div class="text-[11px] font-extrabold text-emeraldCore">مثال واقعي</div>
+            <div class="text-xs sm:text-sm font-bold text-slateInk leading-relaxed">${formatSemanticText(c.ex)}</div>
+          </div>
+        </div>
+        ${inlineRevHtml}
+      `;
+    }
+
+    function selectCapsule(lessonId, capIdx, btn) {
+      const l = lessons.find(x => x.id === lessonId);
+      const c = l.capsules[capIdx];
+      document.querySelectorAll('.cap-btn').forEach((b, i) => {
+        const cap = l.capsules[i];
+        b.className = `cap-btn smart-btn px-4 py-2 rounded-full text-xs font-bold border ${cap && cap.highlight ? 'bg-emeraldSoft text-emeraldCore border-teal-300 ring-2 ring-teal-100 hover:bg-teal-100' : 'bg-appBg text-velvetNavy border-lineSubtle hover:border-emeraldCore'}`;
+      });
+      btn.className = 'cap-btn smart-btn px-4 py-2 rounded-full text-xs font-bold border bg-emeraldCore text-white border-emeraldCore shadow-sm';
+      const panel = document.getElementById('cap-panel');
+      if (!panel) return;
+      panel.classList.remove('instant-swap', 'cap-panel-pulse');
+      void panel.offsetWidth;
+      panel.classList.add('cap-panel-pulse', 'concept-anatomy-card');
+      panel.innerHTML = renderConceptAnatomyHtml(c, lessonId);
+    }
+
+    function runDirectReverse(prefix = '') {
+      const inpId = prefix === 'cap' ? 'cap-rev-input' : 'direct-rev-input';
+      const modeId = prefix === 'cap' ? 'cap-rev-mode' : 'direct-rev-mode';
+      const outId = prefix === 'cap' ? 'cap-rev-out' : 'direct-rev-out';
+      const val = (document.getElementById(inpId)?.value || '').trim();
+      const mode = document.getElementById(modeId)?.value || 'bin2dec';
+      const box = document.getElementById(outId);
+      if (!box) return;
+      if (!val) { box.textContent = 'الرجاء إدخال رقم أولاً.'; return; }
+
+      if (mode === 'bin2dec') {
+        if (!/^[01]+$/.test(val)) { box.textContent = 'أدخل أرقاماً ثنائية فقط (0 و 1).'; return; }
+        let sum = 0, parts = [];
+        val.split('').reverse().forEach((d, i) => { const w = Math.pow(2, i); if (d === '1') { parts.push(`<span class="px-2 py-0.5 rounded-lg bg-teal-100 text-teal-900 font-mono font-bold">${w}</span>`); sum += w; } });
+        box.innerHTML = `<div class="text-xs font-extrabold text-emeraldCore mb-1">الطريقة: جمع أوزان الخانات التي قيمتها 1</div>${parts.join(' + ') || '0'} = <strong class="font-mono text-lg text-velvetNavy">${sum}</strong>`;
+      } else if (mode === 'hex2dec') {
+        if (!/^[0-9a-fA-F]+$/.test(val)) { box.textContent = 'أدخل أرقاماً سادس عشرية صالحة.'; return; }
+        const map = '0123456789ABCDEF'; let sum = 0, parts = [];
+        val.toUpperCase().split('').reverse().forEach((ch, i) => { const d = map.indexOf(ch), w = Math.pow(16, i); parts.push(`<span class="px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-900 font-mono font-bold">${ch}(${d})×${w}</span>`); sum += d * w; });
+        box.innerHTML = `<div class="text-xs font-extrabold text-indigo-700 mb-1">الطريقة: الضرب في قوى العدد 16</div>${parts.reverse().join(' + ')} = <strong class="font-mono text-lg text-velvetNavy">${sum}</strong>`;
+      } else if (mode === 'bin2hex') {
+        if (!/^[01]+$/.test(val)) { box.textContent = 'أدخل أرقاماً ثنائية فقط.'; return; }
+        const padded = val.padStart(Math.ceil(val.length / 4) * 4, '0');
+        const groups = padded.match(/.{1,4}/g);
+        box.innerHTML = `<div class="text-xs font-extrabold text-sky-700 mb-1">الطريقة: تجميع كل 4 بتات من اليمين</div>${groups.map(g => `<span class="px-2 py-0.5 rounded-lg bg-sky-100 text-sky-900 font-mono font-bold">${g} → ${parseInt(g,2).toString(16).toUpperCase()}</span>`).join(' | ')}<br>النتيجة: <strong class="font-mono text-lg text-emeraldCore">${groups.map(g => parseInt(g,2).toString(16).toUpperCase()).join('')}</strong>`;
+      } else if (mode === 'dec2bin') {
+        const n = parseInt(val, 10); if (isNaN(n) || n < 0) { box.textContent = 'أدخل عدداً موجباً.'; return; }
+        let temp = n, steps = [];
+        while (temp > 0) { steps.push(`${temp} ÷ 2 = ${Math.floor(temp/2)} والباقي <strong class="text-emeraldCore font-mono">${temp%2}</strong>`); temp = Math.floor(temp/2); }
+        box.innerHTML = `<div class="text-xs font-extrabold text-emeraldCore mb-1">الطريقة: القسمة المتكررة على 2 وقراءة البواقي من الأسفل للأعلى</div>` + (steps.join('<br>') || '0') + `<br>النتيجة: <strong class="font-mono text-lg text-velvetNavy">${n.toString(2)}</strong>`;
+      } else {
+        const n = parseInt(val, 10); if (isNaN(n) || n < 0) { box.textContent = 'أدخل عدداً موجباً.'; return; }
+        const map = '0123456789ABCDEF'; let temp = n, steps = [];
+        while (temp > 0) { const r = temp % 16; steps.push(`${temp} ÷ 16 = ${Math.floor(temp/16)} والباقي <strong class="text-indigo-700 font-mono">${r} (${map[r]})</strong>`); temp = Math.floor(temp/16); }
+        box.innerHTML = `<div class="text-xs font-extrabold text-indigo-700 mb-1">الطريقة: القسمة المتكررة على 16</div>` + steps.join('<br>') + `<br>النتيجة: <strong class="font-mono text-lg text-velvetNavy">${n.toString(16).toUpperCase()}</strong>`;
+      }
+    }
+
+    function renderMiniQuiz(q, opts, ans, exp) {
+      return `
+        <div class="soft-card rounded-[26px] p-5 sm:p-6 space-y-4">
+          <div class="text-xs font-extrabold text-emeraldCore">تحقق سريع من الفهم</div>
+          <p class="text-sm sm:text-base font-bold text-velvetNavy">${q}</p>
+          <div class="grid sm:grid-cols-3 gap-2.5">
+            ${opts.map((o, i) => `
+              <button onclick="checkMiniQuiz(${i}, ${ans}, '${exp.replace(/'/g, "\\'")}', this)" class="mq-btn smart-btn text-right px-4 py-3 rounded-2xl bg-appBg hover:bg-emeraldSoft text-xs font-bold text-velvetNavy border border-lineSubtle">${o}</button>
+            `).join('')}
+          </div>
+          <div id="mq-feedback" class="hidden instant-swap p-4 rounded-2xl text-xs leading-relaxed"></div>
+        </div>
+      `;
+    }
+
+    function checkMiniQuiz(idx, ans, exp, btn) {
+      document.querySelectorAll('.mq-btn').forEach(b => b.classList.remove('bg-emerald-50', 'border-emerald-500', 'text-emerald-800', 'bg-rose-50', 'border-rose-400', 'text-rose-800'));
+      const fb = document.getElementById('mq-feedback');
+      fb.classList.remove('hidden');
+      if (idx === ans) {
+        btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-800');
+        fb.className = 'instant-swap p-4 rounded-2xl text-xs leading-relaxed bg-emerald-50 text-emerald-800 border border-emerald-200';
+        fb.innerHTML = `<strong>✓ إجابة صحيحة!</strong> ${exp}`;
+      } else {
+        btn.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-800');
+        fb.className = 'instant-swap p-4 rounded-2xl text-xs leading-relaxed bg-rose-50 text-rose-800 border border-rose-200';
+        fb.innerHTML = `<strong>✕ حاول مرة أخرى.</strong> ${exp}`;
+      }
+    }
+
+    function runCliCmd() {
+      const inp = document.getElementById('cli-cmd');
+      const cmd = inp.value.trim();
+      if (!cmd) return;
+      state.cliHistory.push(`${state.cliHostname}(config)# ${cmd}`);
+      if (cmd.toLowerCase().startsWith('hostname ')) {
+        state.cliHostname = cmd.split(' ')[1] || state.cliHostname;
+        state.cliHistory.push(`تم تغيير اسم السويتش إلى ${state.cliHostname}`);
+      } else state.cliHistory.push('تم تنفيذ الأمر.');
+      inp.value = '';
+      const scr = document.getElementById('cli-screen');
+      scr.innerHTML = state.cliHistory.map(l => `<div>${l}</div>`).join('');
+      scr.scrollTop = scr.scrollHeight;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generateNewQuiz() {
+      const picked = shuffleArray(quizBank).slice(0, 7).map(item => {
+        const mappedOpts = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        const shuffledOpts = shuffleArray(mappedOpts);
+        return { lesson: item.lesson, q: item.q, opts: shuffledOpts.map(o => o.text), ans: shuffledOpts.findIndex(o => o.isCorrect), exp: item.exp };
+      });
+      state.activeQuizSet = picked;
+      state.quizSelections = {};
+      state.quizGraded = false;
+    }
+
+    function renderFullQuiz() {
+      if (!state.activeQuizSet.length) generateNewQuiz();
+      const qs = state.activeQuizSet;
+      const answeredCount = Object.keys(state.quizSelections).length;
+      const pct = Math.round((answeredCount / qs.length) * 100);
+      const correctCount = state.quizGraded ? qs.reduce((acc, q, i) => acc + (state.quizSelections[i] === q.ans ? 1 : 0), 0) : 0;
+
+      document.getElementById('app-view').innerHTML = `
+        <div class="instant-swap space-y-6">
+          <div class="soft-card rounded-[28px] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="inline-block px-3 py-0.5 rounded-full bg-emeraldSoft text-emeraldCore text-[11px] font-bold border border-teal-200/70">مراجعة شاملة</span>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-velvetNavy">الاختبارات</h1>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="min-w-[120px] px-4 py-2.5 rounded-2xl bg-appBg border border-lineSubtle text-center">
+                <div id="quiz-progress-text" class="text-sm font-extrabold font-mono text-velvetNavy">${answeredCount} / ${qs.length}</div>
+                <div class="w-full h-1.5 rounded-full bg-slate-200 mt-1.5 overflow-hidden">
+                  <div id="quiz-progress-bar" class="h-full rounded-full bg-emeraldCore transition-all duration-300" style="width:${pct}%"></div>
+                </div>
+              </div>
+              <button type="button" onclick="generateNewQuiz(); renderFullQuiz();" class="smart-btn px-4 py-3 rounded-2xl bg-white border border-lineSubtle hover:border-emeraldCore text-xs font-bold text-velvetNavy inline-flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-rotate text-emeraldCore"></i><span>اختبار جديد</span>
+              </button>
+            </div>
+          </div>
+
+          ${state.quizGraded ? `
+            <div class="celebrate-pop soft-card rounded-[24px] p-5 border-emeraldCore/40 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-sm sm:text-base font-extrabold text-velvetNavy">نتيجتك: <span class="font-mono text-emeraldCore text-lg mx-1">${correctCount} / ${qs.length}</span></div>
+              <button type="button" onclick="generateNewQuiz(); renderFullQuiz();" class="smart-btn px-5 py-2 rounded-full bg-emeraldCore hover:bg-velvetNavy text-white text-xs font-bold">محاولة جديدة</button>
+            </div>
+          ` : ''}
+
+          <form onsubmit="gradeFullQuiz(event)" class="space-y-4">
+            ${qs.map((q, idx) => {
+              const userPick = state.quizSelections[idx];
+              const isCorrect = state.quizGraded && userPick === q.ans;
+              const isWrong = state.quizGraded && userPick !== q.ans;
+              return `
+                <div class="soft-card rounded-[26px] p-5 sm:p-6 space-y-4 ${isCorrect ? 'border-emerald-300' : (isWrong ? 'border-rose-300' : '')}">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-appBg text-velvetNavy border border-lineSubtle">الدرس ${q.lesson} • سؤال ${idx + 1}</span>
+                    ${state.quizGraded ? (isCorrect ? `<span class="text-xs font-extrabold text-emerald-700">✓ صحيحة</span>` : `<span class="text-xs font-extrabold text-rose-700">✕ خاطئة</span>`) : ''}
+                  </div>
+                  <p class="text-sm sm:text-base font-extrabold text-velvetNavy leading-relaxed">${q.q}</p>
+                  <div class="space-y-2">
+                    ${q.opts.map((o, oi) => {
+                      const picked = userPick === oi;
+                      let cls = 'bg-appBg text-velvetNavy border-lineSubtle';
+                      if (state.quizGraded) { if (oi === q.ans) cls = 'is-correct'; else if (picked) cls = 'is-wrong'; }
+                      else if (picked) cls = 'is-picked';
+                      return `<label ${state.quizGraded ? '' : `onclick="selectQuizOption(${idx}, ${oi}, this)"`} class="quiz-opt-card ${cls} w-full flex items-center gap-3 p-3.5 rounded-2xl border text-xs sm:text-sm font-bold ${state.quizGraded ? '' : 'cursor-pointer'}"><input type="radio" name="fq_${idx}" value="${oi}" ${picked ? 'checked' : ''} ${state.quizGraded ? 'disabled' : 'required'} class="hidden" /><span>${o}</span></label>`;
+                    }).join('')}
+                  </div>
+                  ${state.quizGraded ? `<div class="p-3.5 rounded-2xl text-xs bg-emeraldSoft border border-teal-200 text-emerald-950">${q.exp}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+            ${!state.quizGraded ? `<div class="flex justify-center pt-2"><button type="submit" class="smart-btn px-10 py-3.5 rounded-full bg-velvetNavy hover:bg-emeraldCore text-white text-sm font-extrabold shadow-md">اعتماد الإجابات</button></div>` : ''}
+          </form>
+        </div>
+      `;
+    }
+
+    function selectQuizOption(qIdx, optIdx, labelEl) {
+      state.quizSelections[qIdx] = optIdx;
+      const group = labelEl.parentElement.querySelectorAll('.quiz-opt-card');
+      group.forEach((el, i) => {
+        const input = el.querySelector('input');
+        if (i === optIdx) { el.classList.add('is-picked'); el.classList.remove('bg-appBg', 'text-velvetNavy', 'border-lineSubtle'); if (input) input.checked = true; }
+        else { el.classList.remove('is-picked'); el.classList.add('bg-appBg', 'text-velvetNavy', 'border-lineSubtle'); if (input) input.checked = false; }
+      });
+      const answered = Object.keys(state.quizSelections).length;
+      const t = document.getElementById('quiz-progress-text');
+      const b = document.getElementById('quiz-progress-bar');
+      if (t) t.textContent = `${answered} / ${state.activeQuizSet.length}`;
+      if (b) b.style.width = `${Math.round((answered / state.activeQuizSet.length) * 100)}%`;
+    }
+
+    function gradeFullQuiz(e) {
+      e.preventDefault();
+      let score = 0;
+      state.activeQuizSet.forEach((q, i) => { if (state.quizSelections[i] === q.ans) score++; });
+      state.quizGraded = true;
+      state.quizScore = `${score} / ${state.activeQuizSet.length}`;
+      localStorage.setItem('jh_quiz_score', state.quizScore);
+      updateProgressUI();
+      renderFullQuiz();
+    }
+
+    function renderFiles() {
+      const files = getAllFiles();
+      const q = (state.fileSearch || '').trim().toLowerCase();
+      const filtered = files.filter(f => (state.fileFilter === 'all' || f.type === state.fileFilter) && (!q || f.title.toLowerCase().includes(q)));
+      document.getElementById('app-view').innerHTML = `
+        <div class="instant-swap space-y-6">
+          <div class="island-card p-6 sm:p-7 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-emeraldSoft border border-teal-200 text-emeraldCore flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-folder-open text-lg"></i>
+              </div>
+              <div>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-velvetNavy">ملفات المعلم والعروض</h1>
+                <p class="text-xs sm:text-sm text-slateMuted mt-0.5">مكتبة متناغمة للعروض التقديمية وأوراق العمل المعتمدة.</p>
+              </div>
+            </div>
+            <span class="px-4 py-1.5 rounded-full bg-appBg border border-lineSubtle text-xs font-extrabold text-velvetNavy"><span class="text-emeraldCore font-mono ml-1">${files.length}</span> ملفات متاحة</span>
+          </div>
+          ${state.isTeacher ? `
+            <div class="rounded-[30px] bg-velvetNavy text-white p-6 sm:p-7 space-y-5 shadow-xl border border-white/10">
+              <div class="flex flex-wrap justify-between items-center gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-2xl bg-emeraldCore/20 border border-emeraldCore/40 text-emeraldCore flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-cloud-arrow-up text-base"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-extrabold text-base leading-tight">رفع ملف جديد</h3>
+                    <p class="text-[11px] text-slate-300 mt-0.5">سلس ومباشر — PDF، عروض PowerPoint، أو Word (حتى 3.5MB).</p>
+                  </div>
+                </div>
+                <button onclick="lockTeacherMode()" class="apple-pill-btn text-xs px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 font-bold">قفل</button>
+              </div>
+              <form onsubmit="handleAddMaterial(event)" class="grid sm:grid-cols-3 gap-3">
+                <input id="mat-title" required placeholder="عنوان الملف" class="sm:col-span-2 px-4 py-3.5 rounded-2xl bg-slate-800/90 border border-slate-700/80 text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-emeraldCore transition"/>
+                <select id="mat-type" class="px-4 py-3.5 rounded-2xl bg-slate-800/90 border border-slate-700/80 text-xs sm:text-sm text-white focus:outline-none focus:border-emeraldCore transition">
+                  <option value="عرض تقديمي">عرض تقديمي</option>
+                  <option value="ملف PDF">ملف PDF</option>
+                  <option value="مستند Word">مستند Word</option>
+                </select>
+                <input id="mat-desc" placeholder="وصف مختصر (اختياري)" class="sm:col-span-3 px-4 py-3.5 rounded-2xl bg-slate-800/90 border border-slate-700/80 text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-emeraldCore transition"/>
+                <div class="sm:col-span-2">
+                  <label class="apple-dropzone flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-slate-800/70 border border-dashed border-slate-500 cursor-pointer text-xs sm:text-sm">
+                    <span class="flex items-center gap-2.5 text-slate-200 truncate">
+                      <i class="fa-solid fa-paperclip text-emeraldCore"></i>
+                      <span id="mat-file-label">اضغط لاختيار الملف من جهازك</span>
+                    </span>
+                    <span class="px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold shrink-0">استعراض</span>
+                    <input id="mat-file" type="file" accept=".pdf,.ppt,.pptx,.doc,.docx,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden" onchange="updateFileLabel(this, 'mat-file-label')" />
+                  </label>
+                </div>
+                <button type="submit" class="apple-pill-btn px-6 py-3.5 rounded-2xl bg-emeraldCore hover:bg-teal-500 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-lg">
+                  <i class="fa-solid fa-arrow-up-from-bracket"></i><span>رفع ونشر</span>
+                </button>
+              </form>
+              <div id="mat-status" class="text-xs font-bold text-amber-300 min-h-[16px]"></div>
+            </div>
+          ` : ''}
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${filtered.map(f => {
+              const isPpt = f.type === 'عرض تقديمي';
+              const isPdf = f.type === 'ملف PDF';
+              const icon = isPpt ? 'fa-file-powerpoint text-amber-600' : (isPdf ? 'fa-file-pdf text-rose-600' : 'fa-file-word text-emeraldCore');
+              const badge = isPpt ? 'bg-amber-50 text-amber-700 border-amber-200' : (isPdf ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-emeraldSoft text-emeraldCore border-teal-200');
+              const hasRealFile = Boolean(f.fileData);
+              return `
+                <article class="island-card p-5 sm:p-6 flex flex-col justify-between gap-5">
+                  <div class="space-y-3.5">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="w-12 h-12 rounded-2xl bg-appBg border border-lineSubtle flex items-center justify-center shrink-0">
+                        <i class="fa-solid ${icon} text-xl"></i>
+                      </div>
+                      <span class="px-3 py-1 rounded-full text-[11px] font-bold border ${badge}">${f.type}</span>
+                    </div>
+                    <div>
+                      <h3 class="text-sm sm:text-base font-extrabold text-velvetNavy leading-snug">${f.title}</h3>
+                      <p class="text-xs text-slateMuted leading-relaxed mt-1.5">${f.desc || 'مادة تعليمية معتمدة.'}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-3.5 border-t border-slate-100">
+                    ${hasRealFile ? `
+                      <button onclick="downloadStoredFile('${f.id}', 'file')" class="apple-pill-btn flex-1 px-5 py-2.5 rounded-full bg-emeraldCore hover:bg-teal-600 text-white text-xs sm:text-[13px] font-extrabold inline-flex items-center justify-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-cloud-arrow-down text-xs"></i><span>تنزيل الملف</span>
+                      </button>
+                    ` : `<span class="text-[11px] font-bold text-slateMuted">ملف تعريفي (بدون مرفق)</span>`}
+                    ${state.isTeacher && f.id.startsWith('c-') ? `<button onclick="deleteMaterial('${f.id}')" title="حذف الملف" class="apple-pill-btn w-9 h-9 rounded-full text-rose-600 bg-rose-50 hover:bg-rose-100 flex items-center justify-center shrink-0"><i class="fa-solid fa-trash-can text-xs"></i></button>` : ''}
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleProgressPopover(e) { e.stopPropagation(); document.getElementById('progress-popover').classList.toggle('hidden'); }
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('progress-cloud-wrap');
+      if (wrap && !wrap.contains(e.target)) document.getElementById('progress-popover').classList.add('hidden');
+    });
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const modal = document.getElementById('command-palette-modal');
+        if (modal && modal.classList.contains('hidden')) openCommandPalette();
+        else closeCommandPalette();
+      } else if (e.key === 'Escape') {
+        closeCommandPalette();
+        closePinModal();
+        closeLessonQuiz();
+      }
+    });
+
+    function toggleLessonDone(id) {
+      if (state.doneLessons.includes(id)) state.doneLessons = state.doneLessons.filter(x => x !== id);
+      else state.doneLessons.push(id);
+      localStorage.setItem('jh_done_lessons', JSON.stringify(state.doneLessons));
+      updateProgressUI();
+      renderLessonDetail(id);
+    }
+
+    function updateProgressUI() {
+      const pct = Math.round((state.doneLessons.length / lessons.length) * 100);
+      const cloudPct = document.getElementById('cloud-pct');
+      const popPct = document.getElementById('pop-pct');
+      const popBar = document.getElementById('pop-bar');
+      const popLessons = document.getElementById('pop-lessons');
+      const popQuiz = document.getElementById('pop-quiz');
+      const rankEl = document.getElementById('pop-rank');
+      const resumeWrap = document.getElementById('pop-resume-wrap');
+
+      if (cloudPct) cloudPct.textContent = `${pct}%`;
+      if (popPct) popPct.textContent = `${pct}%`;
+      if (popBar) popBar.style.width = `${pct}%`;
+      if (popLessons) popLessons.textContent = `${state.doneLessons.length} / ${lessons.length}`;
+      if (popQuiz) popQuiz.textContent = state.quizScore !== null ? state.quizScore : '—';
+      if (rankEl) {
+        if (pct === 0) rankEl.textContent = 'مبتدئ';
+        else if (pct < 40) rankEl.textContent = 'مستكشف الشبكات';
+        else if (pct < 85) rankEl.textContent = 'متقن الأساسيات';
+        else rankEl.textContent = 'متفوق';
+      }
+      if (resumeWrap) {
+        const lv = state.lastVisited;
+        resumeWrap.innerHTML = lv ? `
+          <button onclick="document.getElementById('progress-popover').classList.add('hidden'); navigate('${lv.view}', ${lv.lessonId || 'null'})" class="smart-btn w-full py-2.5 px-3 rounded-2xl bg-velvetNavy hover:bg-emeraldCore text-white text-xs font-bold flex items-center justify-between gap-2">
+            <span class="truncate"><i class="fa-solid fa-play text-[10px] ml-1.5"></i>متابعة: ${lv.label}</span>
+            <i class="fa-solid fa-arrow-left text-[10px] shrink-0"></i>
+          </button>
+        ` : '';
+      }
+    }
+
+    function markLastFile(id) {
+      localStorage.setItem('jh_last_file_id', id);
+      renderFiles();
+    }
+
+    function deleteMaterial(id) {
+      const custom = JSON.parse(localStorage.getItem('jh_apple_files') || '[]').filter(x => x.id !== id);
+      localStorage.setItem('jh_apple_files', JSON.stringify(custom));
+      renderFiles();
+    }
+
+    function renderBagrut() {
+      const items = getAllBagrut();
+      document.getElementById('app-view').innerHTML = `
+        <div class="instant-swap space-y-6">
+          <div class="soft-card rounded-[28px] p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5 border-teal-200/60">
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-2 text-[11px] font-bold text-emeraldCore bg-emeraldSoft border border-teal-200 px-3 py-1 rounded-full">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>أرشيف البجروت • أساسيات الشبكات</span>
+              </div>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-velvetNavy">البجروت السابق</h1>
+              <p class="text-xs sm:text-sm text-slateMuted leading-relaxed max-w-xl">هنا يتم نشر نماذج امتحانات البجروت والحلول المعتمدة من المعلم مع إمكانية العرض والتنزيل المباشر.</p>
+            </div>
+            <span class="px-4 py-1.5 rounded-full bg-appBg border border-lineSubtle text-xs font-extrabold text-velvetNavy shrink-0"><span class="text-emeraldCore font-mono ml-1">${items.length}</span> نماذج</span>
+          </div>
+
+          ${state.isTeacher ? `
+            <div class="rounded-[30px] bg-velvetNavy text-white p-6 sm:p-7 space-y-5 shadow-xl border border-white/10">
+              <div class="flex flex-wrap justify-between items-center gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-2xl bg-emeraldCore/20 border border-emeraldCore/40 text-emeraldCore flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-file-circle-plus text-base"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-extrabold text-base leading-tight">رفع نموذج بجروت جديد</h3>
+                    <p class="text-[11px] text-slate-300 mt-0.5">أضف سنة الامتحان والموعد وأرفق الملف ليصبح متاحاً للتنزيل الفوري.</p>
+                  </div>
+                </div>
+                <button onclick="lockTeacherMode()" class="apple-pill-btn text-xs px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 font-bold">قفل</button>
+              </div>
+              <form onsubmit="handleAddBagrut(event)" class="grid sm:grid-cols-4 gap-3">
+                <input id="bag-title" required placeholder="عنوان النموذج (مثال: نموذج 899123)" class="sm:col-span-2 px-4 py-3.5 rounded-2xl bg-slate-800/90 border border-slate-700/80 text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-emeraldCore transition"/>
+                <input id="bag-year" required placeholder="السنة (2025)" class="px-4 py-3.5 rounded-2xl bg-slate-800/90 border border-slate-700/80 text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-emeraldCore transition"/>
+                <select id="bag-term" class="px-4 py-3.5 rounded-2xl bg-slate-800/90 border border-slate-700/80 text-xs sm:text-sm text-white focus:outline-none focus:border-emeraldCore transition">
+                  <option value="صيف">موعد صيف</option>
+                  <option value="شتاء">موعد شتاء</option>
+                  <option value="حل رسمي">حل رسمي</option>
+                </select>
+                <input id="bag-question" placeholder="ملاحظة أو وصف مختصر (اختياري)" class="sm:col-span-4 px-4 py-3.5 rounded-2xl bg-slate-800/90 border border-slate-700/80 text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-emeraldCore transition"/>
+                <div class="sm:col-span-3">
+                  <label class="apple-dropzone flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-slate-800/70 border border-dashed border-slate-500 cursor-pointer text-xs sm:text-sm">
+                    <span class="flex items-center gap-2.5 text-slate-200 truncate">
+                      <i class="fa-solid fa-paperclip text-emeraldCore"></i>
+                      <span id="bag-file-label">اضغط لاختيار ملف البجروت</span>
+                    </span>
+                    <span class="px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold shrink-0">استعراض</span>
+                    <input id="bag-file" type="file" accept=".pdf,.ppt,.pptx,.doc,.docx,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden" onchange="updateFileLabel(this, 'bag-file-label')" />
+                  </label>
+                </div>
+                <button type="submit" class="apple-pill-btn px-6 py-3.5 rounded-2xl bg-emeraldCore hover:bg-teal-500 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-lg">
+                  <i class="fa-solid fa-arrow-up-from-bracket"></i><span>رفع ونشر</span>
+                </button>
+              </form>
+              <div id="bag-status" class="text-xs font-bold text-amber-300 min-h-[16px]"></div>
+            </div>
+          ` : ''}
+
+          ${items.length ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${items.map(b => `
+                <article class="island-card p-5 sm:p-6 flex flex-col justify-between gap-5">
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="px-3 py-1 rounded-full bg-emeraldSoft text-emeraldCore border border-teal-200 text-[11px] font-bold">${b.year || ''} • ${b.term || ''}</span>
+                      ${state.isTeacher ? `<button onclick="deleteBagrut('${b.id}')" title="حذف النموذج" class="apple-pill-btn w-8 h-8 rounded-full text-rose-600 bg-rose-50 hover:bg-rose-100 flex items-center justify-center"><i class="fa-solid fa-trash-can text-xs"></i></button>` : ''}
+                    </div>
+                    <h3 class="text-base font-extrabold text-velvetNavy leading-snug">${b.title}</h3>
+                    ${b.question ? `<p class="text-xs text-slateMuted leading-relaxed">${b.question}</p>` : ''}
+                  </div>
+                  <div class="flex items-center pt-3.5 border-t border-slate-100">
+                    ${b.fileData ? `
+                      <button onclick="downloadStoredFile('${b.id}', 'bagrut')" class="apple-pill-btn w-full px-5 py-2.5 rounded-full bg-emeraldCore hover:bg-teal-600 text-white text-xs sm:text-[13px] font-extrabold inline-flex items-center justify-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-cloud-arrow-down text-xs"></i><span>تنزيل النموذج</span>
+                      </button>
+                    ` : `<span class="text-[11px] font-bold text-slateMuted">بدون ملف مرفق</span>`}
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="soft-card p-10 rounded-[28px] text-center space-y-2">
+              <div class="w-12 h-12 rounded-2xl bg-appBg border border-lineSubtle text-slateMuted flex items-center justify-center mx-auto mb-2">
+                <i class="fa-solid fa-folder-open text-lg"></i>
+              </div>
+              <h3 class="text-sm sm:text-base font-extrabold text-velvetNavy">لم يتم إضافة أي بجروت من هذه السنوات حالياً</h3>
+              <p class="text-xs text-slateMuted">سيقوم المعلم بإضافة النماذج والحلول فور توفرها.</p>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function setTopoMode(mode) {
+      state.topoMode = mode;
+      ['star', 'bus', 'ring', 'mesh'].forEach(x => {
+        const b = document.getElementById(`topo-btn-${x}`);
+        if (b) b.className = `smart-btn px-3 py-1 rounded-full text-xs font-bold ${mode === x ? 'bg-velvetNavy text-white' : 'text-slateMuted hover:text-velvetNavy'}`;
+      });
+      const box = document.getElementById('topo-svg-box');
+      if (!box) return;
+      const svgs = {
+        star: `<svg viewBox="0 0 320 150" class="w-full max-w-sm"><line x1="160" y1="75" x2="70" y2="35" stroke="#0284C7" stroke-width="2.5" class="anim-flow"/><line x1="160" y1="75" x2="250" y2="35" stroke="#0284C7" stroke-width="2.5" class="anim-flow"/><line x1="160" y1="75" x2="70" y2="115" stroke="#0284C7" stroke-width="2.5" class="anim-flow"/><line x1="160" y1="75" x2="250" y2="115" stroke="#0284C7" stroke-width="2.5" class="anim-flow"/><rect x="135" y="57" width="50" height="36" rx="10" fill="#0F172A" class="anim-node"/><text x="160" y="79" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Switch</text><circle cx="70" cy="35" r="14" fill="#0D9488"/><circle cx="250" cy="35" r="14" fill="#0D9488"/><circle cx="70" cy="115" r="14" fill="#0D9488"/><circle cx="250" cy="115" r="14" fill="#0D9488"/></svg><div class="text-xs font-bold text-velvetNavy">Star: جميع الأجهزة تتصل بجهاز مركزي (Switch).</div>`,
+        bus: `<svg viewBox="0 0 320 150" class="w-full max-w-sm"><line x1="30" y1="80" x2="290" y2="80" stroke="#0284C7" stroke-width="4" class="anim-flow"/><line x1="75" y1="80" x2="75" y2="40" stroke="#64748B" stroke-width="2"/><line x1="160" y1="80" x2="160" y2="120" stroke="#64748B" stroke-width="2"/><line x1="245" y1="80" x2="245" y2="40" stroke="#64748B" stroke-width="2"/><circle cx="75" cy="35" r="14" fill="#0D9488"/><circle cx="160" cy="122" r="14" fill="#0D9488"/><circle cx="245" cy="35" r="14" fill="#0D9488"/></svg><div class="text-xs font-bold text-velvetNavy">Bus: جميع الأجهزة تشترك في كابل رئيسي واحد.</div>`,
+        ring: `<svg viewBox="0 0 320 150" class="w-full max-w-sm"><circle cx="160" cy="75" r="46" fill="none" stroke="#0284C7" stroke-width="3" class="anim-flow"/><circle cx="160" cy="29" r="13" fill="#0D9488" class="anim-node"/><circle cx="206" cy="75" r="13" fill="#0D9488"/><circle cx="160" cy="121" r="13" fill="#0D9488"/><circle cx="114" cy="75" r="13" fill="#0D9488"/></svg><div class="text-xs font-bold text-velvetNavy">Ring: تنتقل الإشارة بشكل دائري من جهاز لآخر.</div>`,
+        mesh: `<svg viewBox="0 0 320 150" class="w-full max-w-sm"><line x1="100" y1="35" x2="220" y2="35" stroke="#0284C7" stroke-width="2" class="anim-flow"/><line x1="100" y1="35" x2="100" y2="115" stroke="#0284C7" stroke-width="2" class="anim-flow"/><line x1="220" y1="35" x2="220" y2="115" stroke="#0284C7" stroke-width="2" class="anim-flow"/><line x1="100" y1="115" x2="220" y2="115" stroke="#0284C7" stroke-width="2" class="anim-flow"/><line x1="100" y1="35" x2="220" y2="115" stroke="#0D9488" stroke-width="2" class="anim-flow"/><line x1="220" y1="35" x2="100" y2="115" stroke="#0D9488" stroke-width="2" class="anim-flow"/><circle cx="100" cy="35" r="13" fill="#0F172A"/><circle cx="220" cy="35" r="13" fill="#0F172A"/><circle cx="100" cy="115" r="13" fill="#0F172A"/><circle cx="220" cy="115" r="13" fill="#0F172A"/></svg><div class="text-xs font-bold text-velvetNavy">Mesh: كل جهاز متصل بأكثر من مسار لاعتمادية عالية.</div>`
+      };
+      box.innerHTML = svgs[mode] || '';
+    }
+
+    function setMsgMode(mode) {
+      state.msgMode = mode;
+      ['unicast', 'multicast', 'broadcast'].forEach(x => {
+        const b = document.getElementById(`msg-btn-${x}`);
+        if (b) b.className = `smart-btn px-3 py-1 rounded-full text-xs font-bold ${mode === x ? 'bg-emeraldCore text-white' : 'text-slateMuted hover:text-velvetNavy'}`;
+      });
+      const box = document.getElementById('msg-svg-box');
+      if (!box) return;
+      const l1 = mode !== '' ? 'stroke="#0D9488" class="anim-flow"' : 'stroke="#CBD5E1"';
+      const l2 = (mode === 'multicast' || mode === 'broadcast') ? 'stroke="#0D9488" class="anim-flow"' : 'stroke="#CBD5E1"';
+      const l3 = mode === 'broadcast' ? 'stroke="#0D9488" class="anim-flow"' : 'stroke="#CBD5E1"';
+      const labels = {
+        unicast: 'Unicast: من جهاز واحد إلى جهاز واحد محدد فقط (1 → 1).',
+        multicast: 'Multicast: من جهاز واحد إلى مجموعة محددة (1 → Group).',
+        broadcast: 'Broadcast: من جهاز واحد إلى جميع أجهزة الشبكة (1 → All).'
+      };
+      box.innerHTML = `<svg viewBox="0 0 320 150" class="w-full max-w-sm"><line x1="65" y1="75" x2="245" y2="30" stroke-width="3" ${l1}/><line x1="65" y1="75" x2="245" y2="75" stroke-width="3" ${l2}/><line x1="65" y1="75" x2="245" y2="120" stroke-width="3" ${l3}/><circle cx="65" cy="75" r="18" fill="#0F172A" class="anim-node"/><text x="65" y="79" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">SRC</text><circle cx="245" cy="30" r="14" fill="#0D9488"/><circle cx="245" cy="75" r="14" fill="${(mode==='multicast'||mode==='broadcast')?'#0D9488':'#94A3B8'}"/><circle cx="245" cy="120" r="14" fill="${mode==='broadcast'?'#0D9488':'#94A3B8'}"/></svg><div class="text-xs font-bold text-velvetNavy">${labels[mode]}</div>`;
+    }
+
+    function setCableMode(mode) {
+      state.cableMode = mode;
+      ['coax', 'utp', 'fiber'].forEach(x => {
+        const b = document.getElementById(`cable-btn-${x}`);
+        if (b) b.className = `smart-btn px-3 py-1 rounded-full text-xs font-bold ${mode === x ? 'bg-amber-600 text-white' : 'text-slateMuted hover:text-velvetNavy'}`;
+      });
+      const box = document.getElementById('cable-svg-box');
+      if (!box) return;
+      const info = {
+        coax: `<svg viewBox="0 0 380 120" class="w-full max-w-lg"><text x="190" y="16" text-anchor="middle" fill="#475569" font-size="9" font-weight="bold">غلاف خارجي ← شبكة معدنية ضد التشويش ← عازل ← سلك نحاسي</text><rect x="20" y="28" width="340" height="68" rx="30" fill="#1E293B"/><rect x="34" y="40" width="312" height="44" rx="20" fill="#64748B"/><rect x="48" y="49" width="284" height="26" rx="12" fill="#E2E8F0"/><line x1="56" y1="62" x2="324" y2="62" stroke="#D97706" stroke-width="6" stroke-linecap="round" class="anim-flow"/><text x="190" y="112" text-anchor="middle" fill="#D97706" font-size="9.5" font-weight="bold">⚡ تنتقل البيانات كإشارات كهربائية في السلك النحاسي المركزي</text></svg>`,
+        utp: `<svg viewBox="0 0 380 120" class="w-full max-w-lg"><text x="190" y="16" text-anchor="middle" fill="#475569" font-size="9" font-weight="bold">موصل RJ-45 — 4 أزواج نحاسية مجدولة لتقليل التداخل</text><rect x="24" y="28" width="332" height="68" rx="22" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/><path d="M40,52 Q75,32 110,52 T180,52 T250,52 T320,52" fill="none" stroke="#0284C7" stroke-width="4.5" class="anim-flow"/><path d="M40,72 Q75,92 110,72 T180,72 T250,72 T320,72" fill="none" stroke="#D97706" stroke-width="4.5" class="anim-flow"/><rect x="14" y="38" width="18" height="48" rx="5" fill="#475569"/><rect x="348" y="38" width="18" height="48" rx="5" fill="#475569"/><text x="190" y="112" text-anchor="middle" fill="#0284C7" font-size="9.5" font-weight="bold">⚡ إشارات كهربائية | المدى القياسي: 100 متر</text></svg>`,
+        fiber: `<svg viewBox="0 0 380 120" class="w-full max-w-lg"><text x="190" y="16" text-anchor="middle" fill="#475569" font-size="9" font-weight="bold">غلاف خارجي ← كسوة عاكسة ← قلب زجاجي ينقل الضوء</text><rect x="20" y="28" width="340" height="68" rx="28" fill="#0F172A"/><rect x="34" y="40" width="312" height="44" rx="18" fill="#1E293B"/><rect x="46" y="50" width="288" height="24" rx="10" fill="#0D9488" opacity="0.28"/><line x1="54" y1="62" x2="326" y2="62" stroke="#2DD4BF" stroke-width="5" stroke-linecap="round" class="anim-flow"/><circle cx="95" cy="62" r="4" fill="#CCFBF1" class="anim-node"/><circle cx="190" cy="62" r="4" fill="#CCFBF1" class="anim-node"/><circle cx="285" cy="62" r="4" fill="#CCFBF1" class="anim-node"/><text x="190" y="112" text-anchor="middle" fill="#0D9488" font-size="9.5" font-weight="bold">💡 نبضات ضوئية سريعة جداً | مناعة تامة ضد التشويش الكهربائي</text></svg>`
+      };
+      box.innerHTML = info[mode] || '';
+    }
+
+    function setDevSimMode(mode) {
+      state.devSimMode = mode;
+      const hb = document.getElementById('dev-btn-hub');
+      const sb = document.getElementById('dev-btn-switch');
+      if (hb) hb.className = `smart-btn px-3.5 py-1 rounded-full text-xs font-bold ${mode === 'hub' ? 'bg-rose-600 text-white' : 'text-slateMuted hover:text-velvetNavy'}`;
+      if (sb) sb.className = `smart-btn px-3.5 py-1 rounded-full text-xs font-bold ${mode === 'switch' ? 'bg-emeraldCore text-white' : 'text-slateMuted hover:text-velvetNavy'}`;
+      const box = document.getElementById('dev-svg-box');
+      if (!box) return;
+      const isHub = mode === 'hub';
+      box.innerHTML = `
+        <svg viewBox="0 0 320 150" class="w-full max-w-sm">
+          <line x1="60" y1="75" x2="140" y2="75" stroke="${isHub ? '#E11D48' : '#0D9488'}" stroke-width="3" class="anim-flow"/>
+          <line x1="180" y1="75" x2="260" y2="30" stroke="${isHub ? '#E11D48' : '#0D9488'}" stroke-width="3" class="anim-flow"/>
+          <line x1="180" y1="75" x2="260" y2="75" stroke="${isHub ? '#E11D48' : '#CBD5E1'}" stroke-width="3" class="${isHub ? 'anim-flow' : ''}"/>
+          <line x1="180" y1="75" x2="260" y2="120" stroke="${isHub ? '#E11D48' : '#CBD5E1'}" stroke-width="3" class="${isHub ? 'anim-flow' : ''}"/>
+          <rect x="135" y="55" width="50" height="40" rx="10" fill="${isHub ? '#E11D48' : '#0F172A'}" class="anim-node"/>
+          <text x="160" y="79" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">${isHub ? 'Hub' : 'Switch'}</text>
+          <circle cx="55" cy="75" r="14" fill="#0F172A"/>
+          <circle cx="265" cy="30" r="13" fill="#0D9488"/>
+          <circle cx="265" cy="75" r="13" fill="${isHub ? '#E11D48' : '#94A3B8'}"/>
+          <circle cx="265" cy="120" r="13" fill="${isHub ? '#E11D48' : '#94A3B8'}"/>
+        </svg>
+        <div class="text-xs font-bold text-velvetNavy">${isHub ? 'Hub: يكرر الإشارة لجميع المنافذ في منطقة تصادم واحدة.' : 'Switch: يرسل الإطار للمنفذ المقصود فقط اعتماداً على جدول MAC.'}</div>
+      `;
+    }
+
+    function showEthField(field) {
+      const box = document.getElementById('eth-field-info');
+      if (!box) return;
+      const info = {
+        dmac: {
+          title: 'Destination MAC (عنوان MAC للوجهة) — 6 Bytes',
+          desc: 'عنوان البطاقة الفيزيائي للجهاز المستقبِل داخل الشبكة المحلية (LAN). يقرأه السويتش ليحدد عبر أي منفذ سيُرسل الإطار.'
+        },
+        smac: {
+          title: 'Source MAC (عنوان MAC للمصدر) — 6 Bytes',
+          desc: 'عنوان البطاقة الفيزيائي للجهاز المرسِل. يستخدمه السويتش لتعلّم موقع الجهاز وحفظه في جدول MAC Address Table.'
+        },
+        type: {
+          title: 'EtherType (نوع البروتوكول) — 2 Bytes',
+          desc: 'يحدد البروتوكول الموجود داخل حمولة الإطار (Payload)، مثل IPv4 أو IPv6 أو ARP، ليعرف الجهاز المستقبِل كيف يتعامل مع البيانات.'
+        },
+        data: {
+          title: 'Payload (البيانات / الحمولة) — 46 إلى 1500 Bytes',
+          desc: 'المحتوى الفعلي المُرسَل، وغالباً ما يكون رزمة شبكة (Packet) قادمة من طبقة الشبكة (Layer 3) مثل رزمة IP.'
+        },
+        fcs: {
+          title: 'FCS (Frame Check Sequence) — 4 Bytes',
+          desc: 'حقل لاكتشاف الأخطاء أثناء النقل باستخدام خوارزمية CRC. إذا لم تتطابق القيمة عند الاستقبال يتم تجاهل الإطار وإعادة إرساله.'
+        }
+      };
+      const item = info[field];
+      if (!item) return;
+      box.classList.remove('cap-panel-pulse');
+      void box.offsetWidth;
+      box.classList.add('cap-panel-pulse');
+      box.innerHTML = `<div class="font-extrabold text-emeraldCore mb-1">${item.title}</div><div>${item.desc}</div>`;
+    }
+
+    function openPinModal() {
+      const err = document.getElementById('pin-error');
+      const inp = document.getElementById('pin-input');
+      if (err) err.textContent = '';
+      if (inp) inp.value = '';
+      document.getElementById('pin-modal').classList.remove('hidden');
+      setTimeout(() => inp && inp.focus(), 100);
+    }
+
+    function closePinModal() {
+      document.getElementById('pin-modal').classList.add('hidden');
+    }
+
+    function verifyPin(e) {
+      e.preventDefault();
+      const val = (document.getElementById('pin-input').value || '').trim();
+      if (val === TEACHER_PIN) {
+        state.isTeacher = true;
+        closePinModal();
+        navigate('files');
+      } else {
+        document.getElementById('pin-error').textContent = 'الرمز السري غير صحيح.';
+      }
+    }
+
+    function lockTeacherMode() {
+      state.isTeacher = false;
+      if (state.view === 'bagrut') renderBagrut();
+      else renderFiles();
+    }
+
+    function updateFileLabel(input, labelId) {
+      const lbl = document.getElementById(labelId);
+      if (!lbl) return;
+      if (input && input.files && input.files[0]) {
+        lbl.textContent = 'تم اختيار الملف بنجاح ✓';
+      } else {
+        lbl.textContent = 'اختر ملفاً من جهازك (PDF / PPT / Word)';
+      }
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('Failed to read file'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function showUploadToast(msg) {
+      const toast = document.getElementById('upload-toast');
+      const txt = document.getElementById('upload-toast-text');
+      if (!toast || !txt) return;
+      txt.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(state.fileToastTimer);
+      state.fileToastTimer = setTimeout(() => toast.classList.add('hidden'), 3600);
+    }
+
+    async function handleAddMaterial(e) {
+      e.preventDefault();
+      const title = document.getElementById('mat-title').value.trim();
+      const type = document.getElementById('mat-type').value;
+      const desc = document.getElementById('mat-desc').value.trim();
+      const fileInput = document.getElementById('mat-file');
+      const status = document.getElementById('mat-status');
+      if (!title) return;
+
+      const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+      let fileData = null, fileName = '', fileMime = '';
+      if (file) {
+        if (file.size > 3.5 * 1024 * 1024) {
+          if (status) status.textContent = 'حجم الملف كبير جداً للتخزين داخل المتصفح (الحد الأقصى 3.5MB).';
+          return;
+        }
+        try {
+          fileData = await readFileAsDataUrl(file);
+          fileName = file.name;
+          fileMime = file.type || '';
+        } catch (err) {
+          if (status) status.textContent = 'حدث خطأ أثناء قراءة الملف.';
+          return;
+        }
+      }
+
+      const custom = JSON.parse(localStorage.getItem('jh_apple_files') || '[]');
+      custom.unshift({ id: 'c-' + Date.now(), title, type, desc, fileData, fileName, fileMime });
+      try {
+        localStorage.setItem('jh_apple_files', JSON.stringify(custom));
+        renderFiles();
+        showUploadToast('✓ تم رفع الملف ونشره للطلاب بنجاح');
+      } catch (err) {
+        if (status) status.textContent = 'مساحة التخزين المحلي ممتلئة. احذف بعض الملفات القديمة أو استخدم ملفاً أصغر.';
+      }
+    }
+
+    async function handleAddBagrut(e) {
+      e.preventDefault();
+      const title = document.getElementById('bag-title').value.trim();
+      const year = document.getElementById('bag-year').value.trim();
+      const term = document.getElementById('bag-term').value;
+      const question = document.getElementById('bag-question').value.trim();
+      const fileInput = document.getElementById('bag-file');
+      const status = document.getElementById('bag-status');
+      if (!title) return;
+
+      const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+      let fileData = null, fileName = '', fileMime = '';
+      if (file) {
+        if (file.size > 3.5 * 1024 * 1024) {
+          if (status) status.textContent = 'حجم الملف كبير جداً للتخزين داخل المتصفح (الحد الأقصى 3.5MB).';
+          return;
+        }
+        try {
+          fileData = await readFileAsDataUrl(file);
+          fileName = file.name;
+          fileMime = file.type || '';
+        } catch (err) {
+          if (status) status.textContent = 'حدث خطأ أثناء قراءة الملف.';
+          return;
+        }
+      }
+
+      const custom = getAllBagrut();
+      custom.unshift({ id: 'b-' + Date.now(), title, year, term, question, fileData, fileName, fileMime });
+      try {
+        localStorage.setItem('jh_bagrut_items', JSON.stringify(custom));
+        renderBagrut();
+        showUploadToast('✓ تم رفع نموذج البجروت ونشره بنجاح');
+      } catch (err) {
+        if (status) status.textContent = 'مساحة التخزين المحلي ممتلئة. احذف بعض النماذج القديمة أو استخدم ملفاً أصغر.';
+      }
+    }
+
+    function deleteBagrut(id) {
+      const custom = getAllBagrut().filter(x => x.id !== id);
+      localStorage.setItem('jh_bagrut_items', JSON.stringify(custom));
+      renderBagrut();
+    }
+
+    function findStoredItem(id, source) {
+      if (source === 'bagrut') return getAllBagrut().find(x => x.id === id);
+      return getAllFiles().find(x => x.id === id);
+    }
+
+    function dataUrlToBlobUrl(dataUrl, fallbackMime = 'application/octet-stream') {
+      try {
+        const parts = dataUrl.split(',');
+        if (parts.length < 2) return dataUrl;
+        const mimeMatch = parts[0].match(/:(.*?);/);
+        const mime = (mimeMatch && mimeMatch[1]) ? mimeMatch[1] : fallbackMime;
+        const bstr = atob(parts[1]);
+        let n = bstr.length;
+        const u8arr = new Uint8Array(n);
+        while (n--) u8arr[n] = bstr.charCodeAt(n);
+        return URL.createObjectURL(new Blob([u8arr], { type: mime }));
+      } catch (e) {
+        return dataUrl;
+      }
+    }
+
+    let currentPreviewBlobUrl = null;
+    function revokePreviewBlob() {
+      if (currentPreviewBlobUrl && currentPreviewBlobUrl.startsWith('blob:')) {
+        try { URL.revokeObjectURL(currentPreviewBlobUrl); } catch (e) {}
+      }
+      currentPreviewBlobUrl = null;
+    }
+
+    function downloadStoredFile(id, source) {
+      const item = findStoredItem(id, source);
+      if (!item || !item.fileData) return;
+      const blobUrl = dataUrlToBlobUrl(item.fileData, item.fileMime || 'application/octet-stream');
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = item.fileName || `${item.title}.file`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showUploadToast('✓ بدأ تنزيل الملف');
+      if (blobUrl.startsWith('blob:')) {
+        setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }, 2000);
+      }
+    }
+
+    function togglePreviewFullscreen() {
+      const dlg = document.getElementById('fpm-dialog');
+      const icon = document.getElementById('fpm-fs-icon');
+      const lbl = document.getElementById('fpm-fs-label');
+      const frame = document.getElementById('fpm-embed-frame');
+      if (!dlg) return;
+      const isFull = dlg.classList.toggle('is-fullscreen');
+      if (isFull) {
+        dlg.classList.remove('max-w-5xl', 'max-h-[92vh]', 'rounded-[28px]');
+        dlg.classList.add('max-w-full', 'w-screen', 'h-screen', 'max-h-screen', 'rounded-none');
+        if (frame) frame.style.height = 'calc(100vh - 88px)';
+        if (icon) icon.className = 'fa-solid fa-compress text-[11px]';
+        if (lbl) lbl.textContent = 'تصغير';
+      } else {
+        dlg.classList.add('max-w-5xl', 'max-h-[92vh]', 'rounded-[28px]');
+        dlg.classList.remove('max-w-full', 'w-screen', 'h-screen', 'max-h-screen', 'rounded-none');
+        if (frame) frame.style.height = '70vh';
+        if (icon) icon.className = 'fa-solid fa-expand text-[11px]';
+        if (lbl) lbl.textContent = 'تكبير كامل';
+      }
+    }
+
+    function openFilePreview(id, source) {
+      const item = findStoredItem(id, source);
+      if (!item || !item.fileData) return;
+
+      revokePreviewBlob();
+      const isPdf = (item.fileMime && item.fileMime.includes('pdf')) || (item.fileName && item.fileName.toLowerCase().endsWith('.pdf'));
+      const isImage = (item.fileMime && item.fileMime.startsWith('image/'));
+      const isOffice = (item.type === 'عرض تقديمي' || item.type === 'مستند Word' || /\.(ppt|pptx|doc|docx)$/i.test(item.fileName || ''));
+      const fallbackMime = isPdf ? 'application/pdf' : (item.fileMime || 'application/octet-stream');
+      const blobUrl = dataUrlToBlobUrl(item.fileData, fallbackMime);
+      currentPreviewBlobUrl = blobUrl;
+
+      document.getElementById('fpm-type').textContent = (source === 'bagrut' ? `${item.year || ''} • ${item.term || 'بجروت'}` : (item.type || 'ملف')) + ' • وضع مشاهدة فقط';
+      document.getElementById('fpm-title').textContent = item.title;
+      const dlBtn = document.getElementById('fpm-download-btn');
+      dlBtn.href = blobUrl;
+      dlBtn.download = item.fileName || item.title;
+
+      const dlg = document.getElementById('fpm-dialog');
+      if (dlg && dlg.classList.contains('is-fullscreen')) {
+        togglePreviewFullscreen();
+      }
+
+      const body = document.getElementById('fpm-body');
+      const viewOnlySrc = isPdf ? `${blobUrl}#toolbar=0&navpanes=0&scrollbar=1` : blobUrl;
+
+      if (isPdf) {
+        body.innerHTML = `
+          <div class="w-full flex flex-col gap-2.5">
+            <object id="fpm-embed-frame" data="${viewOnlySrc}" type="application/pdf" class="w-full rounded-2xl border border-lineSubtle bg-white shadow-sm" style="height:70vh;">
+              <iframe src="${viewOnlySrc}" class="w-full h-full rounded-2xl bg-white" style="min-height:60vh;"></iframe>
+            </object>
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-slateMuted">
+              <span>وضع مشاهدة فقط داخل الموقع — يمكنك استخدام زر <strong>تكبير كامل</strong> بالأعلى.</span>
+              <a href="${blobUrl}" target="_blank" rel="noopener" class="font-bold text-emeraldCore hover:underline inline-flex items-center gap-1">
+                <i class="fa-solid fa-up-right-from-square text-[10px]"></i><span>فتح في تبويب مستقل</span>
+              </a>
+            </div>
+          </div>
+        `;
+      } else if (isImage) {
+        body.innerHTML = `<img id="fpm-embed-frame" src="${blobUrl}" alt="${item.title}" class="max-w-full max-h-[72vh] rounded-2xl border border-lineSubtle bg-white shadow-sm object-contain" />`;
+      } else if (isOffice) {
+        body.innerHTML = `
+          <div class="w-full flex flex-col items-center justify-center p-8 sm:p-10 text-center space-y-4 bg-white rounded-2xl border border-lineSubtle shadow-sm">
+            <div class="w-16 h-16 rounded-3xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center mx-auto">
+              <i class="fa-solid ${item.type === 'عرض تقديمي' ? 'fa-file-powerpoint' : 'fa-file-word'} text-3xl"></i>
+            </div>
+            <div class="space-y-1.5 max-w-md">
+              <h4 class="text-base sm:text-lg font-extrabold text-velvetNavy">${item.title}</h4>
+              <p class="text-xs sm:text-sm text-slateMuted leading-relaxed">متصفحات الويب لا تستطيع تشغيل ملفات <strong>${item.type}</strong> مباشرةً دون اتصال بخادم تحويل. لعرضه بوضوح وبتنسيقه الكامل استخدم زر التنزيل أو افتحه بتطبيق الهاتف/الحاسوب.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+              <button onclick="downloadStoredFile('${item.id}', '${source}')" class="smart-btn px-6 py-2.5 rounded-full bg-emeraldCore hover:bg-teal-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-sm">
+                <i class="fa-solid fa-cloud-arrow-down"></i><span>تنزيل لفتحه الآن</span>
+              </button>
+              <a href="${blobUrl}" target="_blank" rel="noopener" class="smart-btn px-5 py-2.5 rounded-full bg-velvetNavy hover:bg-slate-800 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-sm">
+                <i class="fa-solid fa-up-right-from-square text-xs"></i><span>فتح خارجياً</span>
+              </a>
+            </div>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="w-full flex flex-col items-center justify-center p-8 text-center space-y-4 bg-white rounded-2xl border border-lineSubtle">
+            <div class="w-16 h-16 rounded-3xl bg-emeraldSoft border border-teal-200 text-emeraldCore flex items-center justify-center mx-auto">
+              <i class="fa-solid fa-file-lines text-2xl"></i>
+            </div>
+            <h4 class="text-base font-extrabold text-velvetNavy">${item.title}</h4>
+            <p class="text-xs sm:text-sm text-slateMuted leading-relaxed max-w-md">اضغط على زر «تنزيل» بالأعلى لفتح هذا الملف على هاتفك أو حاسوبك.</p>
+          </div>
+        `;
+      }
+      document.getElementById('file-preview-modal').classList.remove('hidden');
+    }
+
+    function closeFilePreview() {
+      const dlg = document.getElementById('fpm-dialog');
+      if (dlg && dlg.classList.contains('is-fullscreen')) {
+        togglePreviewFullscreen();
+      }
+      revokePreviewBlob();
+      document.getElementById('file-preview-modal').classList.add('hidden');
+      const body = document.getElementById('fpm-body');
+      if (body) body.innerHTML = '';
+    }
+
+
+    /* ===== 1. دالة مختبر البتات الثمانية (الدرس 3) ===== */
+    function toggleBit(index) {
+      state.bitState[index] = state.bitState[index] ? 0 : 1;
+      renderBitGrid();
+    }
+
+    function renderBitGrid() {
+      const grid = document.getElementById('bit-grid');
+      const summary = document.getElementById('bit-summary');
+      if (!grid || !summary) return;
+
+      grid.innerHTML = bitColors.map((b, i) => {
+        const on = state.bitState[i] === 1;
+        return `
+          <button type="button" onclick="toggleBit(${i})"
+            class="smart-btn flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-2xl border-2 select-none transition-all"
+            style="background-color:${on ? b.bg : '#F8FAFC'}; border-color:${on ? b.border : '#E2E8F0'}; color:${on ? b.text : '#64748B'};">
+            <span class="text-[11px] font-mono font-bold opacity-80">${b.w}</span>
+            <span class="text-2xl sm:text-3xl font-mono font-extrabold leading-tight my-0.5">${state.bitState[i]}</span>
+            <span class="text-[10px] font-bold">${on ? 'ON' : 'OFF'}</span>
+          </button>
+        `;
+      }).join('');
+
+      const dec = state.bitState.reduce((acc, bit, i) => acc + (bit ? bitColors[i].w : 0), 0);
+      const binStr = state.bitState.join('');
+      const hexStr = dec.toString(16).toUpperCase().padStart(2, '0');
+      const activeWeights = bitColors.filter((_, i) => state.bitState[i] === 1).map(b => b.w);
+
+      summary.innerHTML = `
+        <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+          <span>العشري: <strong class="font-mono text-lg text-emeraldCore">${dec}</strong></span>
+          <span>الثنائي: <strong dir="ltr" class="font-mono text-base text-velvetNavy">${binStr.slice(0,4)} ${binStr.slice(4)}</strong></span>
+          <span>السادس عشر: <strong dir="ltr" class="font-mono text-lg text-indigo-600">0x${hexStr}</strong></span>
+        </div>
+        <div class="text-[11px] sm:text-xs text-slateMuted font-medium mt-1">
+          ${activeWeights.length ? `الحساب: ${activeWeights.join(' + ')} = ${dec}` : 'جميع البتات مطفأة (0)'}
+        </div>
+      `;
+    }
+
+    /* ===== 2. دالة مستكشف طبقات OSI (الدرس 9) ===== */
+    function selectOsiLayer(layerNum) {
+      state.osiSelectedLayer = layerNum;
+      osiLayers.forEach(layer => {
+        const btn = document.getElementById(`osi-btn-${layer.num}`);
+        const panel = document.getElementById(`osi-panel-${layer.num}`);
+        const chev = document.getElementById(`osi-chev-${layer.num}`);
+        const isSel = layer.num === layerNum;
+
+        if (btn) {
+          if (isSel) {
+            btn.className = 'osi-layer-btn w-full text-right px-4 py-3.5 rounded-2xl border flex items-center justify-between gap-3 is-selected text-white border-transparent';
+            btn.style.backgroundColor = layer.color;
+          } else {
+            btn.className = 'osi-layer-btn w-full text-right px-4 py-3.5 rounded-2xl border flex items-center justify-between gap-3 bg-white text-velvetNavy border-lineSubtle hover:border-slate-300';
+            btn.style.backgroundColor = '';
+          }
+        }
+        if (chev) {
+          chev.className = `fa-solid fa-chevron-down text-xs transition-transform duration-300 ${isSel ? 'rotate-180 text-white' : 'text-slateMuted'}`;
+        }
+        if (panel) {
+          if (isSel) {
+            panel.classList.remove('hidden');
+            panel.innerHTML = `
+              <div class="p-4 sm:p-5 rounded-2xl border space-y-3 smooth-reveal" style="background-color:${layer.bg}; border-color:${layer.color}40;">
+                <p class="text-xs sm:text-sm font-bold text-velvetNavy leading-relaxed">${layer.func}</p>
+                <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                  <span class="px-2.5 py-1 rounded-full bg-white border border-lineSubtle text-velvetNavy">وحدة البيانات (PDU): <span dir="ltr" class="font-mono" style="color:${layer.color}">${layer.pdu}</span></span>
+                  <span class="px-2.5 py-1 rounded-full bg-white border border-lineSubtle text-velvetNavy">البروتوكولات: <span dir="ltr" class="font-mono text-slateMuted">${layer.protocols.join(' • ')}</span></span>
+                  <span class="px-2.5 py-1 rounded-full bg-white border border-lineSubtle text-velvetNavy">الأجهزة: <span class="text-slateMuted">${layer.devices.join('، ')}</span></span>
+                </div>
+              </div>
+            `;
+          } else {
+            panel.classList.add('hidden');
+            panel.innerHTML = '';
+          }
+        }
+      });
+    }
+
+    /* ===== 3. دالة عرض نافذة اختبار الدرس ===== */
+    function renderLessonQuizBody() {
+      const body = document.getElementById('lqm-body');
+      if (!body) return;
+      const { lessonId, questions, picks, graded } = state.lessonQuizState;
+
+      if (!questions.length) {
+        body.innerHTML = `<div class="p-6 text-center text-sm font-bold text-slateMuted">لا توجد أسئلة مضافة لهذا الدرس حالياً.</div>`;
+        return;
+      }
+
+      const score = graded ? questions.reduce((acc, q, i) => acc + (picks[i] === q.ans ? 1 : 0), 0) : 0;
+      const allPicked = Object.keys(picks).length === questions.length;
+
+      body.innerHTML = `
+        ${graded ? `
+          <div class="p-4 rounded-2xl bg-emeraldSoft border border-teal-200 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-extrabold text-velvetNavy">نتيجتك: <span class="font-mono text-emeraldCore text-lg">${score} / ${questions.length}</span></span>
+            <button onclick="openLessonQuiz(${lessonId})" class="smart-btn px-4 py-1.5 rounded-full bg-emeraldCore text-white text-xs font-bold">إعادة الاختبار</button>
+          </div>
+        ` : ''}
+        ${questions.map((q, qi) => `
+          <div class="p-4 rounded-2xl bg-appBg border border-lineSubtle space-y-3">
+            <div class="text-sm font-extrabold text-velvetNavy">${qi + 1}. ${q.q}</div>
+            <div class="space-y-2">
+              ${q.opts.map((opt, oi) => {
+                const picked = picks[qi] === oi;
+                let cls = 'bg-white border-lineSubtle text-velvetNavy';
+                if (graded) {
+                  if (oi === q.ans) cls = 'is-correct';
+                  else if (picked) cls = 'is-wrong';
+                } else if (picked) {
+                  cls = 'is-picked';
+                }
+                return `
+                  <button type="button" ${graded ? 'disabled' : `onclick="pickLessonQuizOpt(${qi}, ${oi})"`}
+                    class="quiz-opt-card ${cls} w-full text-right p-3 rounded-xl border text-xs sm:text-sm font-bold transition">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${graded ? `<div class="p-3 rounded-xl bg-white border border-teal-200/80 text-xs text-emerald-950 leading-relaxed"><strong>التوضيح:</strong> ${q.exp}</div>` : ''}
+          </div>
+        `).join('')}
+        ${!graded ? `
+          <button type="button" onclick="gradeLessonQuiz()" ${allPicked ? '' : 'disabled'}
+            class="smart-btn w-full py-3 rounded-2xl text-sm font-extrabold text-white transition ${allPicked ? 'bg-velvetNavy hover:bg-emeraldCore' : 'bg-slate-300 cursor-not-allowed'}">
+            ${allPicked ? 'تحقق من الإجابات' : 'أجب عن جميع الأسئلة أولاً'}
+          </button>
+        ` : ''}
+      `;
+    }
+
+    window.addEventListener('resize', updateNavPill);
+    window.onload = () => {
+      updateProgressUI();
+      navigate('home');
+      updateScrollProgress();
+    };
+
+    /* ===== Dark / Light Mode Controller ===== */
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      localStorage.setItem('jh_theme', isDark ? 'dark' : 'light');
+    }
+
+    function toggleDarkMode() {
+      const isDark = !document.documentElement.classList.contains('dark');
+      applyTheme(isDark);
+    }
+
+    /* Apply saved theme immediately on load */
+    (function initSavedTheme() {
+      const saved = localStorage.getItem('jh_theme');
+      if (saved === 'dark') applyTheme(true);
+    })();
+
+    /* ===== Live Interactive Network Background Canvas for Hero Slider ===== */
+    let heroNetAnimId = null;
+    function initHeroNetworkCanvas() {
+      const canvas = document.getElementById('hero-network-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (heroNetAnimId) cancelAnimationFrame(heroNetAnimId);
+
+      let width = 0, height = 0;
+      const nodeCount = 28;
+      const maxDist = 135;
+      const nodes = [];
+      const mouse = { x: -999, y: -999 };
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = canvas.width = rect.width || 800;
+        height = canvas.height = rect.height || 220;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      canvas.parentElement.addEventListener('mousemove', (e) => {
+        const r = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - r.left;
+        mouse.y = e.clientY - r.top;
+      });
+      canvas.parentElement.addEventListener('mouseleave', () => {
+        mouse.x = -999;
+        mouse.y = -999;
+      });
+
+      for (let i = 0; i < nodeCount; i++) {
+        nodes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 2 + 1.8
+        });
+      }
+
+      let pulseT = 0;
+      function draw() {
+        if (!document.body.contains(canvas)) return;
+        const isDark = document.documentElement.classList.contains('dark');
+        ctx.clearRect(0, 0, width, height);
+        pulseT += 0.015;
+
+        const nodeColor = isDark ? 'rgba(94, 234, 212, 0.72)' : 'rgba(13, 148, 136, 0.5)';
+        const lineRgb = isDark ? '94, 234, 212' : '13, 148, 136';
+        const packetColor = isDark ? 'rgba(253, 230, 138, 0.85)' : 'rgba(79, 70, 229, 0.65)';
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          /* Connect nearby nodes */
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dx = n.x - m.x;
+            const dy = n.y - m.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * (isDark ? 0.28 : 0.2);
+              ctx.strokeStyle = `rgba(${lineRgb}, ${alpha})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.stroke();
+
+              /* Subtle moving data packet pulse on select links */
+              if ((i + j) % 9 === 0) {
+                const t = (pulseT + (i * 0.17)) % 1;
+                const px = n.x + (m.x - n.x) * t;
+                const py = n.y + (m.y - n.y) * t;
+                ctx.fillStyle = packetColor;
+                ctx.beginPath();
+                ctx.arc(px, py, 1.7, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+
+          /* Connect to cursor */
+          const mdx = n.x - mouse.x;
+          const mdy = n.y - mouse.y;
+          const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+          if (mdist < 140) {
+            ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - mdist / 140) * 0.45})`;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = nodeColor;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        heroNetAnimId = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
