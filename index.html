@@ -467,6 +467,46 @@
       position: relative;
       z-index: 1;
     }
+    /* Edge-to-edge Full-Bleed Hero Slider (Phones, Desktops, Tablets, Watches) */
+    .hero-edge-to-edge {
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      border-radius: 0 !important;
+      border-left: 0 !important;
+      border-right: 0 !important;
+      border-top: 0 !important;
+      box-shadow: 0 12px 30px -20px rgba(15, 23, 42, 0.14);
+    }
+    /* Match main top offset directly to fixed header height so zero extra gap */
+    main.app-main-wrap {
+      padding-top: calc(64px + env(safe-area-inset-top));
+    }
+    @media (min-width: 640px) {
+      main.app-main-wrap {
+        padding-top: 72px;
+      }
+    }
+    /* When on home view, remove extra top gap so slider touches header seamlessly */
+    main.app-main-wrap.is-home-view {
+      padding-top: calc(64px + env(safe-area-inset-top));
+    }
+    @media (min-width: 640px) {
+      main.app-main-wrap.is-home-view {
+        padding-top: 72px;
+      }
+    }
+    main.app-main-wrap:not(.is-home-view) {
+      padding-top: calc(80px + env(safe-area-inset-top));
+    }
+    @media (min-width: 640px) {
+      main.app-main-wrap:not(.is-home-view) {
+        padding-top: 96px;
+      }
+    }
 
     /* Comprehensive Dark Mode Overrides (High Contrast & Clear Text Backgrounds) */
     html.dark body {
@@ -817,6 +857,92 @@
     .active-orb.is-on.just-toggled {
       animation: orbPhysicalSettle 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+
+    /* ===== 9 Custom Micro-Physics Educational Animations ===== */
+    .micro-phys-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .island-card:hover .micro-phys-wrap {
+      transform: scale(1.08);
+    }
+    .island-card:active .micro-phys-wrap {
+      transform: scale(0.94);
+      transition-duration: 0.12s;
+    }
+    .micro-phys-svg {
+      width: 34px;
+      height: 34px;
+      overflow: visible;
+    }
+
+    /* 1. Topology: Node pulses & packet lines */
+    .phys-l1 .p-link { stroke-dasharray: 4 6; stroke-dashoffset: 20; transition: stroke-dashoffset 0.4s ease; }
+    .island-card:hover .phys-l1 .p-link { animation: pDash 0.85s linear infinite; }
+    .island-card:hover .phys-l1 .p-hub { animation: pPop 0.9s cubic-bezier(0.34,1.56,0.64,1) infinite alternate; }
+    .island-card:active .phys-l1 .p-link { animation-duration: 0.35s; }
+
+    /* 2. Broadcast waves */
+    .phys-l2 .p-wave { opacity: 0.35; transform-origin: center; }
+    .island-card:hover .phys-l2 .p-wave-1 { animation: pWave 1.2s ease-out infinite; }
+    .island-card:hover .phys-l2 .p-wave-2 { animation: pWave 1.2s ease-out 0.35s infinite; }
+    .island-card:active .phys-l2 .p-core { transform: scale(1.22); }
+
+    /* 3. Binary Bits flip */
+    .phys-l3 .p-bit { transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.25s ease; }
+    .island-card:hover .phys-l3 .p-bit-1 { transform: translateY(-2.5px); opacity: 1; }
+    .island-card:hover .phys-l3 .p-bit-2 { transform: translateY(2.5px); }
+    .island-card:hover .phys-l3 .p-bit-3 { animation: pBlink 0.7s steps(2, end) infinite; }
+
+    /* 4. Fiber Light Pulse */
+    .phys-l4 .p-beam { stroke-dasharray: 10 26; stroke-dashoffset: 36; }
+    .island-card:hover .phys-l4 .p-beam { animation: pBeam 0.75s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .island-card:active .phys-l4 .p-beam { animation-duration: 0.32s; }
+
+    /* 5. Ethernet Frame slide */
+    .phys-l5 .p-frame { transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .island-card:hover .phys-l5 .p-frame { animation: pSlide 1.3s ease-in-out infinite alternate; }
+    .island-card:active .phys-l5 .p-frame { transform: translateX(6px) scale(0.95); }
+
+    /* 6. Switch Intelligent Routing */
+    .phys-l6 .p-sw-path { opacity: 0.25; transition: opacity 0.25s ease; }
+    .island-card:hover .phys-l6 .p-sw-active { opacity: 1; stroke-dasharray: 5 5; animation: pDash 0.6s linear infinite; }
+    .island-card:hover .phys-l6 .p-sw-led { animation: pBlink 0.55s ease-in-out infinite alternate; }
+
+    /* 7. IP / DHCP / ARP Ping-Pong */
+    .phys-l7 .p-pkt-a { transform-origin: center; }
+    .island-card:hover .phys-l7 .p-pkt-a { animation: pPingA 1.1s cubic-bezier(0.22,1,0.36,1) infinite alternate; }
+    .island-card:hover .phys-l7 .p-pkt-b { animation: pPingB 1.1s cubic-bezier(0.22,1,0.36,1) infinite alternate; }
+
+    /* 8. Router Curve Dispatch */
+    .phys-l8 .p-route-dot { opacity: 0; }
+    .island-card:hover .phys-l8 .p-route-arc { stroke-dasharray: 6 6; animation: pDash 0.75s linear infinite; }
+    .island-card:hover .phys-l8 .p-route-dot { opacity: 1; animation: pBounce 0.9s ease-in-out infinite alternate; }
+
+    /* 9. OSI Layers Spring Expand */
+    .phys-l9 .p-layer { transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .island-card:hover .phys-l9 .p-lay-top { transform: translateY(-4px); }
+    .island-card:hover .phys-l9 .p-lay-mid { transform: scaleX(1.06); }
+    .island-card:hover .phys-l9 .p-lay-bot { transform: translateY(4px); }
+    .island-card:active .phys-l9 .p-lay-top { transform: translateY(-1px); }
+    .island-card:active .phys-l9 .p-lay-bot { transform: translateY(1px); }
+
+    @keyframes pDash { to { stroke-dashoffset: 0; } }
+    @keyframes pPop { from { transform: scale(1); } to { transform: scale(1.16); } }
+    @keyframes pWave { 0% { transform: scale(0.75); opacity: 0.95; } 100% { transform: scale(1.55); opacity: 0; } }
+    @keyframes pBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    @keyframes pBeam { from { stroke-dashoffset: 36; } to { stroke-dashoffset: -36; } }
+    @keyframes pSlide { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
+    @keyframes pPingA { from { transform: translateX(0); } to { transform: translateX(8px); } }
+    @keyframes pPingB { from { transform: translateX(0); } to { transform: translateX(-8px); } }
+    @keyframes pBounce { from { transform: translateY(1px); } to { transform: translateY(-3px); } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -947,7 +1073,7 @@
   </nav>
 
   <!-- Main Content -->
-  <main class="flex-grow pt-20 sm:pt-24 pb-28 md:pb-16 w-full">
+  <main class="app-main-wrap is-home-view flex-grow pb-28 md:pb-16 w-full">
     <div id="app-view" class="max-w-7xl mx-auto px-4 sm:px-6 space-y-7"></div>
   </main>
 
@@ -1272,8 +1398,74 @@
     }
 
     function renderLessonIcon(l) {
-      if (l.icon === 'custom-binary') return binaryCustomSvg;
-      return `<i class="fa-solid ${l.icon} text-lg" style="color:${l.accent}"></i>`;
+      const c = l.accent || '#0D9488';
+      const icons = {
+        1: `<svg class="micro-phys-svg phys-l1" viewBox="0 0 36 36" fill="none">
+              <line class="p-link" x1="18" y1="18" x2="8" y2="9" stroke="${c}" stroke-width="2" stroke-linecap="round"/>
+              <line class="p-link" x1="18" y1="18" x2="28" y2="9" stroke="${c}" stroke-width="2" stroke-linecap="round"/>
+              <line class="p-link" x1="18" y1="18" x2="8" y2="27" stroke="${c}" stroke-width="2" stroke-linecap="round"/>
+              <line class="p-link" x1="18" y1="18" x2="28" y2="27" stroke="${c}" stroke-width="2" stroke-linecap="round"/>
+              <circle class="p-hub" cx="18" cy="18" r="4.5" fill="${c}" style="transform-origin:18px 18px;"/>
+              <circle cx="8" cy="9" r="3" fill="#0F172A"/>
+              <circle cx="28" cy="9" r="3" fill="#0F172A"/>
+              <circle cx="8" cy="27" r="3" fill="#0F172A"/>
+              <circle cx="28" cy="27" r="3" fill="#0F172A"/>
+            </svg>`,
+        2: `<svg class="micro-phys-svg phys-l2" viewBox="0 0 36 36" fill="none">
+              <circle class="p-wave p-wave-1" cx="18" cy="18" r="8" stroke="${c}" stroke-width="2"/>
+              <circle class="p-wave p-wave-2" cx="18" cy="18" r="12" stroke="${c}" stroke-width="1.6"/>
+              <circle class="p-core" cx="18" cy="18" r="4" fill="${c}" style="transform-origin:18px 18px;transition:transform .2s"/>
+              <path d="M18 22V30M14 30H22" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+            </svg>`,
+        3: `<svg class="micro-phys-svg phys-l3" viewBox="0 0 36 36" fill="none">
+              <rect class="p-bit p-bit-1" x="6" y="8" width="9" height="12" rx="4.5" stroke="${c}" stroke-width="2.4"/>
+              <path class="p-bit p-bit-2" d="M22 10.5L25 8V20M22 20H28" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle class="p-bit p-bit-3" cx="10.5" cy="26.5" r="2.2" fill="${c}"/>
+              <rect class="p-bit p-bit-3" x="21" y="24.5" width="7" height="4" rx="2" fill="${c}" opacity="0.75"/>
+            </svg>`,
+        4: `<svg class="micro-phys-svg phys-l4" viewBox="0 0 36 36" fill="none">
+              <rect x="4" y="13" width="28" height="10" rx="5" fill="#1E293B"/>
+              <line x1="7" y1="18" x2="29" y2="18" stroke="${c}" stroke-width="2.2" opacity="0.35" stroke-linecap="round"/>
+              <line class="p-beam" x1="6" y1="18" x2="30" y2="18" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="6" cy="18" r="2" fill="${c}"/>
+              <circle cx="30" cy="18" r="2" fill="#5EEAD4"/>
+            </svg>`,
+        5: `<svg class="micro-phys-svg phys-l5" viewBox="0 0 36 36" fill="none">
+              <line x1="4" y1="18" x2="32" y2="18" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+              <g class="p-frame">
+                <rect x="8" y="12" width="20" height="12" rx="4" fill="#FFFFFF" stroke="${c}" stroke-width="2"/>
+                <rect x="11" y="15.5" width="5" height="5" rx="1.5" fill="${c}"/>
+                <rect x="18" y="15.5" width="7" height="5" rx="1.5" fill="#0D9488"/>
+              </g>
+            </svg>`,
+        6: `<svg class="micro-phys-svg phys-l6" viewBox="0 0 36 36" fill="none">
+              <path class="p-sw-path p-sw-active" d="M6 18H14L22 10H30" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>
+              <path class="p-sw-path" d="M14 18L22 26H30" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>
+              <rect x="12" y="14" width="12" height="8" rx="3" fill="#0F172A"/>
+              <circle class="p-sw-led" cx="15.5" cy="18" r="1.4" fill="#2DD4BF"/>
+              <circle cx="20.5" cy="18" r="1.4" fill="#64748B"/>
+              <circle cx="30" cy="10" r="2.5" fill="${c}"/>
+              <circle cx="30" cy="26" r="2.5" fill="#CBD5E1"/>
+            </svg>`,
+        7: `<svg class="micro-phys-svg phys-l7" viewBox="0 0 36 36" fill="none">
+              <rect x="5" y="11" width="7" height="14" rx="2.5" fill="#0F172A"/>
+              <rect x="24" y="11" width="7" height="14" rx="2.5" fill="${c}"/>
+              <path class="p-pkt-a" d="M13 15H20L18 13" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="p-pkt-b" d="M23 21H16L18 23" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>`,
+        8: `<svg class="micro-phys-svg phys-l8" viewBox="0 0 36 36" fill="none">
+              <path class="p-route-arc" d="M6 25C10 11 26 11 30 25" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="18" cy="24" r="5" fill="#0F172A"/>
+              <path d="M15.5 24H20.5M18 21.5V26.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+              <circle class="p-route-dot" cx="18" cy="12" r="2.5" fill="${c}"/>
+            </svg>`,
+        9: `<svg class="micro-phys-svg phys-l9" viewBox="0 0 36 36" fill="none">
+              <path class="p-layer p-lay-top" d="M18 8L29 13L18 18L7 13L18 8Z" fill="${c}"/>
+              <path class="p-layer p-lay-mid" d="M7 18L18 23L29 18" stroke="#0F172A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="transform-origin:18px 20.5px;"/>
+              <path class="p-layer p-lay-bot" d="M7 23L18 28L29 23" stroke="${c}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+            </svg>`
+      };
+      return `<div class="micro-phys-wrap">${icons[l.id] || `<i class="fa-solid ${l.icon} text-lg" style="color:${c}"></i>`}</div>`;
     }
 
     /* Update top emerald scroll/reading progress bar */
@@ -1427,6 +1619,8 @@
 
     function navigate(view, lessonId = null) {
       state.view = view;
+      const mainEl = document.querySelector('main.app-main-wrap');
+      if (mainEl) mainEl.classList.toggle('is-home-view', view === 'home');
       if (lessonId) state.activeLessonId = lessonId;
       if (view === 'lesson') {
         const cur = lessons.find(x => x.id === state.activeLessonId);
@@ -1504,9 +1698,9 @@
       const heroSlides = getHeroSlides();
       el.innerHTML = `
         <div class="instant-swap space-y-7">
-          <section class="soft-card hero-network-section rounded-[28px] p-6 sm:p-8 space-y-5" onmouseenter="clearInterval(state.heroTimer)" onmouseleave="startHeroAuto()">
+          <section class="soft-card hero-network-section hero-edge-to-edge py-6 sm:py-8 md:py-10" onmouseenter="clearInterval(state.heroTimer)" onmouseleave="startHeroAuto()">
             <canvas id="hero-network-canvas"></canvas>
-            <div class="hero-network-foreground space-y-5">
+            <div class="hero-network-foreground max-w-7xl mx-auto px-4 sm:px-6 space-y-5">
               <div id="hero-slider-content" class="instant-swap"></div>
               <div class="flex items-center justify-between pt-3 border-t border-slate-100">
                 <div class="flex items-center gap-2">
