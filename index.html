@@ -2,7 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D9488" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
   <title>بواسطة Jibreel Hamed | أساسيات الشبكات والاتصال</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -467,19 +472,25 @@
       position: relative;
       z-index: 1;
     }
-    /* Edge-to-edge Full-Bleed Hero Slider (Phones, Desktops, Tablets, Watches) */
+    /* Edge-to-edge Full-Bleed Hero Slider (RTL-Safe, Zero Left/Right Gap on All Devices) */
     .hero-edge-to-edge {
-      width: 100vw;
-      position: relative;
-      left: 50%;
-      right: 50%;
-      margin-left: -50vw;
-      margin-right: -50vw;
+      width: 100%;
+      max-width: 100% !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      left: auto !important;
+      right: auto !important;
       border-radius: 0 !important;
       border-left: 0 !important;
       border-right: 0 !important;
       border-top: 0 !important;
       box-shadow: 0 12px 30px -20px rgba(15, 23, 42, 0.14);
+    }
+    /* Remove outer container padding on home view so slider truly spans edge to edge */
+    #app-view.is-home-container {
+      max-width: 100% !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
     }
     /* Match main top offset directly to fixed header height so zero extra gap */
     main.app-main-wrap {
@@ -943,7 +954,131 @@
     @keyframes pPingA { from { transform: translateX(0); } to { transform: translateX(8px); } }
     @keyframes pPingB { from { transform: translateX(0); } to { transform: translateX(-8px); } }
     @keyframes pBounce { from { transform: translateY(1px); } to { transform: translateY(-3px); } }
-  </style>
+  
+    /* ============================================================
+       Universal Responsive Polish: Android, iPhone, iPad & Desktop
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      overflow-x: clip;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-left: 0;
+      padding-right: 0;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Prevent horizontal overflow from media, SVGs, canvases, and code blocks */
+    img, svg, canvas, video, iframe {
+      max-width: 100%;
+      height: auto;
+    }
+
+    pre, code {
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    /* Smooth horizontal scrolling for wide tables on phones & small tablets */
+    table {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Safe-area support for sticky/fixed headers & bars on notched iPhones & Android */
+    header, nav {
+      padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+      padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+    }
+
+    /* Ensure comfortable touch targets on touch devices (iOS/Android/iPad) */
+    @media (pointer: coarse) {
+      button, a, select, input[type="button"], input[type="submit"], input[type="reset"] {
+        min-height: 44px;
+      }
+      /* Prevent iOS Safari auto-zoom when focusing inputs */
+      input[type="text"],
+      input[type="password"],
+      input[type="email"],
+      input[type="search"],
+      input[type="number"],
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+    }
+
+    /* Phones & small viewports (<= 639px) */
+    @media (max-width: 639px) {
+      .modal, [role="dialog"] > div {
+        max-width: calc(100vw - 1.5rem) !important;
+        max-height: calc(100dvh - 2rem) !important;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+
+    /* Fluid, seamless header + hero slider that naturally adapts to every screen size */
+    header.glass-header {
+      border-bottom-color: transparent !important;
+      box-shadow: none !important;
+    }
+    html.dark header.glass-header {
+      border-bottom-color: transparent !important;
+      box-shadow: none !important;
+    }
+    main.app-main-wrap {
+      width: 100%;
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    main.app-main-wrap.is-home-view {
+      padding-top: calc(64px + env(safe-area-inset-top, 0px));
+      margin-top: 0;
+    }
+    @media (min-width: 640px) {
+      header.glass-header {
+        height: 72px;
+      }
+      main.app-main-wrap.is-home-view {
+        padding-top: calc(72px + env(safe-area-inset-top, 0px));
+      }
+    }
+    #app-view.is-home-container,
+    #app-view.is-home-container > .instant-swap,
+    .hero-edge-to-edge {
+      margin-top: 0;
+    }
+    #app-view.is-home-container {
+      padding-top: 0;
+    }
+    .hero-edge-to-edge {
+      border-top: 0;
+    }
+
+    /* Fluid padding for tablets, iPad, and desktop — adapts smoothly without rigid locking */
+    .fluid-inner {
+      width: 100%;
+      max-width: 80rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: clamp(1rem, 3vw, 2rem);
+      padding-right: clamp(1rem, 3vw, 2rem);
+    }
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -952,7 +1087,7 @@
 
   <!-- Fixed Glass Header -->
   <header class="glass-header fixed top-0 inset-x-0 z-50 h-16 sm:h-[72px]">
-    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
       
       <!-- Brand (Right) -->
       <button onclick="navigate('home')" class="flex items-center gap-3 text-right shrink-0 group">
@@ -1074,7 +1209,7 @@
 
   <!-- Main Content -->
   <main class="app-main-wrap is-home-view flex-grow pb-28 md:pb-16 w-full">
-    <div id="app-view" class="max-w-7xl mx-auto px-4 sm:px-6 space-y-7"></div>
+    <div id="app-view" class="is-home-container max-w-7xl mx-auto px-4 sm:px-6 space-y-7"></div>
   </main>
 
   <!-- Footer -->
@@ -1621,6 +1756,8 @@
       state.view = view;
       const mainEl = document.querySelector('main.app-main-wrap');
       if (mainEl) mainEl.classList.toggle('is-home-view', view === 'home');
+      const appViewEl = document.getElementById('app-view');
+      if (appViewEl) appViewEl.classList.toggle('is-home-container', view === 'home');
       if (lessonId) state.activeLessonId = lessonId;
       if (view === 'lesson') {
         const cur = lessons.find(x => x.id === state.activeLessonId);
@@ -1700,7 +1837,7 @@
         <div class="instant-swap space-y-7">
           <section class="soft-card hero-network-section hero-edge-to-edge py-6 sm:py-8 md:py-10" onmouseenter="clearInterval(state.heroTimer)" onmouseleave="startHeroAuto()">
             <canvas id="hero-network-canvas"></canvas>
-            <div class="hero-network-foreground max-w-7xl mx-auto px-4 sm:px-6 space-y-5">
+            <div class="hero-network-foreground max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
               <div id="hero-slider-content" class="instant-swap"></div>
               <div class="flex items-center justify-between pt-3 border-t border-slate-100">
                 <div class="flex items-center gap-2">
@@ -1716,7 +1853,7 @@
             </div>
           </section>
 
-          <section class="space-y-4">
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
             <div class="flex items-center justify-between">
               <h1 class="text-lg sm:text-xl font-extrabold text-velvetNavy">أساسيات الشبكات والاتصال</h1>
               <button onclick="navigate('lessons')" class="text-xs font-bold text-emeraldCore hover:underline">عرض الكل</button>
