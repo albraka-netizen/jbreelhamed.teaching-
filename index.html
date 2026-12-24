@@ -640,6 +640,111 @@
         transform: none !important;
       }
     }
+
+    /* ===== تحسينات متكاملة لعرض الهواتف (Mobile-First Polish) ===== */
+    /* شريط التمرير الأفقي الناعم مع إخفاء شريط التمرير وتلميح بصري أن هناك عناصر تتبع */
+    .mobile-scroll-row {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      gap: 0.5rem;
+      padding-bottom: 0.25rem;
+      mask-image: linear-gradient(to left, transparent 0%, black 24px, black 100%);
+      -webkit-mask-image: linear-gradient(to left, transparent 0%, black 24px, black 100%);
+    }
+    .mobile-scroll-row::-webkit-scrollbar {
+      display: none;
+    }
+    .mobile-scroll-row > * {
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      white-space: nowrap;
+    }
+    @media (min-width: 640px) {
+      .mobile-scroll-row {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        mask-image: none;
+        -webkit-mask-image: none;
+      }
+    }
+
+    /* ضبط الأزرار في الهواتف لمنع تناثرها يميناً ويساراً */
+    @media (max-width: 639px) {
+      .mob-btn-group {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        width: 100% !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 0.25rem;
+        gap: 0.35rem;
+        mask-image: linear-gradient(to left, transparent 0%, black 22px, black 100%);
+        -webkit-mask-image: linear-gradient(to left, transparent 0%, black 22px, black 100%);
+      }
+      .mob-btn-group::-webkit-scrollbar {
+        display: none;
+      }
+      .mob-btn-group > button {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      /* تنسيق الهيدر على الهاتف */
+      header.glass-header .max-w-7xl {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+      }
+      /* تنسيق شريط التنقل السفلي العائم */
+      nav.md\:hidden {
+        left: 0.75rem;
+        right: 0.75rem;
+        padding: 0.35rem 0.4rem;
+        gap: 0.15rem;
+        box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.28);
+      }
+      nav.md\:hidden button {
+        flex: 1 1 0;
+        min-width: 0;
+        padding-left: 0.25rem;
+        padding-right: 0.25rem;
+        font-size: 10.5px;
+      }
+      /* جعل السلايدر الرئيسي أنيقاً ومتناسقاً على الهاتف */
+      .hero-network-section {
+        min-height: 225px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      /* تنسيق أزرار الهيرو وأزرار الدرس */
+      .hero-cta-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      /* منع التجاوز الأفقي على مستوى الصفحة */
+      main, #app-view, section {
+        max-width: 100%;
+      }
+      .soft-card {
+        border-radius: 22px;
+      }
+      .island-card {
+        border-radius: 22px;
+      }
+    }
+
+    /* حركة ناعمة جداً وانسيابية للسلايدر */
+    .hero-slide-smooth {
+      animation: heroSlideFade 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes heroSlideFade {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1285,9 +1390,9 @@
       const box = document.getElementById('hero-slider-content');
       if (!box) return;
       const s = heroSlides[state.heroSlide];
-      box.classList.remove('instant-swap');
+      box.classList.remove('hero-slide-smooth');
       void box.offsetWidth;
-      box.classList.add('instant-swap');
+      box.classList.add('hero-slide-smooth');
       box.innerHTML = `
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="space-y-2.5 max-w-2xl">
@@ -1299,7 +1404,7 @@
             <p class="text-xs sm:text-sm text-slateMuted leading-relaxed">${s.desc}</p>
           </div>
           <div class="shrink-0">
-            <button onclick="${s.action}" class="smart-btn px-6 py-3 rounded-full bg-velvetNavy hover:bg-emeraldCore text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-sm">
+            <button onclick="${s.action}" class="hero-cta-btn smart-btn px-6 py-3 rounded-full bg-velvetNavy hover:bg-emeraldCore text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 shadow-sm">
               <span>${s.cta}</span>
               <i class="fa-solid fa-arrow-left text-xs"></i>
             </button>
@@ -1318,7 +1423,7 @@
       state.heroTimer = setInterval(() => {
         if (state.view !== 'home') return;
         setHeroSlide((state.heroSlide + 1) % 3);
-      }, 6500);
+      }, 9500);
     }
 
     function renderHome() {
@@ -1436,7 +1541,7 @@
                 <h3 class="text-sm sm:text-base font-extrabold text-velvetNavy">محاكي أنواع الطوبولوجيا المتحرك</h3>
                 <p class="text-[11px] text-slateMuted">اختر نوع الطوبولوجيا لمشاهدة انتقال الإشارات بين الأجهزة.</p>
               </div>
-              <div class="flex flex-wrap gap-1.5 bg-appBg p-1 rounded-full border border-lineSubtle">
+              <div class="mob-btn-group flex gap-1.5 bg-appBg p-1 rounded-full border border-lineSubtle">
                 ${[{id:'star',t:'Star (نجمة)'},{id:'bus',t:'Bus (ناقل)'},{id:'ring',t:'Ring (حلقة)'},{id:'mesh',t:'Mesh (شبكية)'}].map(x => `
                   <button onclick="setTopoMode('${x.id}')" id="topo-btn-${x.id}" class="smart-btn px-3 py-1 rounded-full text-xs font-bold ${state.topoMode===x.id?'bg-velvetNavy text-white':'text-slateMuted hover:text-velvetNavy'}">${x.t}</button>
                 `).join('')}
@@ -1453,7 +1558,7 @@
                 <h3 class="text-sm sm:text-base font-extrabold text-velvetNavy">محاكي أنواع الرسائل الثلاثة</h3>
                 <p class="text-[11px] text-slateMuted">لاحظ كيف تصل الرسالة من المرسِل إلى الهدف حسب كل نوع.</p>
               </div>
-              <div class="flex flex-wrap gap-1.5 bg-appBg p-1 rounded-full border border-lineSubtle">
+              <div class="mob-btn-group flex gap-1.5 bg-appBg p-1 rounded-full border border-lineSubtle">
                 ${[{id:'unicast',t:'Unicast (أحادي)'},{id:'multicast',t:'Multicast (متعدد)'},{id:'broadcast',t:'Broadcast (بث عام)'}].map(x => `
                   <button onclick="setMsgMode('${x.id}')" id="msg-btn-${x.id}" class="smart-btn px-3 py-1 rounded-full text-xs font-bold ${state.msgMode===x.id?'bg-emeraldCore text-white':'text-slateMuted hover:text-velvetNavy'}">${x.t}</button>
                 `).join('')}
@@ -1500,7 +1605,7 @@
                 <h3 class="text-sm sm:text-base font-extrabold text-velvetNavy">محاكي انتقال الإشارات داخل الكوابل</h3>
                 <p class="text-[11px] text-slateMuted">شاهد طريقة انتقال البيانات داخل كل نوع كابل.</p>
               </div>
-              <div class="flex flex-wrap gap-1.5 bg-appBg p-1 rounded-full border border-lineSubtle">
+              <div class="mob-btn-group flex gap-1.5 bg-appBg p-1 rounded-full border border-lineSubtle">
                 ${[{id:'coax',t:'المحوري (Coaxial)'},{id:'utp',t:'المزدوج (UTP/STP)'},{id:'fiber',t:'الألياف الضوئية (Fiber)'}].map(x => `
                   <button onclick="setCableMode('${x.id}')" id="cable-btn-${x.id}" class="smart-btn px-3 py-1 rounded-full text-xs font-bold ${state.cableMode===x.id?'bg-amber-600 text-white':'text-slateMuted hover:text-velvetNavy'}">${x.t}</button>
                 `).join('')}
@@ -1535,7 +1640,7 @@
             <div class="p-4 sm:p-5 rounded-3xl bg-appBg border border-lineSubtle space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="text-xs sm:text-sm font-extrabold text-velvetNavy">كيف يُرسل بروتوكول Ethernet البيانات بدون تصادم؟</div>
-                <div class="flex flex-wrap gap-1.5 bg-white p-1 rounded-full border border-lineSubtle">
+                <div class="mob-btn-group flex gap-1.5 bg-white p-1 rounded-full border border-lineSubtle">
                   <button onclick="setEthStep('listen')" id="eth-step-listen" class="smart-btn px-3 py-1 rounded-full text-[11px] font-bold">1. استماع</button>
                   <button onclick="setEthStep('send')" id="eth-step-send" class="smart-btn px-3 py-1 rounded-full text-[11px] font-bold">2. إرسال</button>
                   <button onclick="setEthStep('duplex')" id="eth-step-duplex" class="smart-btn px-3 py-1 rounded-full text-[11px] font-bold">3. Full-Duplex</button>
@@ -1562,7 +1667,7 @@
                 <h3 class="text-sm sm:text-base font-extrabold text-velvetNavy">مقارنة حركية: Hub مقابل Switch</h3>
                 <p class="text-[11px] text-slateMuted">شاهد بوضوح كيف تصل البيانات من المرسِل إلى المستقبِل في كل جهاز.</p>
               </div>
-              <div class="flex gap-1.5 bg-appBg p-1 rounded-full border border-lineSubtle">
+              <div class="mob-btn-group flex gap-1.5 bg-appBg p-1 rounded-full border border-lineSubtle">
                 <button onclick="setDevSimMode('hub')" id="dev-btn-hub" class="smart-btn px-3.5 py-1 rounded-full text-xs font-bold ${state.devSimMode==='hub'?'bg-rose-600 text-white':'text-slateMuted hover:text-velvetNavy'}">Hub (تكرار للكل)</button>
                 <button onclick="setDevSimMode('switch')" id="dev-btn-switch" class="smart-btn px-3.5 py-1 rounded-full text-xs font-bold ${state.devSimMode==='switch'?'bg-emeraldCore text-white':'text-slateMuted hover:text-velvetNavy'}">Switch (توجيه ذكي)</button>
               </div>
@@ -1579,7 +1684,7 @@
                 <h3 class="text-base sm:text-lg font-extrabold text-velvetNavy">ماذا يفعل خادم DHCP؟ (4 مراحل DORA)</h3>
                 <p class="text-xs text-slateMuted">اضغط على كل مرحلة لترى كيف يحصل جهازك على عنوان IP تلقائياً فور اتصاله بالشبكة.</p>
               </div>
-              <div class="flex flex-wrap gap-1.5 bg-appBg p-1 rounded-full border border-lineSubtle">
+              <div class="mob-btn-group flex gap-1.5 bg-appBg p-1 rounded-full border border-lineSubtle">
                 ${[
                   { i: 0, t: '1. Discover' },
                   { i: 1, t: '2. Offer' },
@@ -1630,7 +1735,7 @@
                 <h3 class="text-base sm:text-lg font-extrabold text-velvetNavy">مخطط تفاعلي: كيف يوجّه الراوتر الرزمة عبر الطبقات الهرمية؟</h3>
                 <p class="text-xs sm:text-sm text-slateMuted">اضغط على أي طبقة لتتوهّج وتتحرك في المخطط وتُظهر دورها الدقيق.</p>
               </div>
-              <div class="flex flex-wrap gap-1.5 bg-appBg p-1 rounded-full border border-lineSubtle">
+              <div class="mob-btn-group flex gap-1.5 bg-appBg p-1 rounded-full border border-lineSubtle">
                 ${[
                   { id: 'all', t: 'الكل' },
                   { id: 'core', t: 'النواة (Core)' },
@@ -1700,7 +1805,7 @@
           </div>
 
           <div class="soft-card rounded-[26px] p-5 sm:p-6 space-y-4">
-            <div class="flex flex-wrap gap-2">
+            <div class="mobile-scroll-row gap-2">
               ${l.capsules.map((c, i) => `
                 <button onclick="selectCapsule(${l.id}, ${i}, this)" class="cap-btn smart-btn px-4 py-2 rounded-full text-xs font-bold border ${i === 0 ? 'bg-emeraldCore text-white border-emeraldCore shadow-sm' : (c.highlight ? 'bg-emeraldSoft text-emeraldCore border-teal-300 ring-2 ring-teal-100 hover:bg-teal-100' : 'bg-appBg text-velvetNavy border-lineSubtle hover:border-emeraldCore')}">${c.highlight ? '<i class="fa-solid fa-sparkles ml-1 text-[10px]"></i>' : ''}${c.t}</button>
               `).join('')}
@@ -3029,8 +3134,9 @@
       if (heroNetAnimId) cancelAnimationFrame(heroNetAnimId);
 
       let width = 0, height = 0;
-      const nodeCount = 28;
-      const maxDist = 135;
+      const isMobile = window.innerWidth < 640;
+      const nodeCount = isMobile ? 16 : 26;
+      const maxDist = isMobile ? 115 : 140;
       const nodes = [];
       const mouse = { x: -999, y: -999 };
 
@@ -3056,9 +3162,9 @@
         nodes.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: (Math.random() - 0.5) * 0.45,
-          r: Math.random() * 2 + 1.8
+          vx: (Math.random() - 0.5) * (isMobile ? 0.16 : 0.22),
+          vy: (Math.random() - 0.5) * (isMobile ? 0.16 : 0.22),
+          r: Math.random() * 1.6 + 1.8
         });
       }
 
@@ -3067,7 +3173,7 @@
         if (!document.body.contains(canvas)) return;
         const isDark = document.documentElement.classList.contains('dark');
         ctx.clearRect(0, 0, width, height);
-        pulseT += 0.015;
+        pulseT += 0.0055;
 
         const nodeColor = isDark ? 'rgba(94, 234, 212, 0.72)' : 'rgba(13, 148, 136, 0.5)';
         const lineRgb = isDark ? '94, 234, 212' : '13, 148, 136';
